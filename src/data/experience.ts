@@ -11,7 +11,7 @@ export interface Experience {
   responsibilities: Localized<string[]>;
 }
 
-// Dates and responsibilities are taken from the unchanged approved TR/EN CVs.
+// Dates and responsibilities are taken from the approved TR/EN CVs.
 export const experience: Experience[] = [
   {
     id: 'urge-internship',

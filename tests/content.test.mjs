@@ -17,7 +17,7 @@ async function files(dir) {
   ).flat();
 }
 
-test('all approved v1.2.0 source assets remain byte-identical and no audit assets are added', async () => {
+test('all current approved v1.2.0 source assets match their hashes and no audit assets are added', async () => {
   const { sha256 } = JSON.parse(
     await readFile('tests/fixtures/approved-v1.2.0-assets.json', 'utf8'),
   );
@@ -105,10 +105,16 @@ test('sitemap has all 30 indexable pages and excludes error pages', async () => 
 test('approved CVs are byte-identical to the reviewed one-page phone-free originals', async () => {
   const approved = {
     'Ilhan_Kilic_CV_Portfolyo.pdf':
-      '60d6a3bf3bc22cb599927dc81789ad7b9ed32dbbc85455751767d3d8b69192ce',
+      '58f828fffb5220c9b6365c68819e4f3d16d8fe06aad1c62092ffea10f28222cc',
     'Ilhan_Kilic_CV_EN_Portfolyo.pdf':
-      '870acbf5a2c0e6ba5c4625d6541ff8232944459445aa6e4beb98b1107c586b1e',
+      '46e0c211d1c55eaf709a559153357d32c86e9658e3c2cbf8dae9ee5e546edaf9',
   };
+  for (const root of ['public', 'dist']) {
+    assert.deepEqual(
+      (await readdir(`${root}/documents`)).sort(),
+      Object.keys(approved).sort(),
+    );
+  }
   for (const [name, hash] of Object.entries(approved)) {
     for (const root of ['public', 'dist']) {
       const bytes = await readFile(`${root}/documents/${name}`);

@@ -6,8 +6,8 @@
     "public/branding/v1.1.1/og-tr.png": "49d24e6fbab13ebf5c87403db841d4e620924fc91dd672c6cbb5292032188fd8",
     "public/branding/v1.2.0/og-en.png": "b911041b5608bf228cba7afc55271be58ac19fd33cad2dc9d02a3c9e3c1ff818",
     "public/branding/v1.2.0/og-tr.png": "adbd9e389ccffb08a38d2661b7684ac762a26eb6ca261cf103ea65aa31995805",
-    "public/documents/Ilhan_Kilic_CV_EN_Portfolyo.pdf": "870acbf5a2c0e6ba5c4625d6541ff8232944459445aa6e4beb98b1107c586b1e",
-    "public/documents/Ilhan_Kilic_CV_Portfolyo.pdf": "60d6a3bf3bc22cb599927dc81789ad7b9ed32dbbc85455751767d3d8b69192ce",
+    "public/documents/Ilhan_Kilic_CV_EN_Portfolyo.pdf": "46e0c211d1c55eaf709a559153357d32c86e9658e3c2cbf8dae9ee5e546edaf9",
+    "public/documents/Ilhan_Kilic_CV_Portfolyo.pdf": "58f828fffb5220c9b6365c68819e4f3d16d8fe06aad1c62092ffea10f28222cc",
     "public/icons/apple-touch-icon.png": "d0c76aa9900597f6cf0ac133bd9b98879590e411f94018b63dda80700b5def3a",
     "public/icons/favicon-32.png": "da06516f6b7314405a5e5f44a0f959872c5480ed2bb93d5f3fd3dbec505d1147",
     "public/icons/favicon.svg": "78f8bfca8bfc547310282a795059ce5e8d4c46f2d802327288abd453e8b00930",
@@ -95,7 +95,7 @@
     "src/assets/images/racker/wear-os.webp": "707f594ebcc25cde883bde2f910d86866f851500881bca4a7293e09f091818cf",
     "src/assets/images/secureface/anonymization.webp": "0fb43441be5d625e13b61e165c6ad3b53b550507b02d843ca0297f75d44c9b46",
     "src/assets/images/secureface/upload.webp": "ce4d7a848027a8871c8cda6d3fd36f835bfc04dfef03eabee71987b930fade33",
-    "src/assets/resume/resume-en.webp": "30caa8c312862a7d5e314b67946ef8b4839d0800d5ad4df9683be4a3aa0fc641",
-    "src/assets/resume/resume-tr.webp": "6f6fe66513dded88ed4c7d1f8ce72f3c8c0ba49e7c3752956cf96c2fa5b59fff"
+    "src/assets/resume/resume-en.webp": "b24b09d6dba510ae4480ace6c73feb2ac896e6bc3fdad6bc4af419dbaf43a965",
+    "src/assets/resume/resume-tr.webp": "b71c5d0c0eed68fcb878a50c88ec2156dab44fe2a6dcb9186d2f54a99ea522ef"
   }
 }

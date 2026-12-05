@@ -122,7 +122,9 @@ const gallery = [
             {t.documentation}
           </a>
         )}
-        {p.visibility === 'private' && <span class="meta">{t.private}</span>}
+        {p.visibility === 'private' && !product && (
+          <span class="meta">{t.private}</span>
+        )}
       </div>
     </div>
     <div class="detail-cover">

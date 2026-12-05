@@ -404,6 +404,22 @@ const focus = en
       padding-block: 1.5rem;
     }
   }
+  @media (max-width: 540px) {
+    .profile-nav {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0 0.5rem;
+    }
+    .profile-nav a {
+      grid-column: span 2;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+    .profile-nav a:nth-last-child(-n + 2) {
+      grid-column: span 3;
+    }
+  }
   @media (max-width: 415px) {
     .learning-record.with-document {
       grid-template-columns: minmax(0, 1fr);

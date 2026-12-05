@@ -46,12 +46,23 @@ for (const prefix of ['', '/en']) {
     let downloads = 0;
     page.on('download', () => downloads++);
     await page.goto(`${prefix}/resume/`);
-    await expect(page.locator('.resume-document img')).toBeVisible();
+    const preview = page.locator('.resume-document');
+    const image = preview.locator('img');
+    await expect(image).toBeVisible();
+    await expect(image).toHaveAttribute(
+      'src',
+      new RegExp(`resume-${prefix ? 'en' : 'tr'}`),
+    );
     expect(downloads).toBe(0);
+    const pdf = `/documents/Ilhan_Kilic_CV_${prefix ? 'EN_' : ''}Portfolyo.pdf`;
     await expect(page.locator('.resume-heading a[download]')).toHaveAttribute(
       'href',
-      `/documents/Ilhan_Kilic_CV_${prefix ? 'EN_' : ''}Portfolyo.pdf`,
+      pdf,
     );
+    await expect(preview).toHaveAttribute('href', pdf);
+    await expect(
+      page.locator('.resume-options a[target="_blank"]'),
+    ).toHaveAttribute('href', pdf);
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
       'href',
       `https://ilhanbuilds.github.io${prefix}/resume/`,
@@ -108,6 +119,42 @@ for (const prefix of ['', '/en']) {
     await expect(
       page.locator('a[href="https://github.com/ilhanbuilds/KupCoz"]'),
     ).toHaveCount(0);
+  });
+  test(`mobile About section links stay balanced ${prefix || 'tr'}`, async ({
+    page,
+  }) => {
+    await page.goto(`${prefix}/about/`);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 360, 390, 412, 540]) {
+      await page.setViewportSize({ width, height: 844 });
+      const rows = await page.locator('.profile-nav a').evaluateAll((links) => {
+        const counts = new Map<number, number>();
+        for (const link of links) {
+          const { top, height } = link.getBoundingClientRect();
+          if (height < 44 || link.scrollWidth > link.clientWidth) return [];
+          counts.set(top, (counts.get(top) ?? 0) + 1);
+        }
+        return [...counts.values()];
+      });
+      expect(rows, `${width}px`).toEqual([3, 2]);
+    }
+  });
+  test(`published product intros omit private source labels ${prefix || 'tr'}`, async ({
+    page,
+  }) => {
+    for (const slug of ['racker', 'kupcoz']) {
+      await page.goto(`${prefix}/work/${slug}/`);
+      const intro = page.locator('.detail-intro');
+      await expect(intro).not.toContainText(/Kapalı kaynak|Private source/);
+      const githubLinks = await intro
+        .locator('a[href^="https://github.com/"]')
+        .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+      expect(githubLinks).toEqual(
+        slug === 'racker'
+          ? ['https://github.com/ilhanbuilds/Racker-Legal']
+          : [],
+      );
+    }
   });
 }
 
