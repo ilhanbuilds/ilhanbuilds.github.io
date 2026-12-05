@@ -69,3 +69,9 @@ All 11 project texts were checked against accessible source. Preserve owner-defi
 Journey aliases remain noindex redirects; there are 28 canonical sitemap URLs. `tests/fixtures/approved-covers.json`, `approved-racker-store.json` and `approved-social-v1.1.1.json` protect approved media. Original CV hashes and demo security tests remain authoritative. Run the same full suite against production via `PORTFOLIO_BASE_URL` after Pages succeeds, then publish the version release. Capture reviews with `PORTFOLIO_PREVIEW_URL` pointing at the actual source being reviewed.
 
 `node scripts/capture-header-review.mjs <output-directory>` adds 28 viewport screenshots: top/middle/bottom Work navigation in TR/EN, both themes and desktop/mobile, plus the short-desktop Racker product view. Use `PORTFOLIO_PREVIEW_URL` for actual production captures.
+
+## v1.2.0 current workflow
+
+Current feature branch: `feat/portfolio-v1.2.0`, based on current main. Use one PR for this release. The independent open CI-efficiency PR is outside this task; avoid replacing its work. Main validation and Pages deployment remain gated. Run check, lint, format:check, build, test:content and full Chromium/WebKit before merge; do not rebuild dist during browser runs. Published HTTP/assets, browser smoke and Lighthouse precede the release tag.
+
+Routes add `/resume/` and `/en/resume/`; old RubikRL URLs are redirects and excluded from sitemap. Update semantic test expectations when an explicitly requested UI flow changes: résumé download now happens on its preview page. Preserve PDF hashes, sandbox/CSP boundaries, project order and privacy checks. Gallery image readiness uses successful decode; cube readiness/turn completion are explicit states.

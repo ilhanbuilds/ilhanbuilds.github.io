@@ -65,3 +65,9 @@ Details no longer begin with a giant cover. The introduction pairs a moderate ti
 Work content is capped at 1200px. Each year retains its left-hand year/line and uses a two-column card grid from 768px, with one column below 768px. Cards share 2:1 contain media, compact padding, a consistent title/description rhythm and aligned actions; short localized card descriptions are independent of the full detail summaries. The scope is `.project-chronology`/`.work-page`, so Home's full-width Racker showcase is preserved. The generic caption below covers was removed at the owner's request; original gallery captions remain.
 
 The four corrected covers replace the earlier screenshot/typographic card fallbacks. Deepfake uses a score-free illustrative composition, never a real model result or original third-party face. The latest exact source-to-project decisions are in `COVERS_V1_1.md`.
+
+## v1.2.0 refinement
+
+Use the shared1200px shell, 800px prose, 36–44px project titles, 24px section headings and compact24–40px section rhythm. Preserve Manrope, blue accents, theme tokens and sticky header. The homepage uses a common two-column cover/content carousel on desktop and a single column on mobile; every cover remains complete2:1. All slides share one measured grid height, preventing layout shifts. Avoid fake product identities and duplicate project names in side boxes.
+
+The About page uses a modest sticky section index, original square portrait and orderly editorial records rather than button-like interest chips. CV preview keeps a white A4 document on the themed page. The independent cube uses CSS3D with subtle face shading and a single44px reset control; keyboard shortcuts remain accessible without cluttering the scene.
