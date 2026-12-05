@@ -122,7 +122,7 @@ const gallery = [
   </div>
   {p.id === 'rubikrl' && (
     <div class="detail-cover">
-      <ProjectArt project={p} locale={locale} />
+      <ProjectArt project={p} locale={locale} loading="eager" priority />
     </div>
   )}
   <div class="detail-grid">

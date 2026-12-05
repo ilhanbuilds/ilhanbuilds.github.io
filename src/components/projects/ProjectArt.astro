@@ -6,8 +6,9 @@ interface Props {
   project: Project;
   locale: Locale;
   loading?: 'eager' | 'lazy';
+  priority?: boolean;
 }
-const { project, locale, loading = 'lazy' } = Astro.props;
+const { project, locale, loading = 'lazy', priority = false } = Astro.props;
 const promotional = promotionalCovers[project.id]?.[locale];
 const image = promotional ?? project.coverImage;
 const isComposition = Boolean(promotional) || project.id === 'racker';
@@ -21,7 +22,12 @@ const isComposition = Boolean(promotional) || project.id === 'racker';
 >
   <div class="project-image-frame cover-canvas">
     {image ? (
-      <Screenshot image={image} locale={locale} loading={loading} />
+      <Screenshot
+        image={image}
+        locale={locale}
+        loading={loading}
+        priority={priority}
+      />
     ) : (
       <div class="cover-typography" aria-hidden="true">
         <strong>{project.title}</strong>

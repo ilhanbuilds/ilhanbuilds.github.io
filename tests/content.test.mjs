@@ -400,6 +400,11 @@ test('KüpÇöz approved asset bytes, 17-screen order and current localized rout
   assert.equal(sitemap.includes('/rubikrl/'), false);
   assert.ok(sitemap.includes('/resume/'));
   assert.ok(sitemap.includes('/work/kupcoz/'));
+  const product = await readFile('dist/work/kupcoz/index.html', 'utf8');
+  assert.match(
+    product,
+    /<img[^>]*kupcoz-cover-tr[^>]*loading="eager"[^>]*fetchpriority="high"/,
+  );
 });
 
 test('career previews are approved metadata-free bitmaps; original certificate is not published', async () => {
