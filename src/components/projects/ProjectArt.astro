@@ -7,8 +7,15 @@ interface Props {
   locale: Locale;
   loading?: 'eager' | 'lazy';
   priority?: boolean;
+  sizes?: string;
 }
-const { project, locale, loading = 'lazy', priority = false } = Astro.props;
+const {
+  project,
+  locale,
+  loading = 'lazy',
+  priority = false,
+  sizes,
+} = Astro.props;
 const promotional = promotionalCovers[project.id]?.[locale];
 const image = promotional ?? project.coverImage;
 const isComposition = Boolean(promotional) || project.id === 'racker';
@@ -27,6 +34,7 @@ const isComposition = Boolean(promotional) || project.id === 'racker';
         locale={locale}
         loading={loading}
         priority={priority}
+        {...(sizes ? { sizes } : {})}
       />
     ) : (
       <div class="cover-typography" aria-hidden="true">

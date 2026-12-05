@@ -21,20 +21,20 @@ export const projects: Project[] = [
         cardSummary:
           'My first small clicker game, written in Python with PyQt5.',
         technicalDetails:
-          'PyQt5 menu, game and market panels connect to Python game rules. Strength, rebirth and prestige change earnings and upgrade costs.',
+          'Python game rules drive the PyQt5 menu, game and shop windows. The original desktop version stores progress in a local text file.',
         summary:
           'My first small Python game, built around clicking, earning currency and buying upgrades.',
         overview:
-          'A desktop game where clicking earns in-game currency for strength upgrades in the market.',
+          'Click to earn currency and buy strength in the shop. Rebirth and prestige change earning multipliers as you progress.',
       },
       tr: {
         cardSummary: 'Python ve PyQt5 ile yazdığım ilk küçük tıklama oyunu.',
         technicalDetails:
-          'PyQt5 ile hazırladığım menü, oyun ve market panelleri Python oyun kurallarına bağlanır. Güç, rebirth ve prestige kazancı ve yükseltme maliyetlerini değiştirir.',
+          'Python ve PyQt5 oyun kurallarını menü, oyun ve market pencerelerine bağlar. Özgün masaüstü sürümü ilerlemeyi yerel bir metin dosyasına kaydeder.',
         summary:
           'Tıklama, para kazanma ve yükseltmeler üzerine kurulu ilk küçük Python oyunum.',
         overview:
-          'Tıklayarak oyun içi para kazanılan, marketten güç yükseltmeleri alınan bir masaüstü oyunu.',
+          'Tıklayarak para kazanır, marketten güç yükseltmesi alırsınız. Rebirth ve prestige kazanç çarpanlarını değiştirir.',
       },
     },
   },
@@ -46,7 +46,7 @@ export const projects: Project[] = [
     year: 2025,
     timelineOrder: 2,
     category: { en: 'Desktop application', tr: 'Masaüstü uygulaması' },
-    technologies: ['C#', 'Windows Forms'],
+    technologies: ['C#', '.NET Framework', 'Windows Forms'],
     visibility: 'public',
     repositoryUrl: 'https://github.com/ilhanbuilds/Hesap-Makinesi-Form',
     translations: {
@@ -55,7 +55,7 @@ export const projects: Project[] = [
         overview:
           'A Windows Forms app with a numeric keypad, editable display and the four basic operations.',
         technicalDetails:
-          'Built with C# and .NET Framework. Calculations use 32-bit integers evaluated from left to right; the portfolio browser adaptation preserves this calculation model.',
+          'Built in C# on .NET Framework, the form evaluates the four basic operations from left to right using 32-bit integers. The browser demo follows the same order.',
         summary:
           'A small calculator I built while learning desktop interfaces and basic arithmetic operations.',
       },
@@ -65,7 +65,7 @@ export const projects: Project[] = [
         overview:
           'Sayısal tuş takımı, düzenlenebilir ekranı ve dört temel işlemi olan bir Windows Forms uygulaması.',
         technicalDetails:
-          'C# ve .NET Framework ile geliştirildi. Hesaplamalar 32 bit tam sayılarla soldan sağa yapılır; portfolyodaki tarayıcı uyarlaması bu hesaplama modelini korur.',
+          'C# ve .NET Framework ile geliştirdiğim form, dört temel işlemi 32 bit tam sayılarla soldan sağa yürütür. Tarayıcı demosu aynı işlem sırasını kullanır.',
         summary:
           'Masaüstü arayüzleri ve temel hesaplama işlemlerini öğrenirken geliştirdiğim küçük bir hesap makinesi.',
       },
@@ -87,9 +87,9 @@ export const projects: Project[] = [
         cardSummary:
           'A browser editor with live HTML, CSS and JavaScript preview.',
         overview:
-          'The original app can open local files, keep edits in browser storage and export a combined HTML file.',
+          'Edit HTML, CSS and JavaScript in separate panes and see the page update live. The original opens a full HTML document or individual files and exports the result as one HTML file.',
         technicalDetails:
-          'In this portfolio, live editing runs in isolated frames. File operations are disabled in the demo, and edits are cleared on reload.',
+          'The original uses FileReader to read files and a Blob to create the combined HTML download. The isolated portfolio demo supports editing and preview. File opening and downloads are disabled in the demo.',
         summary:
           'A small browser editor with separate HTML, CSS and JavaScript panes and live preview.',
       },
@@ -97,9 +97,9 @@ export const projects: Project[] = [
         cardSummary:
           'HTML, CSS ve JavaScript için canlı ön izlemeli tarayıcı editörü.',
         overview:
-          'Özgün uygulama yerel dosya açmayı, düzenlemeleri tarayıcıda saklamayı ve tek HTML dosyası olarak indirmeyi destekliyor.',
+          'HTML, CSS ve JavaScript ayrı alanlarda düzenlenir, sonuç yanındaki önizlemede güncellenir. Özgün sürüm tam HTML belgesini veya ayrı dosyaları açıp çalışmayı tek bir HTML dosyası olarak dışa aktarabilir.',
         technicalDetails:
-          'Portfolyo ön izlemesinde canlı kod denemeleri yalıtılmış çerçevelerde çalışır. Dosya işlemleri bu demoda kapalıdır; düzenlemeler yenilemeyle silinir.',
+          'Özgün editör dosyaları FileReader ile okur, birleştirilmiş HTML dosyasını Blob ile oluşturur. Portfolyodaki yalıtılmış demo düzenleme ve önizleme sunar. Dosya açma ve indirme demo içinde kapalıdır.',
         summary:
           'HTML, CSS ve JavaScript’i ayrı alanlarda yazıp sonucu anlık görebildiğiniz küçük bir tarayıcı editörü.',
       },
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     year: 2026,
     timelineOrder: 4,
     category: { en: 'Game development', tr: 'Oyun geliştirme' },
-    technologies: ['Unity', 'C#'],
+    technologies: ['Unity', 'C#', 'WebGL'],
     visibility: 'public',
     demoUrl: 'https://ilhanbuilds.github.io/DinoCore-Evolution-Idle/',
     repositoryUrl: 'https://github.com/ilhanbuilds/DinoCore-Evolution-Idle',
@@ -121,9 +121,9 @@ export const projects: Project[] = [
       en: {
         cardSummary: 'An early idle game prototype built with Unity.',
         overview:
-          'Clicks and production rooms earn currency that opens new rooms and progression upgrades.',
+          'Clicks and production rooms generate resources for new rooms and upgrades. Dinosaur bonuses affect production, while rebirth and planets extend progression.',
         technicalDetails:
-          'C# components manage production, rebirth and planet progression. Progress is stored as JSON in PlayerPrefs, with bounded offline earnings calculated on return. The existing WebGL demo opens through its separate link.',
+          'Unity C# components manage production, bonuses and progression. The game saves JSON state in PlayerPrefs and calculates capped offline earnings when reopened. The prototype runs in WebGL.',
         summary:
           'My first Unity idle game prototype, built around production rooms and dinosaur bonuses.',
         process:
@@ -132,9 +132,9 @@ export const projects: Project[] = [
       tr: {
         cardSummary: 'Unity ile geliştirdiğim erken aşama idle oyun prototipi.',
         overview:
-          'Tıklayarak ve üretim odalarından kazanç elde ediyor; yeni odalar ve ilerleme yükseltmeleri açıyorsunuz.',
+          'Tıklamalar ve üretim odaları kaynak sağlar. Bu kaynaklarla yeni odalar ve yükseltmeler açılır. Dinozor bonusları üretimi etkiler, rebirth ve gezegenler ilerlemeyi genişletir.',
         technicalDetails:
-          'C# bileşenleri üretim, rebirth ve gezegen ilerlemesini yönetir. İlerleme JSON olarak PlayerPrefs’te saklanır; yeniden açılışta geçen süreye göre sınırlı çevrimdışı kazanç hesaplanır. Mevcut WebGL demo ayrı bağlantıda açılır.',
+          'Unity’deki C# bileşenleri üretimi, bonusları ve ilerlemeyi yönetir. Oyun durumu JSON olarak PlayerPrefs’e kaydedilir. Yeniden açılışta geçen süreye göre sınırlı çevrimdışı kazanç hesaplanır. Prototip WebGL üzerinden oynanabilir.',
         summary:
           'Odalar ve dinozor bonusları etrafında kaynak üretimi kurduğum ilk Unity idle oyun prototipi.',
         process:
@@ -157,9 +157,9 @@ export const projects: Project[] = [
       en: {
         cardSummary: 'A web project for creating personal celebration pages.',
         overview:
-          'An owner manages the celebration, while messages submitted through a contribution link appear in a themed envelope experience.',
+          'The organizer chooses a theme and shares a contribution link to collect messages. The recipient follows a sequence of character and envelope scenes to open them.',
         technicalDetails:
-          'The app uses a React interface and Next.js server actions. Supabase PostgreSQL handles message and gift records, with files in private Storage.',
+          'Next.js separates creation, contribution, management and viewing routes. The interface uses React and TypeScript, and a Supabase-backed repository manages celebration data.',
         summary:
           'My unpublished web project bringing messages, music and gift images together in a shared celebration.',
       },
@@ -167,9 +167,9 @@ export const projects: Project[] = [
         cardSummary:
           'Kişisel kutlama sayfaları hazırlamak için geliştirdiğim web projesi.',
         overview:
-          'Oluşturan kişi kutlamayı yönetiyor; katkı bağlantısıyla gelen mesajlar, seçilen tema ve zarflarla adım adım sunuluyor.',
+          'Kutlamayı hazırlayan kişi bir tema seçer ve katkı bağlantısıyla mesaj toplar. Ziyaretçi kutlama sayfasında karakter ve zarf sahnelerinden geçerek mesajları açar.',
         technicalDetails:
-          'React arayüzü ve Next.js sunucu aksiyonları kullanılır. Mesaj ve hediye verileri Supabase PostgreSQL, dosyalar özel Storage üzerinden işlenir.',
+          'Next.js rotaları oluşturma, katkı, yönetim ve ziyaretçi akışlarını ayırır. Arayüz React ve TypeScript ile yazıldı. Kutlama verileri Supabase tabanlı bir erişim katmanından yönetilir.',
         summary:
           'Mesajları, müziği ve hediye görsellerini ortak bir kutlamada buluşturan, henüz yayınlanmamış web projem.',
       },
@@ -192,21 +192,21 @@ export const projects: Project[] = [
         cardSummary:
           'A desktop assistant using local models; development is paused.',
         technicalDetails:
-          'The Python/PySide6 interface, Ollama model layer and SQLite conversation store are separate modules. Voice input uses faster-whisper. The portfolio shows recorded application screens.',
+          'The Python interface is separate from the model provider. Ollama provides a local model option. SQLite stores conversation history and local JSON holds appearance settings and preferences.',
         summary:
           'A Windows desktop assistant for local-model chat, conversation history and optional voice input. Development is paused.',
         overview:
-          'I brought conversations, history search and settings into one desktop interface, using a local Ollama service for model responses.',
+          'The PySide6 desktop interface supports conversation navigation, microphone input and appearance settings. Lina remains an alpha, with development on hold.',
       },
       tr: {
         cardSummary:
           'Yerel modellerle çalışan, geliştirmeye ara verdiğim masaüstü asistanı.',
         technicalDetails:
-          'Python/PySide6 arayüzü, Ollama model katmanı ve SQLite konuşma deposu ayrı modüllerdedir. Ses girdisinde faster-whisper kullanılır. Portfolyoda uygulamanın kayıtlı ekranları gösterilir.',
+          'Python arayüzü model sağlayıcısından ayrı çalışır. Ollama yerel model seçeneğidir. Konuşma geçmişi SQLite’ta, tema ve kullanıcı tercihleri yerel JSON dosyasında saklanır.',
         summary:
           'Yerel modellerle sohbet, konuşma geçmişi ve isteğe bağlı sesli girdi sunan Windows masaüstü asistanı. Geliştirmeye ara verdim.',
         overview:
-          'Sohbetleri, geçmiş aramasını ve ayarları tek bir masaüstü arayüzünde bir araya getirdim. Model yanıtları için yerel Ollama servisini kullanıyor.',
+          'PySide6 masaüstü arayüzünde konuşmalar arasında geçiş yapabilir, mikrofonla girdi verebilir ve görünümü ayarlayabilirsiniz. Lina geliştirmeye ara verdiğim bir alfa sürümü.',
       },
     },
   },
@@ -231,7 +231,7 @@ export const projects: Project[] = [
           icon: 'chart',
           title: 'Fiziksel gelişim',
           description:
-            'Vücut ağırlığı, hedef ve ölçüm kayıtları; geçmiş performans ve dönemsel antrenman istatistikleri.',
+            'Vücut ağırlığı, hedef ve ölçüm kayıtları; egzersiz geçmişi ve haftalık, aylık, yıllık istatistikler.',
         },
         {
           icon: 'watch',
@@ -257,7 +257,7 @@ export const projects: Project[] = [
           icon: 'chart',
           title: 'Physical progress',
           description:
-            'Body-weight, goal and measurement records, previous performance and period-based workout statistics.',
+            'Body-weight, goal and measurement records, exercise history and weekly, monthly and yearly statistics.',
         },
         {
           icon: 'watch',
@@ -272,6 +272,7 @@ export const projects: Project[] = [
     title: 'Racker',
     year: 2026,
     timelineOrder: 7,
+    status: 'live',
     category: { en: 'Mobile application', tr: 'Mobil uygulama' },
     technologies: [
       'React Native',
@@ -280,6 +281,8 @@ export const projects: Project[] = [
       'Kotlin',
       'Wear OS',
       'SQLite',
+      'Jetpack Compose',
+      'Wearable Data Layer',
     ],
     visibility: 'private',
     featured: 1,
@@ -293,9 +296,9 @@ export const projects: Project[] = [
         summary:
           'My Android and Wear OS workout journal, published on Google Play. It brings programs, set records and physical progress tracking together.',
         overview:
-          'I built Racker to manage a daily workout log across a phone and watch. It works without an account, keeping records on the device.',
+          'In Racker 1.0.1 you can plan workouts, log sets or timed cardio, and review past performance. Core tracking works offline without an account.',
         technicalDetails:
-          'The phone app uses React Native, Expo and TypeScript; the watch app uses Kotlin and Jetpack Compose. Workout and measurement records live in phone SQLite storage. Wear Data Layer synchronizes the watch with the active workout state managed by the phone.',
+          'The phone app uses React Native, Expo and TypeScript with SQLite storage for workouts and measurements. The watch app uses Kotlin and Jetpack Compose. The Wearable Data Layer synchronizes active workouts and set state between phone and watch.',
         process:
           'I developed planning, active workout and history screens around everyday use, testing functionality on physical Android and Wear OS devices.',
       },
@@ -305,9 +308,9 @@ export const projects: Project[] = [
         summary:
           'Google Play’de yayımladığım Android ve Wear OS antrenman günlüğü. Programları, set kayıtlarını ve fiziksel gelişim takibini bir araya getiriyor.',
         overview:
-          'Racker’ı günlük antrenman kaydını telefon ve saat üzerinde birlikte yönetebilmek için geliştirdim. Hesap açmadan, kayıtları cihazda tutarak kullanılabiliyor.',
+          'Racker 1.0.1’de antrenman planlar, setleri veya süreye dayalı kardiyoyu kaydeder ve geçmiş performansınızı izlersiniz. Temel takip hesap açmadan ve internet bağlantısı olmadan çalışır.',
         technicalDetails:
-          'Telefon uygulaması React Native, Expo ve TypeScript; saat uygulaması Kotlin ve Jetpack Compose kullanır. Antrenman ve ölçüm kayıtları telefonun SQLite veritabanında tutulur. Wear Data Layer, saati telefonun yönettiği aktif antrenman durumuyla eşler.',
+          'Telefonda React Native, Expo ve TypeScript arayüzü antrenman ve ölçümleri SQLite’ta saklar. Saatte Kotlin ve Jetpack Compose kullanılır. Wearable Data Layer, aktif antrenman ve set durumunu telefonla saat arasında eşler.',
         process:
           'Planlama, aktif antrenman ve geçmiş ekranlarını günlük kullanım etrafında geliştirdim. İşlevleri fiziksel Android ve Wear OS cihazlarında test ettim.',
       },
@@ -325,7 +328,7 @@ export const projects: Project[] = [
       'Kotlin',
       'Jetpack Compose',
       'Wear OS',
-      'Wear Data Layer',
+      'Wearable Data Layer',
       'DataStore',
     ],
     visibility: 'private',
@@ -337,9 +340,9 @@ export const projects: Project[] = [
         summary:
           'An unpublished Android project bringing phone media, volume and app controls to a Wear OS watch. Development is paused, with plans to return to it.',
         overview:
-          'Developed after Racker, Bilekten combines media, favourite apps, shortcuts, flashlight and Find Phone controls in phone and watch interfaces.',
+          'Control media and volume from the watch, open favorite apps through shortcuts, or send a camera request to a supported phone. The Android companion reports the command status back to the watch.',
         technicalDetails:
-          'Kotlin and Jetpack Compose interfaces exchange commands and state through Wear Data Layer; DataStore keeps user preferences. Media and device controls depend on Android permissions and device capabilities.',
+          'Kotlin and Jetpack Compose clients exchange shared command and state models through the Wearable Data Layer. DataStore keeps preferences. Availability depends on Android permissions, the active media session, the target app and the connected device.',
       },
       tr: {
         cardSummary:
@@ -347,9 +350,9 @@ export const projects: Project[] = [
         summary:
           'Telefonun medya, ses ve uygulama kontrollerini Wear OS saatine taşıyan, yayınlanmamış Android projesi. Geliştirmeye ara verdim; ileride devam etmeyi planlıyorum.',
         overview:
-          'Racker’dan sonra geliştirdiğim Bilekten; medya, favori uygulamalar, kısayollar, fener ve Telefonumu Bul kontrollerini telefon ve saat arayüzlerinde toplar.',
+          'Saatten medya oynatmayı ve sesi yönetebilir, favori uygulamalara kısayolla ulaşabilir veya desteklenen telefona kamera isteği gönderebilirsiniz. Android uygulaması komutun durumunu saate bildirir.',
         technicalDetails:
-          'Kotlin ve Jetpack Compose arayüzleri Wear Data Layer ile komut ve durum paylaşır; kullanıcı ayarları DataStore’da tutulur. Medya ve cihaz kontrolleri Android izinlerine ve cihaz yeteneklerine bağlıdır.',
+          'Kotlin ve Jetpack Compose istemcileri Wearable Data Layer üzerinden ortak komut ve durum modelleriyle haberleşir. Kullanıcı tercihleri DataStore’da tutulur. İşlemler Android izinlerine, etkin medya oturumuna, hedef uygulamaya ve bağlı cihaza göre değişir.',
       },
     },
   },
@@ -361,7 +364,13 @@ export const projects: Project[] = [
     year: 2026,
     timelineOrder: 9,
     category: { en: 'Academic project', tr: 'Akademik proje' },
-    technologies: ['Python', 'PyTorch', 'EfficientNet', 'RetinaFace'],
+    technologies: [
+      'Python',
+      'PyTorch',
+      'EfficientNet',
+      'RetinaFace',
+      'Grad-CAM',
+    ],
     visibility: 'public',
     collaboration: 'team',
     repositoryUrl: 'https://github.com/ilhanbuilds/deepfake-image-detection',
@@ -370,21 +379,21 @@ export const projects: Project[] = [
         cardSummary:
           'An academic team project examining face manipulation in images and videos.',
         technicalDetails:
-          'Photos use V3 EfficientNet-B0 and Grad-CAM; videos use SBI EfficientNet-B4, RetinaFace and an adaptive 6→12-frame pipeline. Grad-CAM shows model attention rather than a manipulation mask. The video pipeline requires CUDA; separate model evaluations are not combined into one general accuracy figure.',
+          'The photo model’s Grad-CAM heat map highlights regions that contributed to its decision. It does not trace an exact manipulation mask. The video pipeline selects faces with RetinaFace and requires CUDA.',
         summary:
           'An academic team project using deep learning to examine face manipulation in images and videos.',
         overview:
-          'We built a local application for photo analysis and video-frame evaluation, interpreting results within the scope of the model and dataset used.',
+          'We built a local prototype with separate models for photos and video frames. Each pipeline was evaluated on its own test set.',
       },
       tr: {
         cardSummary:
           'Fotoğraf ve videolardaki yüz manipülasyonlarını inceleyen akademik ekip projesi.',
         technicalDetails:
-          'Fotoğraflarda V3 EfficientNet-B0 ve Grad-CAM; videolarda SBI EfficientNet-B4, RetinaFace ve adaptif 6→12 kare akışı kullanılır. Grad-CAM modelin dikkat bölgelerini gösterir; manipülasyon maskesi değildir. Video hattı CUDA gerektirir; ayrı model değerlendirmeleri tek bir genel doğruluk oranına dönüştürülmez.',
+          'Fotoğraf modelinin Grad-CAM ısı haritası kararda öne çıkan bölgeleri gösterir. Kesin bir manipülasyon maskesi üretmez. Video hattı yüzleri RetinaFace ile seçer ve CUDA gerektirir.',
         summary:
           'Fotoğraf ve videolardaki yüz manipülasyonlarını incelemek için geliştirdiğimiz derin öğrenme tabanlı akademik ekip projesi.',
         overview:
-          'Fotoğraf analizi ve video karelerinden değerlendirme yapan yerel bir uygulama geliştirdik. Sonuçları kullanılan modelin ve veri kümesinin kapsamıyla birlikte ele alıyoruz.',
+          'Fotoğrafları ve video karelerini ayrı modellerle değerlendiren yerel bir ekip prototipi geliştirdik. Her hattı kendi test kümesinde değerlendirdik.',
       },
     },
   },
@@ -405,7 +414,9 @@ export const projects: Project[] = [
       'Python',
       'FastAPI',
       'OpenCV',
+      'FFmpeg',
       'AES-GCM',
+      'Argon2id',
     ],
     visibility: 'private',
     collaboration: 'team',
@@ -416,21 +427,21 @@ export const projects: Project[] = [
         cardSummary:
           'Ongoing team research into face blurring and encrypted video archives.',
         technicalDetails:
-          'A React/TypeScript interface works with Python/FastAPI services. Face detection uses OpenCV YuNet, local records use SQLite, and archive encryption uses AES-GCM. Live-stream integration and protection continuity remain separate research topics.',
+          'The React and TypeScript workspace connects to a local Python/FastAPI service. OpenCV YuNet handles face detection, FFmpeg processes video and SQLite stores local records. AES-GCM encrypts packages, and the password flow uses Argon2id. Live-stream integration remains a research topic.',
         summary:
           'A local team prototype for blurring face regions in video, encrypted archiving and key-authorized restoration.',
         overview:
-          'We are developing a workflow for video preview, reviewing and correcting face boxes, and protecting selected regions. The project remains in research and development.',
+          'After importing a video, users review face detections by person and approve the regions to protect. Selected faces are blurred and their original regions are stored in a separate encrypted package. Authorized users can open the package and restore selected regions.',
       },
       tr: {
         cardSummary:
           'Yüz bulanıklaştırma ve şifreli arşivleme üzerine devam eden ekip araştırması.',
         technicalDetails:
-          'React/TypeScript arayüzü Python/FastAPI servisleriyle çalışır. Yüz tespitinde OpenCV YuNet, yerel kayıtlarda SQLite, arşiv şifrelemesinde AES-GCM kullanılır. Canlı yayın entegrasyonu ve koruma sürekliliği ayrı araştırma konularıdır.',
+          'React ve TypeScript çalışma alanı yerel Python/FastAPI servisine bağlanır. OpenCV YuNet yüz tespitinde, FFmpeg video işlemede ve SQLite yerel kayıtlarda kullanılır. Paketler AES-GCM ile şifrelenir, parola akışında Argon2id kullanılır. Canlı yayın entegrasyonu araştırma aşamasında.',
         summary:
           'Videolardaki yüz bölgelerini bulanıklaştırma, şifreli arşivleme ve anahtarla yetkili geri yükleme üzerine geliştirdiğimiz yerel ekip prototipi.',
         overview:
-          'Video ön izlemesi, yüz kutularını inceleme/düzeltme ve seçilen bölgeleri koruma akışını birlikte geliştiriyoruz. Proje araştırma ve geliştirme aşamasında.',
+          'Video içe aktarıldıktan sonra yüz tespitleri kişi bazında incelenir ve korunacak bölgeler onaylanır. Seçilen yüzler bulanıklaştırılır, özgün bölgeler ayrı bir şifreli pakete alınır. Paket yetkili olarak açıldığında seçili bölgeler geri yüklenebilir.',
       },
     },
   },
@@ -464,13 +475,11 @@ export const projects: Project[] = [
         summary:
           'KüpÇöz, 50 döndürmeli bulmacayı tarayıcıda etkileşimli olarak inceleyebildiğim bir stüdyo. Kullanıcı bir model seçip hamle yapabiliyor, kendi küpünün renklerini girebiliyor veya çözümü adım adım izleyebiliyor.',
         overview:
-          'Projeyi RubikRL adıyla, 3×3 küpte bir Double DQN ajanının neler öğrenebildiğini araştırmak için başlattım. Küp motorunu daha sonra farklı mekanizmalara açıp bir simülatör, çözüm oynatıcı ve etkileşimli rehberler geliştirdim. KüpÇöz 1.0.0 bu çalışmanın herkese açık tarayıcı sürümü. Katalogda 50 model, 49 çözücü/rehber ve 34 fiziksel renk editörü bulunur.',
+          'Bir model seçip katmanları 3B sahnede çevirebilir, çözümü adım adım oynatabilir ya da rehberle ilerleyebilirsiniz. Uygun modellerde fiziksel bulmacanızın renklerini girip kendi durumunuzdan başlayabilirsiniz.',
         process:
-          'Önce hamlelerin küp durumunu nasıl değiştirdiğini modelledim. Ardından fizik kurallarını gerçekçi bir 3B sahne ve çözüm adımlarıyla birleştirdim. Farklı bulmaca aileleri eklenince katman, eksen ve parçaların birbirine bağlı olması gibi kuralları her mekanizma için ayrı doğruladım.',
+          'Projeye RubikRL adıyla 3×3 küp üzerinde Double DQN deneyleriyle başladım. Python, NumPy, PyTorch ve FastAPI araştırma araçlarında yer alır. Stüdyodaki Adaptive V2 ayrı bir çözücüdür. Double DQN deneyleri genel 3×3 çözümünü göstermedi.',
         technicalDetails:
-          'React ve TypeScript arayüzü, Three.js ve React Three Fiber sahnelerini yönetiyor. Çözücüler Web Workers içinde çalışıyor ve hamle dizileri fizik motoruyla kontrol ediliyor. Vite derlemesi GitHub Pages’te statik olarak sunuluyor. Python, NumPy, PyTorch ve FastAPI eğitim ve değerlendirme tarafındaki ayrı araştırma araçlarında kullanılıyor. Araştırma tarafındaki Double DQN genel 3×3 çözümü göstermedi; üründeki Adaptive V2 bu deneyden ayrıdır.',
-        lessons:
-          'Bir modelin iyi bir hamle önermesi kadar, hamlenin legal olması ve bütün çözümün fizik motorunda tekrar edilebilmesi önemli. Simülasyonu, çözücüyü ve ölçümü ayrı tutmak hem arayüzü hem deneyleri denetlemeyi kolaylaştırdı.',
+          'React ve TypeScript arayüzü, Three.js ve React Three Fiber ile 3B sahneyi yönetir. Çözücüler Web Workers içinde çalışır, bulmaca motoru hamlelerin ilgili mekanizmaya uygunluğunu denetler. Vite ile derlenen uygulama GitHub Pages’te sunulur.',
       },
       en: {
         cardSummary:
@@ -478,13 +487,11 @@ export const projects: Project[] = [
         summary:
           'KüpÇöz brings 50 twisty puzzles into an interactive browser studio. Users can select a model and make moves, enter the colors of a physical cube, or follow a solution one move at a time.',
         overview:
-          'I started the project as RubikRL to explore what a Double DQN agent could learn on the 3×3 cube. I later extended the cube engine to support more mechanisms and built a simulator, solution playback, and interactive guides. KüpÇöz 1.0.0 is the public browser release of that work. The catalog contains 50 models, 49 solvers/guides and 34 physical color editors.',
+          'Choose a model, turn its layers in 3D, replay a solution or work through a guide. On supported models you can enter a physical puzzle’s colors and start from that state.',
         process:
-          'I first modeled how moves change a cube’s state, then connected those rules to a 3D scene and solution steps. As the catalog expanded, I checked the layer, axis, and linked-piece rules for each mechanism separately.',
+          'I started the project as RubikRL with Double DQN experiments on the 3×3. The research tools use Python, NumPy, PyTorch and FastAPI. The studio’s Adaptive V2 is a separate solver. The Double DQN experiments did not establish general 3×3 solving.',
         technicalDetails:
-          'React and TypeScript drive the interface, with Three.js and React Three Fiber for rendering. Solvers run in Web Workers, and the puzzle engine checks the move sequences. Vite builds the static site for GitHub Pages. Python, NumPy, PyTorch, and FastAPI are used in separate research tools for training and evaluation. The Double DQN research has not demonstrated general 3×3 solving; the product’s Adaptive V2 is separate from that experiment.',
-        lessons:
-          'A proposed move must be legal, and the full solution must replay correctly in the puzzle engine. Keeping simulation, solving, and evaluation separate made both the interface and the experiments easier to verify.',
+          'React and TypeScript drive the interface, with Three.js and React Three Fiber rendering the scene. Web Workers run the solvers, and the puzzle engine checks moves against each mechanism’s rules. Vite builds the application for GitHub Pages.',
       },
     },
   },

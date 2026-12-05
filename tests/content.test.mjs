@@ -17,6 +17,38 @@ async function files(dir) {
   ).flat();
 }
 
+test('all approved v1.2.0 source assets remain byte-identical and no audit assets are added', async () => {
+  const { sha256 } = JSON.parse(
+    await readFile('tests/fixtures/approved-v1.2.0-assets.json', 'utf8'),
+  );
+  const normalized = (path) => path.replaceAll('\\', '/');
+  const publicMedia = (await files('public')).filter((path) =>
+    /\.(png|webp|jpe?g|svg|ico|pdf|avif|gif)$/i.test(path),
+  );
+  assert.deepEqual(
+    [...(await files('src/assets')), ...publicMedia].map(normalized).sort(),
+    Object.keys(sha256).sort(),
+  );
+  for (const [path, hash] of Object.entries(sha256)) {
+    assert.equal(
+      createHash('sha256')
+        .update(await readFile(path))
+        .digest('hex'),
+      hash,
+      path,
+    );
+  }
+});
+
+test('build excludes rejected projects and audit materials', async () => {
+  const rejected = /arduino-guvenlik|film-tavsiye|labverse|projectaudit/i;
+  for (const path of await files('dist')) {
+    assert.doesNotMatch(path, rejected);
+    if (/\.(html|xml)$/.test(path))
+      assert.doesNotMatch(await readFile(path, 'utf8'), rejected, path);
+  }
+});
+
 test('build contains only the approved project routes in both languages', async () => {
   const slugs = [
     'idleoyun',
@@ -424,7 +456,8 @@ test('career previews are approved metadata-free bitmaps; original certificate i
   ]);
   const html = await readFile('dist/about/index.html', 'utf8');
   assert.ok(html.includes('UR-GE Yazılım'));
-  assert.ok(html.includes('Henüz sertifika almadım'));
+  assert.ok(html.includes('Eğitim devam ediyor'));
+  assert.equal(html.includes('Henüz sertifika almadım'), false);
   assert.ok(html.includes('2027'));
   assert.equal(html.includes('verificationUrl'), false);
   for (const prefix of ['', 'en/']) {

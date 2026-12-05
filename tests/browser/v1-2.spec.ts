@@ -69,12 +69,18 @@ for (const prefix of ['', '/en']) {
       'Odoo Technical Workshop',
     );
     await expect(page.locator('#certificates')).toContainText(
-      prefix ? 'No certificate has been awarded' : 'Henüz sertifika almadım',
+      prefix ? 'Training in progress' : 'Eğitim devam ediyor',
+    );
+    await expect(page.locator('#certificates')).not.toContainText(
+      /No certificate has been awarded|Henüz sertifika almadım/,
     );
     await page.locator('#certificate-preview .gallery-image-link').click();
     await expect(page.getByRole('dialog')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).not.toBeVisible();
+    await expect(
+      page.locator('#certificate-preview .gallery-image-link'),
+    ).toBeFocused();
     await page.locator('.profile-nav a[href="#education"]').click();
     await expect
       .poll(

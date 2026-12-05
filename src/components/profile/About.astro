@@ -15,30 +15,9 @@ const { locale } = Astro.props;
 const en = locale === 'en',
   t = copy[locale];
 const sections = en
-  ? [
-      'About',
-      'Experience',
-      'Education',
-      'Focus areas',
-      'Certificates',
-      'Contact',
-    ]
-  : [
-      'Hakkımda',
-      'Deneyim',
-      'Eğitim',
-      'Odak alanlarım',
-      'Sertifikalar',
-      'İletişim',
-    ];
-const ids = [
-  'profile',
-  'experience',
-  'education',
-  'focus',
-  'certificates',
-  'contact',
-];
+  ? ['About', 'Experience', 'Education', 'Focus areas', 'Certificates']
+  : ['Hakkımda', 'Deneyim', 'Eğitim', 'Odak alanlarım', 'Sertifikalar'];
+const ids = ['profile', 'experience', 'education', 'focus', 'certificates'];
 const focus = en
   ? [
       ['Software development', 'Web and mobile applications.', 'external'],
@@ -64,30 +43,62 @@ const focus = en
       ['Yapay zekâ', 'Makine öğrenmesi ve bilgisayarlı görü.', 'activity'],
       ['Giyilebilir teknolojiler', 'Android ve Wear OS.', 'watch'],
     ];
-const certificateImages = certifications.flatMap((c) =>
-  c.preview && c.previewAlt ? [{ src: c.preview, alt: c.previewAlt }] : [],
-);
 ---
 
 <div class="profile-layout">
-  <nav class="profile-nav" aria-label={en ? 'On this page' : 'Bu sayfada'}>
-    {sections.map((label, i) => (
-      <a href={`#${ids[i]}`}>{label}</a>
-    ))}
-  </nav>
-  <div class="profile-content">
-    <section class="profile-intro" id="profile" data-profile-section>
-      <figure class="about-portrait">
-        <Image
-          src={profile.portrait}
-          alt={en ? 'Portrait of İlhan Kılıç.' : 'İlhan Kılıç’ın portresi.'}
-          widths={[300, 480, 600]}
-          sizes="(max-width:767px) 220px, 280px"
-          loading="eager"
-        />
-      </figure>
+  <aside class="profile-sidebar" aria-label={profile.name}>
+    <figure class="about-portrait">
+      <Image
+        src={profile.portrait}
+        alt={en ? 'Portrait of İlhan Kılıç.' : 'İlhan Kılıç’ın portresi.'}
+        widths={[300, 480, 600]}
+        sizes="(max-width:767px) 200px, 254px"
+        loading="eager"
+      />
+    </figure>
+    <div class="profile-identity">
+      <p class="profile-name">{profile.name}</p>
+      <p>
+        {en
+          ? 'Computer Engineering Student'
+          : 'Bilgisayar Mühendisliği Öğrencisi'}
+      </p>
+      <p class="meta">{profile.location[locale]}</p>
+    </div>
+    <div class="profile-social">
+      <a href={profile.github}>
+        <Icon name="github" /> GitHub
+      </a>
+      <a href={profile.linkedin}>
+        <Icon name="linkedin" /> LinkedIn
+      </a>
+      <a href={route(locale, 'resume')}>
+        <Icon name="document" /> {t.resume}
+      </a>
+    </div>
+    <div class="profile-contact" id="contact">
       <div>
-        <p class="eyebrow">{profile.location[locale]}</p>
+        <p>{t.professionalContact}</p>
+        <a href={`mailto:${profile.professionalEmail}`}>
+          {profile.professionalEmail}
+        </a>
+      </div>
+      <div>
+        <p>{t.developerContact}</p>
+        <a href={`mailto:${profile.developerEmail}`}>
+          {profile.developerEmail}
+        </a>
+      </div>
+    </div>
+  </aside>
+  <div class="profile-content">
+    <nav class="profile-nav" aria-label={en ? 'On this page' : 'Bu sayfada'}>
+      {sections.map((label, i) => (
+        <a href={`#${ids[i]}`}>{label}</a>
+      ))}
+    </nav>
+    <section class="profile-intro" id="profile">
+      <div>
         <h1>{en ? 'About me' : 'Hakkımda'}</h1>
         <p>{t.aboutBody}</p>
         <p>
@@ -95,12 +106,9 @@ const certificateImages = certifications.flatMap((c) =>
             ? 'I build mobile and web applications, and explore machine learning through individual projects and shared research.'
             : 'Bireysel projeler ve ekip araştırmalarıyla mobil/web uygulamaları geliştiriyor, makine öğrenmesi üzerine çalışıyorum.'}
         </p>
-        <a class="text-link" href={route(locale, 'resume')}>
-          {en ? 'View my resume' : 'Özgeçmişimi incele'} →
-        </a>
       </div>
     </section>
-    <section id="experience" data-profile-section>
+    <section id="experience">
       <h2>{sections[1]}</h2>
       {experience.map((e) => (
         <article class="profile-record">
@@ -122,7 +130,7 @@ const certificateImages = certifications.flatMap((c) =>
         </article>
       ))}
     </section>
-    <section id="education" data-profile-section>
+    <section id="education">
       <h2>{sections[2]}</h2>
       {education.map((e) => (
         <article class="profile-record">
@@ -137,7 +145,7 @@ const certificateImages = certifications.flatMap((c) =>
         </article>
       ))}
     </section>
-    <section id="focus" data-profile-section>
+    <section id="focus">
       <h2>{sections[3]}</h2>
       <ul class="focus-list">
         {focus.map(([title, description, icon]) => (
@@ -151,137 +159,83 @@ const certificateImages = certifications.flatMap((c) =>
         ))}
       </ul>
     </section>
-    <section id="certificates" data-profile-section>
+    <section id="certificates">
       <h2>{en ? 'Certificates & learning' : 'Sertifikalar ve eğitimler'}</h2>
       <div class="learning-list">
         {certifications.map((c) => (
-          <article>
-            <p class="meta">
-              {c.issuer} {c.dateLabel && `· ${c.dateLabel[locale]}`}
-            </p>
-            <h3>{c.title[locale]}</h3>
-            <p class="learning-status">
-              {c.status === 'completed'
-                ? en
-                  ? 'Completed'
-                  : 'Tamamlandı'
-                : en
-                  ? 'Training in progress'
-                  : 'Eğitim devam ediyor'}
-            </p>
-            <p>{c.description[locale]}</p>
-            {c.preview && (
-              <a class="text-link" href={c.preview.src} data-certificate-open>
-                {en ? 'View certificate' : 'Sertifikayı görüntüle'} ↓
-              </a>
-            )}
-            {c.verificationUrl && (
-              <a class="text-link" href={c.verificationUrl}>
-                {en ? 'Verify certificate' : 'Sertifikayı doğrula'}
-              </a>
+          <article
+            class:list={['learning-record', { 'with-document': c.preview }]}
+          >
+            <div>
+              <p class="meta">
+                {c.issuer} {c.dateLabel && `· ${c.dateLabel[locale]}`}
+              </p>
+              <h3>{c.title[locale]}</h3>
+              <p class="learning-status">
+                {c.status === 'completed'
+                  ? en
+                    ? 'Completed'
+                    : 'Tamamlandı'
+                  : en
+                    ? 'Training in progress'
+                    : 'Eğitim devam ediyor'}
+              </p>
+              <p>{c.description[locale]}</p>
+              {c.verificationUrl && (
+                <a class="text-link" href={c.verificationUrl}>
+                  {en ? 'Verify certificate' : 'Sertifikayı doğrula'}
+                </a>
+              )}
+            </div>
+            {c.preview && c.previewAlt && (
+              <div id="certificate-preview">
+                <Gallery
+                  images={[{ src: c.preview, alt: c.previewAlt }]}
+                  locale={locale}
+                  title={c.title[locale]}
+                  documentLabel={
+                    en ? 'View certificate' : 'Sertifikayı görüntüle'
+                  }
+                />
+              </div>
             )}
           </article>
         ))}
-      </div>
-      <div id="certificate-preview">
-        <Gallery
-          images={certificateImages}
-          locale={locale}
-          title={en ? 'Completion document' : 'Tamamlama belgesi'}
-        />
-      </div>
-    </section>
-    <section id="contact" data-profile-section>
-      <h2>{sections[5]}</h2>
-      <div class="profile-contact">
-        <div>
-          <h3>{t.professionalContact}</h3>
-          <a href={`mailto:${profile.professionalEmail}`}>
-            <Icon name="mail" />
-            {profile.professionalEmail}
-          </a>
-        </div>
-        <div>
-          <h3>{t.developerContact}</h3>
-          <a href={`mailto:${profile.developerEmail}`}>
-            <Icon name="mail" />
-            {profile.developerEmail}
-          </a>
-        </div>
-      </div>
-      <div class="contact-actions">
-        <a href={profile.linkedin}>
-          <Icon name="linkedin" />
-          LinkedIn
-        </a>
-        <a href={profile.github}>
-          <Icon name="github" />
-          GitHub
-        </a>
-        <a href={route(locale, 'resume')}>
-          <Icon name="download" />
-          {t.resume}
-        </a>
       </div>
     </section>
   </div>
 </div>
 <script>
-  document
-    .querySelectorAll<HTMLAnchorElement>('[data-certificate-open]')
-    .forEach((link) =>
-      link.addEventListener('click', (event) => {
-        const trigger = document.querySelector<HTMLAnchorElement>(
-          '#certificate-preview .gallery-image-link',
-        );
-        if (trigger && typeof HTMLDialogElement !== 'undefined') {
-          event.preventDefault();
-          trigger.click();
-        }
-      }),
-    );
-
-  const sections = [
-    ...document.querySelectorAll<HTMLElement>('[data-profile-section]'),
-  ];
   const links = [
     ...document.querySelectorAll<HTMLAnchorElement>('.profile-nav a'),
   ];
   const update = () => {
-    let current = sections[0];
-    for (const section of sections)
-      if (section.getBoundingClientRect().top <= 180) current = section;
+    const hash = window.location.hash || '#profile';
     links.forEach((link) => {
-      if (link.hash === `#${current!.id}`)
-        link.setAttribute('aria-current', 'location');
+      if (link.hash === hash) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
   };
-  const observer = new IntersectionObserver(update, {
-    rootMargin: '-100px 0px -60% 0px',
-    threshold: [0, 1],
-  });
-  sections.forEach((s) => observer.observe(s));
+  window.addEventListener('hashchange', update);
   update();
 </script>
 <style>
   .profile-layout {
     display: grid;
-    grid-template-columns: 135px minmax(0, 1fr);
-    gap: 2rem;
-    padding-block: 2rem 3rem;
+    grid-template-columns: minmax(225px, 254px) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(1.5rem, 4vw, 3rem);
   }
   .profile-nav {
-    position: sticky;
-    top: 90px;
-    align-self: start;
     display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
+    flex-wrap: wrap;
+    gap: 0 1.15rem;
+    border-bottom: 1px solid var(--border);
     font-size: 0.875rem;
   }
   .profile-nav a {
-    padding: 0.4rem 0;
+    padding: 0.6rem 0;
+    min-height: 44px;
   }
   .profile-nav [aria-current] {
     color: var(--accent);
@@ -297,15 +251,6 @@ const certificateImages = certifications.flatMap((c) =>
     padding-block: 1.5rem;
     border-bottom: 1px solid var(--border);
   }
-  .profile-content > section:first-child {
-    padding-top: 0;
-  }
-  .profile-intro {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 1.75rem;
-    align-items: start;
-  }
   .profile-intro h1 {
     font-size: clamp(2rem, 4vw, 2.75rem);
     margin: 0.5rem 0 1rem;
@@ -313,14 +258,42 @@ const certificateImages = certifications.flatMap((c) =>
   .profile-intro p + p {
     margin-top: 0.8rem;
   }
-  .profile-intro .text-link {
-    display: inline-block;
-    margin-top: 1rem;
-  }
-  .profile-intro .about-portrait {
+  .profile-sidebar .about-portrait {
     margin: 0;
     width: 100%;
-    max-width: 280px;
+    max-width: 254px;
+  }
+  .profile-identity {
+    margin-top: 1.75rem;
+  }
+  .profile-name {
+    font-size: 1.55rem;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    margin-bottom: 0.2rem;
+  }
+  .profile-identity .meta {
+    margin-top: 0.3rem;
+  }
+  .profile-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin-top: 0.6rem;
+    padding-block: 0.35rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .profile-social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    font-size: 0.875rem;
+  }
+  .profile-social :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
   }
   .profile-record {
     display: flex;
@@ -369,8 +342,7 @@ const certificateImages = certifications.flatMap((c) =>
   }
   .learning-list {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
+    gap: 1rem;
     margin-top: 1.1rem;
   }
   .learning-list h3 {
@@ -390,70 +362,54 @@ const certificateImages = certifications.flatMap((c) =>
     display: inline-block;
     margin-top: 0.7rem;
   }
-  #certificate-preview :global(.screenshot-gallery) {
-    margin: 1rem 0 0;
-    padding: 1rem 0 0;
+  .learning-record {
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
   }
-  #certificate-preview :global(.gallery-heading) {
-    display: none;
-  }
-  #certificate-preview :global(.screenshot-grid) {
-    grid-template-columns: minmax(0, 260px);
+  .learning-record.with-document {
+    display: grid;
+    grid-template-columns: minmax(0, 390px) minmax(120px, 184px);
+    align-items: start;
+    gap: 1.2rem;
   }
   .profile-contact {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin-block: 1rem;
+    gap: 0.65rem;
+    margin-top: 1rem;
   }
-  .profile-contact h3 {
-    font-size: 0.875rem;
-    margin-bottom: 0.4rem;
+  .profile-contact p {
+    font-size: 0.8rem;
+    color: var(--muted);
   }
   .profile-contact a {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    min-height: 36px;
+    font-size: 0.95rem;
     overflow-wrap: anywhere;
-  }
-  .contact-actions {
-    margin-top: 1rem;
-  }
-  @media (max-width: 1023px) {
-    .profile-layout {
-      grid-template-columns: 1fr;
-    }
-    .profile-nav {
-      position: static;
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 0.3rem 1rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.8rem;
-    }
-    .profile-intro {
-      grid-template-columns: 200px 1fr;
-    }
   }
   @media (max-width: 767px) {
     .profile-layout {
+      grid-template-columns: minmax(0, 1fr);
       gap: 1.25rem;
       padding-top: 1rem;
     }
-    .profile-intro {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-    .profile-intro .about-portrait {
+    .profile-sidebar .about-portrait {
       width: 200px;
     }
-    .focus-list,
-    .learning-list,
-    .profile-contact {
+    .focus-list {
       grid-template-columns: 1fr;
     }
     .profile-content > section {
       padding-block: 1.5rem;
+    }
+  }
+  @media (max-width: 415px) {
+    .learning-record.with-document {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #certificate-preview {
+      width: min(100%, 180px);
     }
   }
 </style>

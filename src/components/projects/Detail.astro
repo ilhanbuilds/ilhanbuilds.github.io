@@ -2,6 +2,7 @@
 import ProjectArt from './ProjectArt.astro';
 import StoreLink from './StoreLink.astro';
 import ProductFeatures from './ProductFeatures.astro';
+import ProjectEvidence from './ProjectEvidence.astro';
 import Screenshot from './Screenshot.astro';
 import DemoShell from '../demos/DemoShell.astro';
 import SecureCompare from '../demos/SecureCompare.astro';
@@ -11,6 +12,7 @@ import Icon from '../common/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import Gallery from './Gallery.astro';
 import { copy, route, statuses } from '../../i18n';
+import { kupcozIcon } from '../../data/kupcoz-images';
 import type { Locale, Project } from '../../types/content';
 interface Props {
   locale: Locale;
@@ -19,10 +21,21 @@ interface Props {
 const { locale, project: p } = Astro.props;
 const t = copy[locale];
 const content = p.translations[locale];
+const en = locale === 'en';
+const compact = ['hcjeditor', 'calculator', 'idleoyun'].includes(p.id);
+const product = p.id === 'racker' || p.id === 'rubikrl';
+const logo = p.id === 'rubikrl' ? kupcozIcon : p.logo;
 const sections = [
   [t.overview, content.overview],
-  [t.process, content.process],
   [t.technicalDetails, content.technicalDetails],
+  [
+    p.id === 'rubikrl'
+      ? en
+        ? 'RubikRL research'
+        : 'RubikRL araştırması'
+      : t.process,
+    content.process,
+  ],
   [t.lessons, content.lessons],
 ];
 const gallery = [
@@ -32,8 +45,20 @@ const gallery = [
 ].filter((image): image is NonNullable<typeof image> => Boolean(image));
 ---
 
-<Base locale={locale} title={p.title} description={content.summary}>
-  <div class:list={['detail-intro', `detail-${p.id}`]}>
+<Base
+  locale={locale}
+  title={p.title}
+  description={content.summary}
+  mainClass="project-detail"
+  preloadFont={p.id === 'deepfake-detection'}
+>
+  <div
+    class:list={[
+      'detail-intro',
+      `detail-${p.id}`,
+      { 'compact-intro': compact },
+    ]}
+  >
     <div class="detail-lead">
       <a
         class="detail-back button-link secondary"
@@ -49,7 +74,19 @@ const gallery = [
         {p.status && <span class="status">{statuses[locale][p.status]}</span>}
         {p.collaboration === 'team' && <span>{t.team}</span>}
       </div>
-      <h1>{p.title}</h1>
+      <div class="detail-title">
+        {logo && (
+          <span class="detail-logo">
+            <Screenshot
+              image={logo}
+              locale={locale}
+              sizes="42px"
+              loading="eager"
+            />
+          </span>
+        )}
+        <h1>{p.title}</h1>
+      </div>
       <p class="detail-summary">{content.summary}</p>
       <ul class="detail-technologies" aria-label={t.technologies}>
         {p.technologies.map((technology) => (
@@ -57,6 +94,11 @@ const gallery = [
         ))}
       </ul>
       <div class="detail-actions">
+        {p.id === 'racker' && p.storeUrl && (
+          <span class="detail-identity">
+            <StoreLink href={p.storeUrl} locale={locale} />
+          </span>
+        )}
         {p.storeUrl && p.id !== 'racker' && (
           <StoreLink href={p.storeUrl} locale={locale} />
         )}
@@ -83,50 +125,23 @@ const gallery = [
         {p.visibility === 'private' && <span class="meta">{t.private}</span>}
       </div>
     </div>
-    {p.logo && (
-      <div
-        class:list={[
-          'detail-identity',
-          {
-            'racker-product-identity': p.id === 'racker',
-            'kupcoz-identity': p.id === 'rubikrl',
-          },
-        ]}
-      >
-        <span class:list={['detail-logo', { 'has-light-logo': p.logoLight }]}>
-          <Screenshot
-            image={p.logo}
-            locale={locale}
-            sizes={p.id === 'rubikrl' ? '260px' : '96px'}
-            loading="eager"
-          />
-          {p.logoLight && (
-            <span class="light-logo">
-              <Screenshot
-                image={p.logoLight}
-                locale={locale}
-                sizes="260px"
-                loading="eager"
-              />
-            </span>
-          )}
-        </span>
-        {p.id === 'racker' && (
-          <>
-            <span class="meta">Android · Wear OS</span>
-            {p.storeUrl && <StoreLink href={p.storeUrl} locale={locale} />}
-          </>
-        )}
-      </div>
-    )}
-  </div>
-  {p.id === 'rubikrl' && (
     <div class="detail-cover">
-      <ProjectArt project={p} locale={locale} loading="eager" priority />
+      <ProjectArt
+        project={p}
+        locale={locale}
+        loading="eager"
+        priority={product}
+        sizes={
+          compact
+            ? '(max-width: 767px) 90vw, 350px'
+            : '(max-width: 767px) 90vw, (max-width: 1280px) 46vw, 580px'
+        }
+      />
     </div>
-  )}
-  <div class="detail-grid">
+  </div>
+  <div class:list={['detail-grid', { 'compact-detail': compact }]}>
     <div class="prose">
+      {p.id === 'rubikrl' && <ProjectEvidence locale={locale} kind="catalog" />}
       {sections
         .filter(([, text]) => text)
         .map(([heading, text], index) => (
@@ -135,6 +150,9 @@ const gallery = [
             <p>{text}</p>
             {index === 0 && p.productFeatures && (
               <ProductFeatures features={p.productFeatures[locale]} />
+            )}
+            {index === 0 && p.id === 'deepfake-detection' && (
+              <ProjectEvidence locale={locale} kind="evaluation" />
             )}
           </section>
         ))}
@@ -158,28 +176,18 @@ const gallery = [
                 ? 'Current Google Play screenshots, followed by the previously supplied interface compositions.'
                 : 'Güncel Google Play ekranları ve ardından daha önce paylaşılan arayüz kompozisyonları.',
           }
-        : {})}
+        : p.id === 'secureface'
+          ? {
+              note: en
+                ? 'Recorded screens from an earlier prototype.'
+                : 'Önceki prototipten kayıtlı ekranlar.',
+            }
+          : {})}
     />
   )}
   <ProjectNavigation project={p} locale={locale} />
 </Base>
 <style>
-  .racker-product-identity {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.55rem;
-  }
-  .racker-product-identity .detail-logo {
-    margin: 0;
-  }
-  .racker-product-identity .product-name {
-    font-size: 1.25rem;
-  }
-  .racker-product-identity .meta {
-    line-height: 1.4;
-  }
-
   .detail-back {
     display: inline-flex;
     align-items: center;
@@ -188,23 +196,31 @@ const gallery = [
     padding: 0.45rem 0.7rem;
     font-size: 0.85rem;
   }
-</style>
-
-<style>
   .detail-intro {
-    display: flex;
-    justify-content: space-between;
-    gap: 2rem;
-    padding-block: 2rem 1.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    gap: clamp(1.6rem, 4vw, 3.5rem);
+    padding-block: clamp(1.25rem, 4vw, 3rem);
     align-items: center;
   }
+  .compact-intro {
+    max-width: 62rem;
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    padding-block: clamp(1.25rem, 3vw, 2.25rem);
+  }
   .detail-lead {
-    max-width: 48rem;
     min-width: 0;
+  }
+  .detail-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block: 0.7rem;
   }
   .detail-intro h1 {
     font-size: clamp(2rem, 4vw, 2.75rem);
-    margin: 0.7rem 0 1rem;
+    margin: 0;
   }
   .detail-intro .project-tags {
     margin-top: 1rem;
@@ -224,24 +240,37 @@ const gallery = [
   .detail-identity {
     border: 0;
     padding: 0;
-    max-width: 260px;
-    flex: none;
+    min-height: 0;
+    display: inline-flex;
     background: transparent;
   }
   .detail-logo {
     margin: 0;
     display: block;
+    flex: 0 0 42px;
+    width: 42px;
   }
   .detail-grid {
     display: block;
-    margin-block: 1.5rem;
-    padding-top: 1.5rem;
+    margin: 0;
+    padding-block: 1.6rem 1rem;
+    border-top: 1px solid var(--border);
   }
   .detail-grid .prose {
     max-width: 800px;
+    margin-inline: auto;
   }
-  .detail-grid .prose section {
-    margin-bottom: 1.5rem;
+  .detail-grid .prose > section + section {
+    margin-top: 1.65rem;
+  }
+  .detail-grid .prose > section > p {
+    margin-bottom: 0;
+  }
+  .detail-grid .prose :global(.project-evidence) {
+    margin-top: 1.2rem;
+  }
+  .compact-detail .prose {
+    max-width: 720px;
   }
   .detail-grid h2 {
     font-size: 1.5rem;
@@ -262,36 +291,23 @@ const gallery = [
     gap: 0.5rem 1rem;
   }
   .detail-cover {
+    min-width: 0;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  :global(.project-detail .demo-section),
+  :global(.project-detail .secure-comparison),
+  :global(.project-detail .sync-section) {
     max-width: 800px;
-    margin: 1rem auto 1.5rem;
-  }
-  .kupcoz-identity .detail-logo {
-    width: 260px;
-  }
-  .light-logo {
-    display: block;
-  }
-  :global([data-theme='dark']) .light-logo {
-    display: none;
-  }
-  :global([data-theme='light']) .has-light-logo > :global(.screenshot) {
-    display: none;
+    margin-inline: auto;
   }
   @media (max-width: 767px) {
     .detail-intro {
-      align-items: flex-start;
-      flex-direction: column;
+      grid-template-columns: minmax(0, 1fr);
       gap: 1.25rem;
       padding-top: 1rem;
-    }
-    .detail-identity {
-      order: 0;
-    }
-    .kupcoz-identity .detail-logo {
-      width: 200px;
-    }
-    .detail-grid {
-      margin-top: 1rem;
     }
     .detail-summary {
       font-size: 1rem;

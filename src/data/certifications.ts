@@ -45,8 +45,8 @@ export const certifications: LearningRecord[] = [
       en: 'Siber Vatan Training Program',
     },
     description: {
-      tr: 'Ağ analizi, Linux, siber güvenlik ve uygulamalı çalışmalar üzerine eğitimim devam ediyor. Henüz sertifika almadım.',
-      en: 'Ongoing training in network analysis, Linux, cybersecurity and practical exercises. No certificate has been awarded yet.',
+      tr: 'Ağ analizi, Linux ve siber güvenlik üzerine uygulamalı eğitim.',
+      en: 'Practical training in network analysis, Linux and cybersecurity.',
     },
     status: 'in-progress',
   },
