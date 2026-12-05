@@ -29,6 +29,7 @@ test('build contains only the approved project routes in both languages', async 
     'bilekten',
     'deepfake-detection',
     'secureface',
+    'kupcoz',
     'rubikrl',
   ];
   for (const base of ['dist/work', 'dist/en/work', 'dist/tr/work']) {
@@ -60,9 +61,9 @@ test('published text and metadata exclude secrets', async () => {
   }
 });
 
-test('sitemap has all 28 indexable pages and excludes error pages', async () => {
+test('sitemap has all 30 indexable pages and excludes error pages', async () => {
   const xml = await readFile('dist/sitemap-0.xml', 'utf8');
-  assert.equal((xml.match(/<loc>/g) ?? []).length, 28);
+  assert.equal((xml.match(/<loc>/g) ?? []).length, 30);
   assert.equal(xml.includes('404'), false);
   assert.equal(xml.includes('/journey/'), false);
   assert.equal(xml.includes('https://ilhanbuilds.github.io/tr/'), false);
@@ -123,7 +124,7 @@ test('no analytics, trackers, remote fonts or private source links in HTML', asy
       path,
     );
     assert.equal(
-      /https:\/\/github\.com\/ilhanbuilds\/(?:Racker["'/]|SecureFace|RubikRL|kutlumi|Bilekten)/i.test(
+      /https:\/\/github\.com\/ilhanbuilds\/(?:Racker["'/]|SecureFace|RubikRL|KupCoz|kutlumi|Bilekten)/i.test(
         html,
       ),
       false,
@@ -148,9 +149,7 @@ test('only reviewed local images are published without identifying metadata', as
     'lina/light-chat.webp',
     'lina/appearance.webp',
     'lina/welcome.webp',
-    'rubikrl/solved-state.webp',
-    'rubikrl/scrambled-state.webp',
-    'rubikrl/interface.webp',
+
     'personal/portrait.webp',
     'bilekten/phone-overview.webp',
     'bilekten/watch-controls.webp',
@@ -178,6 +177,12 @@ test('only reviewed local images are published without identifying metadata', as
     'secureface/upload.webp',
     'secureface/anonymization.webp',
   ]);
+  const kupcoz = JSON.parse(
+    await readFile('tests/fixtures/approved-kupcoz.json', 'utf8'),
+  );
+  for (const file of Object.keys(kupcoz.files ?? {}))
+    if (file.startsWith('src/assets/images/'))
+      allowed.add(file.replace('src/assets/images/', ''));
   const actual = await files('src/assets/images');
   assert.deepEqual(
     actual
@@ -226,8 +231,12 @@ test('only reviewed truthful promotional covers are imported; withheld face and 
     assert.equal(createHash('sha256').update(bytes).digest('hex'), hash, name);
     const { default: sharp } = await import('sharp');
     const metadata = await sharp(bytes).metadata();
-    assert.equal(metadata.width, 1440, name);
-    assert.equal(metadata.height, 720, name);
+    assert.equal(
+      metadata.width,
+      name.startsWith('kupcoz-') ? 1920 : 1440,
+      name,
+    );
+    assert.equal(metadata.height, name.startsWith('kupcoz-') ? 960 : 720, name);
   }
   for (const [path, target, lang] of [
     ['journey', '/work/', 'tr'],
@@ -355,5 +364,94 @@ test('reviewed versioned social images and truthful public content are preserved
     assert.doesNotMatch(html, /nutrition|beslenme/i, path);
     assert.doesNotMatch(html, /\uFFFD|Ã[¼¶§]|Ä[±Ÿ]|ÅŸ|â€[™œž]/u, path);
     assert.doesNotMatch(html, /play-lh\.googleusercontent/, path);
+  }
+});
+
+test('KüpÇöz approved asset bytes, 17-screen order and current localized routes are exact', async () => {
+  const fixture = JSON.parse(
+    await readFile('tests/fixtures/approved-kupcoz.json', 'utf8'),
+  );
+  assert.equal(fixture.galleryOrder.length, 17);
+  const { default: sharp } = await import('sharp');
+  for (const [path, record] of Object.entries(fixture.files)) {
+    const bytes = await readFile(path);
+    assert.equal(
+      createHash('sha256').update(bytes).digest('hex'),
+      record.sha256,
+      path,
+    );
+    const meta = await sharp(bytes).metadata();
+    assert.equal(meta.width, record.width);
+    assert.equal(meta.height, record.height);
+  }
+  for (const [old, target] of [
+    ['work/rubikrl', '/work/kupcoz/'],
+    ['en/work/rubikrl', '/en/work/kupcoz/'],
+    ['tr/work/rubikrl', '/work/kupcoz/'],
+  ]) {
+    const html = await readFile(`dist/${old}/index.html`, 'utf8');
+    assert.match(html, /name="robots" content="noindex"/);
+    assert.ok(html.includes(target));
+    assert.ok(
+      html.includes('location.search') && html.includes('location.hash'),
+    );
+  }
+  const sitemap = await readFile('dist/sitemap-0.xml', 'utf8');
+  assert.equal(sitemap.includes('/rubikrl/'), false);
+  assert.ok(sitemap.includes('/resume/'));
+  assert.ok(sitemap.includes('/work/kupcoz/'));
+});
+
+test('career previews are approved metadata-free bitmaps; original certificate is not published', async () => {
+  const fixture = JSON.parse(
+    await readFile('tests/fixtures/approved-documents-v1.2.0.json', 'utf8'),
+  );
+  const { default: sharp } = await import('sharp');
+  for (const [path, hash] of Object.entries(fixture)) {
+    const bytes = await readFile(path);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
+    const m = await sharp(bytes).metadata();
+    assert.equal(m.exif, undefined);
+    assert.equal(m.xmp, undefined);
+  }
+  assert.deepEqual((await readdir('src/assets/certificates')).sort(), [
+    'odoo.webp',
+  ]);
+  const html = await readFile('dist/about/index.html', 'utf8');
+  assert.ok(html.includes('UR-GE Yazılım'));
+  assert.ok(html.includes('Henüz sertifika almadım'));
+  assert.ok(html.includes('2027'));
+  assert.equal(html.includes('verificationUrl'), false);
+  for (const prefix of ['', 'en/']) {
+    const resume = await readFile(`dist/${prefix}resume/index.html`, 'utf8');
+    assert.equal(
+      (resume.match(/<a\b[^>]*\sdownload(?:\s|>)/g) || []).length,
+      1,
+    );
+    const home = await readFile(`dist/${prefix}index.html`, 'utf8');
+    assert.equal(home.includes(' download'), false);
+  }
+});
+
+test('v1.2 social composition bytes and metadata use approved versioned PNGs', async () => {
+  const fixture = JSON.parse(
+    await readFile('tests/fixtures/approved-social-v1.2.0.json', 'utf8'),
+  );
+  for (const [name, hash] of Object.entries(fixture)) {
+    const bytes = await readFile(`public/branding/v1.2.0/${name}`);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
+    assert.equal(bytes.readUInt32BE(16), 1200);
+    assert.equal(bytes.readUInt32BE(20), 630);
+  }
+  for (const [prefix, locale] of [
+    ['', 'tr'],
+    ['en/', 'en'],
+  ]) {
+    const html = await readFile(`dist/${prefix}index.html`, 'utf8');
+    assert.ok(
+      html.includes(
+        `https://ilhanbuilds.github.io/branding/v1.2.0/og-${locale}.png`,
+      ),
+    );
   }
 });

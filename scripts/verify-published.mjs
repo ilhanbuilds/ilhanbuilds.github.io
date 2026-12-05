@@ -17,18 +17,22 @@ const slugs = [
   'bilekten',
   'deepfake-detection',
   'secureface',
-  'rubikrl',
+  'kupcoz',
 ];
 const content = [
   '',
   'work/',
   'journey/',
   'about/',
+  'resume/',
   ...slugs.map((slug) => `work/${slug}/`),
 ];
 const routes = [
   ...content.map((path) => `/${path}`),
   ...content.map((path) => `/en/${path}`),
+  '/work/rubikrl/',
+  '/en/work/rubikrl/',
+  '/tr/work/rubikrl/',
   '/404.html',
   '/en/404/',
   ...content.map((path) => `/tr/${path}`),
@@ -44,8 +48,8 @@ const evidence = {
 };
 const socialImages = [
   '/branding/og-image.png',
-  '/branding/v1.1.1/og-tr.png',
-  '/branding/v1.1.1/og-en.png',
+  '/branding/v1.2.0/og-tr.png',
+  '/branding/v1.2.0/og-en.png',
 ];
 const assets = new Set([
   '/icons/favicon.svg',

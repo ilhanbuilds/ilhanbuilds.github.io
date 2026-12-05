@@ -2,30 +2,28 @@
 <html lang="tr">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'"
     />
-    <title>RubikRL — Etkileşimli küp simülasyonu</title>
+    <title>KüpÇöz — 3×3×3</title>
     <style>
       :root {
         color-scheme: light;
         --bg: #f5f4f0;
-        --surface: #fff;
-        --ink: #171717;
-        --muted: #555;
-        --line: #d4d3cd;
+        --fg: #171717;
+        --muted: #53565c;
+        --line: #deddd7;
         --accent: #0064ce;
       }
-      :root[data-theme='dark'] {
+      html[data-theme='dark'] {
         color-scheme: dark;
-        --bg: #111;
-        --surface: #1c1c1c;
-        --ink: #f0f0f0;
-        --muted: #b8b8b8;
-        --line: #414141;
+        --bg: #171717;
+        --fg: #f0f0f0;
+        --muted: #b2b6bf;
+        --line: #303030;
         --accent: #50adff;
       }
       * {
@@ -33,226 +31,159 @@
       }
       body {
         margin: 0;
-        padding: 24px;
         background: var(--bg);
-        color: var(--ink);
+        color: var(--fg);
         font:
-          16px/1.5 system-ui,
+          15px/1.6 system-ui,
           sans-serif;
       }
-      h1 {
-        font-size: 20px;
-        margin: 0 0 8px;
-        font-weight: 650;
-        letter-spacing: -0.025em;
-      }
-      p {
-        margin: 0;
-        color: var(--muted);
-      }
-      .layout {
-        display: grid;
-        grid-template-columns: minmax(230px, 1fr) minmax(260px, 1fr);
-        gap: 24px;
-        align-items: center;
-        max-width: 900px;
+      main {
+        position: relative;
         margin: auto;
-      }
-      header {
-        grid-column: 1/-1;
+        max-width: 680px;
       }
       .stage {
+        height: 330px;
         position: relative;
-        height: 310px;
-        perspective: 700px;
-        display: grid;
-        place-items: center;
-        touch-action: pan-y;
+        perspective: 900px;
+        overflow: hidden;
+        touch-action: none;
         cursor: grab;
+        outline-offset: -4px;
         user-select: none;
+      }
+      .stage[aria-busy='true'] {
+        cursor: wait;
+      }
+      .stage[aria-busy='true']:after {
+        content: 'Yükleniyor / Loading…';
+        position: absolute;
+        inset: 40% 0;
+        text-align: center;
+        color: var(--muted);
       }
       .stage:active {
         cursor: grabbing;
       }
-      .cube {
+      .cube,
+      .turn-layer {
+        position: absolute;
+        left: 50%;
+        top: 50%;
         width: 0;
         height: 0;
-        position: relative;
         transform-style: preserve-3d;
-        transform: rotateX(-24deg) rotateY(-32deg);
+      }
+      .turn-layer {
+        left: 0;
+        top: 0;
       }
       .sticker {
         position: absolute;
-        left: -26px;
-        top: -26px;
-        width: 52px;
-        height: 52px;
-        border: 3px solid #1b1b1b;
-        border-radius: 7px;
+        left: -25px;
+        top: -25px;
+        width: 50px;
+        height: 50px;
         background: var(--color);
+        border: 3px solid #161819;
+        border-radius: 6px;
         backface-visibility: hidden;
+        box-shadow:
+          inset 0 1px 2px #ffffff66,
+          inset 0 -2px 3px #0002;
       }
-      fieldset {
-        margin: 0 0 16px;
-        padding: 0;
-        border: 0;
-        min-width: 0;
+      .sticker:after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #fff2, transparent 55%, #0001);
+        pointer-events: none;
       }
-      legend {
-        font-size: 14px;
-        font-weight: 650;
-        margin-bottom: 10px;
-      }
-      .turns {
-        display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 7px;
-      }
-      button {
-        min-width: 44px;
-        min-height: 44px;
+      .reset {
+        position: absolute;
+        right: 14px;
+        top: 14px;
+        z-index: 2;
+        width: 44px;
+        height: 44px;
         border: 1px solid var(--line);
-        border-radius: 7px;
-        background: var(--surface);
-        color: var(--ink);
-        padding: 8px;
-        font:
-          600 14px/1.3 system-ui,
-          sans-serif;
+        border-radius: 5px;
+        background: var(--bg);
+        color: var(--fg);
+        font-size: 24px;
         cursor: pointer;
       }
-      button:hover {
-        border-color: var(--accent);
+      .reset:disabled {
+        opacity: 0.4;
+        cursor: wait;
       }
-      button:focus-visible {
+      :focus-visible {
         outline: 2px solid var(--accent);
-        outline-offset: 3px;
-      }
-      .actions,
-      .camera {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 14px;
-      }
-      .actions button {
-        flex: 1;
-      }
-      .camera button {
-        flex: 1;
       }
       .help {
-        font-size: 14px;
-        margin-bottom: 16px;
-      }
-      output {
-        display: block;
-        font-size: 14px;
-        min-height: 42px;
-        padding-top: 12px;
-        border-top: 1px solid var(--line);
-        overflow-wrap: anywhere;
-      }
-      .notation {
+        padding: 0 1rem 1rem;
+        margin: 0;
+        text-align: center;
         color: var(--muted);
-        font:
-          13px/1.6 ui-monospace,
-          monospace;
-        margin-top: 6px;
-        min-height: 21px;
       }
-      @media (max-width: 620px) {
-        body {
-          padding: 18px;
-        }
-        .layout {
-          grid-template-columns: minmax(0, 1fr);
-          gap: 10px;
-        }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+      }
+      noscript p {
+        padding: 1rem;
+      }
+      .stage:before {
+        content: '';
+        position: absolute;
+        bottom: 50px;
+        left: calc(50% - 90px);
+        width: 180px;
+        height: 18px;
+        border-radius: 50%;
+        background: #0002;
+        filter: blur(10px);
+      }
+      @media (max-width: 400px) {
         .stage {
-          height: 255px;
-        }
-        .turns {
-          gap: 5px;
-        }
-        button {
-          padding: 8px 3px;
-        }
-        header {
-          grid-column: auto;
+          height: 310px;
         }
       }
     </style>
   </head>
   <body>
-    <main class="layout">
-      <header>
-        <h1 data-copy="title">Etkileşimli küp simülasyonu</h1>
-        <p data-copy="disclaimer">
-          Bağımsız tarayıcı ön izlemesi. Yapay zekâ modeli veya otomatik çözücü
-          çalıştırılmaz.
-        </p>
-      </header>
-      <div class="stage" aria-label="Döndürülebilir 3B küp" role="img">
+    <main>
+      <div
+        class="stage"
+        tabindex="0"
+        role="application"
+        aria-describedby="help keys"
+        aria-busy="true"
+      >
         <div class="cube" aria-hidden="true"></div>
       </div>
-      <section aria-label="Küp kontrolleri">
-        <fieldset>
-          <legend data-copy="turns">Yüzü çevir</legend>
-          <div class="turns" id="turn-buttons"></div>
-        </fieldset>
-        <p class="help" data-copy="help">
-          U: üst · D: alt · L: sol · R: sağ · F: ön · B: arka. ′ ters yönü
-          belirtir. Klavyede yüz harfi; Shift ile ters yön.
-        </p>
-        <div class="actions">
-          <button type="button" id="shuffle" data-copy="shuffle" disabled>
-            Karıştır
-          </button>
-          <button type="button" id="reset" data-copy="reset" disabled>
-            Sıfırla
-          </button>
-        </div>
-        <fieldset>
-          <legend data-copy="camera">Bakış açısı</legend>
-          <div class="camera">
-            <button type="button" data-camera="left" data-copy="left" disabled>
-              Sola
-            </button>
-            <button
-              type="button"
-              data-camera="right"
-              data-copy="right"
-              disabled
-            >
-              Sağa
-            </button>
-            <button type="button" data-camera="up" data-copy="up" disabled>
-              Yukarı
-            </button>
-            <button type="button" data-camera="down" data-copy="down" disabled>
-              Aşağı
-            </button>
-          </div>
-        </fieldset>
-        <output id="state" aria-live="polite"></output>
-        <p class="notation" id="notation" aria-label="Son hamleler"></p>
-      </section>
+      <button
+        type="button"
+        class="reset"
+        id="reset"
+        disabled
+        aria-label="Küpü sıfırla"
+      >
+        ↺
+      </button>
+      <p class="help" id="help">Katmanı çevirmek için yüzü sürükleyin.</p>
+      <p class="sr-only" id="keys"></p>
+      <output id="state" class="sr-only" aria-live="polite"></output
+      ><noscript
+        ><p>JavaScript gereklidir / JavaScript is required.</p></noscript
+      >
     </main>
     <script src="/demos/cube.js"></script>
-    <script>
-      // Only intrinsic document content sets the frame height; no viewport feedback.
-      const reportHeight = () =>
-        parent.postMessage(
-          {
-            type: 'portfolio-cube-height',
-            height: document.body.getBoundingClientRect().height,
-          },
-          '*',
-        );
-      new ResizeObserver(reportHeight).observe(document.body);
-      document.fonts.ready.then(reportHeight);
-      window.addEventListener('load', reportHeight);
-    </script>
   </body>
 </html>

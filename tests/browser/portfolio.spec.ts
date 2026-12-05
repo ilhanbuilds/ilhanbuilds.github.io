@@ -5,6 +5,7 @@ const paths = [
   '',
   'work/',
   'about/',
+  'resume/',
   ...[
     'idleoyun',
     'calculator',
@@ -16,7 +17,7 @@ const paths = [
     'bilekten',
     'deepfake-detection',
     'secureface',
-    'rubikrl',
+    'kupcoz',
   ].map((slug) => `work/${slug}/`),
 ];
 
@@ -43,7 +44,7 @@ test('every public page has localized metadata, matching language routes and val
       ).toHaveAttribute('content', 'ilhanbuilds');
       await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
         'content',
-        `https://ilhanbuilds.github.io/branding/v1.1.1/og-${prefix === '/en/' ? 'en' : 'tr'}.png`,
+        `https://ilhanbuilds.github.io/branding/v1.2.0/og-${prefix === '/en/' ? 'en' : 'tr'}.png`,
       );
       await expect(page.locator('meta[name="description"]')).toHaveAttribute(
         'content',
@@ -318,7 +319,7 @@ test('projects preserve approved chronology and team attribution', async ({
   await page.goto('/en/journey/');
   const headings = await page.locator('.project-card h3').allTextContents();
   expect(headings).toEqual([
-    'RubikRL',
+    'KüpÇöz',
     'SecureFace',
     'Deepfake Detection',
     'Bilekten',
@@ -377,6 +378,11 @@ for (const theme of ['light', 'dark'] as const) {
       '/404.html',
     ]) {
       await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator('body')).toHaveCSS(
+        'color',
+        theme === 'dark' ? 'rgb(240, 240, 240)' : 'rgb(23, 23, 23)',
+      );
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze();

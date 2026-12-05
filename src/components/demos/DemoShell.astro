@@ -33,12 +33,10 @@ const demos: Record<
   },
   rubikrl: {
     path: 'cube',
-    title: english
-      ? 'Interactive cube simulation'
-      : 'Etkileşimli küp simülasyonu',
+    title: english ? 'Interactive 3×3×3 cube' : 'Etkileşimli 3×3×3 küp',
     description: english
-      ? 'An independently written cube preview: turn faces, rotate the view, shuffle and reset. No model or AI solver runs here.'
-      : 'Bağımsız yazılmış küp ön izlemesi: yüzleri çevirin, görünümü döndürün, karıştırın ve sıfırlayın. Burada model veya AI çözücü çalışmaz.',
+      ? 'An independently written cube preview: drag faces to turn layers, drag the background to orbit, and reset. No model or AI solver runs here.'
+      : 'Bağımsız yazılmış küp ön izlemesi: katmanları yüzlerden sürükleyin, boşlukta kamerayı döndürün ve sıfırlayın. Burada model veya AI çözücü çalışmaz.',
   },
 };
 const demo = demos[id];
@@ -54,6 +52,14 @@ const demo = demos[id];
     <h2>{demo.title}</h2>
     <p class="demo-description">{demo.description}</p>
     <div class="demo-host demo-surface" data-demo-host></div>
+    {id === 'rubikrl' && (
+      <a class="text-link" href="https://ilhanbuilds.github.io/KupCoz/">
+        {english
+          ? 'Open KüpÇöz for solvers and guides'
+          : "Çözücüler ve rehberler için KüpÇöz'ü aç"}{' '}
+        ↗
+      </a>
+    )}
     <noscript>
       <p>
         {english
@@ -171,7 +177,7 @@ const demo = demos[id];
     --demo-height: 600px;
   }
   [data-kind='rubikrl'] .demo-host {
-    --demo-height: 550px;
+    --demo-height: 400px;
   }
   .demo-host :global(.demo-frame) {
     height: var(--demo-height);
@@ -183,7 +189,7 @@ const demo = demos[id];
       --demo-height: 720px;
     }
     [data-kind='rubikrl'] .demo-host {
-      --demo-height: 660px;
+      --demo-height: 400px;
     }
   }
 </style>

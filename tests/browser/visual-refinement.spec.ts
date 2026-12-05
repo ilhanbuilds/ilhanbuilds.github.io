@@ -55,12 +55,11 @@ for (const theme of ['light', 'dark'] as const) {
     await page.evaluate(() => localStorage.setItem('locale', 'tr'));
     await page.goto('/');
     expect(
-      (await page.locator('.primary-project').boundingBox())!.width,
+      (await page.locator('.showcase-slide:first-child').boundingBox())!.width,
     ).toBeGreaterThan(1000);
-    await expect(page.locator('.primary-project img').first()).toHaveAttribute(
-      'src',
-      /overview\./,
-    );
+    await expect(
+      page.locator('.showcase-slide:first-child img').first(),
+    ).toHaveAttribute('src', /overview\./);
     await expect(page.locator('.project-cover figcaption')).toHaveCount(0);
     await page.goto('/work/deepfake-detection/');
     await expect(
@@ -101,7 +100,7 @@ test('Bilekten is newer than Racker, unpublished and paused with real media and 
     await expect(
       page.locator('a[href*="github.com/ilhanbuilds/Bilekten"]'),
     ).toHaveCount(0);
-    await expect(page.locator('.detail-links')).toContainText(
+    await expect(page.locator('.detail-actions')).toContainText(
       prefix ? 'Private source' : 'Kapalı kaynak',
     );
   }
@@ -116,7 +115,7 @@ test('covers use a common complete 2:1 canvas, localized compositions and honest
     await expect(page.locator('#main-nav a[href$="/journey/"]')).toHaveCount(0);
     await expect(
       page.locator('.project-card[data-project="rubikrl"]'),
-    ).toContainText(prefix ? 'In development' : 'Geliştiriliyor');
+    ).toContainText(prefix ? 'Live' : 'Yayında');
     for (const cover of await page.locator('.project-cover').all()) {
       await cover.scrollIntoViewIfNeeded();
       const geometry = await cover
@@ -133,7 +132,7 @@ test('covers use a common complete 2:1 canvas, localized compositions and honest
       if (geometry.fit) expect(geometry.fit).toBe('contain');
     }
     for (const slug of [
-      'rubikrl',
+      'kupcoz',
       'secureface',
       'dinocore',
       'deepfake-detection',
@@ -144,11 +143,17 @@ test('covers use a common complete 2:1 canvas, localized compositions and honest
       'kutlumi',
       'lina',
     ]) {
-      const cover = page.locator(`[data-project="${slug}"] .project-cover`);
+      const cover = page.locator(
+        `[data-project="${slug === 'kupcoz' ? 'rubikrl' : slug}"] .project-cover`,
+      );
       await expect(cover).toHaveAttribute('data-cover-kind', 'composition');
       await expect(cover.locator('img')).toHaveAttribute(
         'src',
-        new RegExp(`${slug}${prefix ? '-en' : ''}\\.`),
+        new RegExp(
+          slug === 'kupcoz'
+            ? `kupcoz-cover-${prefix ? 'en' : 'tr'}\\.`
+            : `${slug}${prefix ? '-en' : ''}\\.`,
+        ),
       );
       await expect(cover.locator('figcaption')).toHaveCount(0);
       await expect(cover.locator('img')).toHaveAttribute(

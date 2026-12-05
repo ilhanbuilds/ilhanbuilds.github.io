@@ -9,7 +9,7 @@ import LegacyRedirect from '../components/navigation/LegacyRedirect.astro';
 export const getStaticPaths = (() => {
   const localized = (['tr', 'en'] as const).flatMap((locale) => {
     const prefix = locale === 'en' ? 'en/' : '';
-    const pages = (['work', 'about'] as const).map((page) => ({
+    const pages = (['work', 'about', 'resume'] as const).map((page) => ({
       params: { path: `${prefix}${page}` },
       props: { locale, page },
     }));
@@ -19,6 +19,10 @@ export const getStaticPaths = (() => {
     }));
     return [
       ...pages,
+      {
+        params: { path: `${prefix}work/rubikrl` },
+        props: { locale, legacyTarget: `/${prefix}work/kupcoz/` },
+      },
       ...details,
       {
         params: { path: `${prefix}journey` },
@@ -37,6 +41,8 @@ export const getStaticPaths = (() => {
     'work',
     'journey',
     'about',
+    'resume',
+    'work/rubikrl',
     '404',
     ...projects.map((project) => `work/${project.slug}`),
   ].map((path) => ({
@@ -46,16 +52,18 @@ export const getStaticPaths = (() => {
       legacyTarget:
         path === '404'
           ? '/404.html'
-          : path === 'journey'
-            ? '/work/'
-            : `/${path ? `${path}/` : ''}`,
+          : path === 'work/rubikrl'
+            ? '/work/kupcoz/'
+            : path === 'journey'
+              ? '/work/'
+              : `/${path ? `${path}/` : ''}`,
     },
   }));
   return [...localized, ...legacy];
 }) satisfies GetStaticPaths;
 interface Props {
   locale: Locale;
-  page?: 'home' | 'work' | 'about' | '404';
+  page?: 'home' | 'work' | 'about' | 'resume' | '404';
   project?: Project;
   legacyTarget?: string;
 }

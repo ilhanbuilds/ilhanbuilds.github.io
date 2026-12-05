@@ -40,7 +40,7 @@ const english = locale === 'en';
             sizes="(max-width: 599px) 90vw, (max-width: 1023px) 45vw, 30vw"
           />
         </a>
-        <figcaption>{image.alt[locale]}</figcaption>
+        <figcaption>{image.caption?.[locale] ?? image.alt[locale]}</figcaption>
       </figure>
     ))}
   </div>

@@ -1,4 +1,5 @@
 ---
+import ProjectArt from './ProjectArt.astro';
 import StoreLink from './StoreLink.astro';
 import ProductFeatures from './ProductFeatures.astro';
 import Screenshot from './Screenshot.astro';
@@ -44,7 +45,9 @@ const gallery = [
       </a>
       <div class="project-tags">
         <span>{p.category[locale]}</span>
+        <span>{p.year}</span>
         {p.status && <span class="status">{statuses[locale][p.status]}</span>}
+        {p.collaboration === 'team' && <span>{t.team}</span>}
       </div>
       <h1>{p.title}</h1>
       <p class="detail-summary">{content.summary}</p>
@@ -53,78 +56,76 @@ const gallery = [
           <li>{technology}</li>
         ))}
       </ul>
-    </div>
-    <div
-      class:list={[
-        'detail-identity',
-        { 'racker-product-identity': p.id === 'racker' },
-      ]}
-      aria-hidden={p.id === 'racker' ? undefined : 'true'}
-    >
-      {p.logo ? (
-        <span class="detail-logo">
-          <Screenshot
-            image={p.logo}
-            locale={locale}
-            sizes="96px"
-            loading="eager"
-          />
-        </span>
-      ) : (
-        <span class="identity-name">{p.title}</span>
-      )}
-      {p.id === 'racker' && <strong class="product-name">Racker</strong>}
-      <span class="meta">{p.category[locale]}</span>
-      {p.id === 'racker' && p.storeUrl && (
-        <>
-          <span class="meta">Android · Wear OS</span>
-          <StoreLink href={p.storeUrl} locale={locale} />
-        </>
-      )}
-    </div>
-  </div>
-  <div class="detail-grid">
-    <aside>
-      <dl class="project-facts">
-        <div>
-          <dt>{t.year}</dt>
-          <dd>{p.year}</dd>
-        </div>
-        {p.collaboration && (
-          <div>
-            <dt>{t.collaboration}</dt>
-            <dd>{p.collaboration === 'team' ? t.team : t.solo}</dd>
-          </div>
-        )}
-      </dl>
-      <div class="detail-links">
+      <div class="detail-actions">
         {p.storeUrl && p.id !== 'racker' && (
-          <a class="text-link" href={p.storeUrl} rel="noopener noreferrer">
-            {t.store}
+          <StoreLink href={p.storeUrl} locale={locale} />
+        )}
+        {p.demoUrl && (
+          <a class="button-link" href={p.demoUrl} rel="noopener noreferrer">
+            {p.id === 'rubikrl'
+              ? locale === 'tr'
+                ? "KüpÇöz'ü aç"
+                : 'Open KüpÇöz'
+              : t.demo}
+            <Icon name="external" />
           </a>
         )}
-        {p.repositoryUrl && (
-          <a class="text-link" href={p.repositoryUrl} rel="noopener noreferrer">
+        {p.repositoryUrl && p.visibility === 'public' && (
+          <a class="text-link" href={p.repositoryUrl}>
             {t.repository}
           </a>
         )}
         {p.documentationUrl && (
-          <a
-            class="text-link"
-            href={p.documentationUrl}
-            rel="noopener noreferrer"
-          >
+          <a class="text-link" href={p.documentationUrl}>
             {t.documentation}
-          </a>
-        )}
-        {p.demoUrl && (
-          <a class="text-link" href={p.demoUrl} rel="noopener noreferrer">
-            {t.demo}
           </a>
         )}
         {p.visibility === 'private' && <span class="meta">{t.private}</span>}
       </div>
-    </aside>
+    </div>
+    {p.logo && (
+      <div
+        class:list={[
+          'detail-identity',
+          {
+            'racker-product-identity': p.id === 'racker',
+            'kupcoz-identity': p.id === 'rubikrl',
+          },
+        ]}
+      >
+        <span class:list={['detail-logo', { 'has-light-logo': p.logoLight }]}>
+          <Screenshot
+            image={p.logo}
+            locale={locale}
+            sizes={p.id === 'rubikrl' ? '260px' : '96px'}
+            loading="eager"
+          />
+          {p.logoLight && (
+            <span class="light-logo">
+              <Screenshot
+                image={p.logoLight}
+                locale={locale}
+                sizes="260px"
+                loading="eager"
+              />
+            </span>
+          )}
+        </span>
+        {p.id === 'racker' && (
+          <>
+            <span class="meta">Android · Wear OS</span>
+            {p.storeUrl && <StoreLink href={p.storeUrl} locale={locale} />}
+          </>
+        )}
+      </div>
+    )}
+  </div>
+  {p.id === 'rubikrl' && (
+    <div class="detail-cover">
+      <ProjectArt project={p} locale={locale} />
+    </div>
+  )}
+  <div class="detail-grid">
     <div class="prose">
       {sections
         .filter(([, text]) => text)
@@ -186,5 +187,114 @@ const gallery = [
     min-height: 44px;
     padding: 0.45rem 0.7rem;
     font-size: 0.85rem;
+  }
+</style>
+
+<style>
+  .detail-intro {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-block: 2rem 1.5rem;
+    align-items: center;
+  }
+  .detail-lead {
+    max-width: 48rem;
+    min-width: 0;
+  }
+  .detail-intro h1 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    margin: 0.7rem 0 1rem;
+  }
+  .detail-intro .project-tags {
+    margin-top: 1rem;
+  }
+  .detail-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.25rem;
+    margin-top: 1rem;
+  }
+  .detail-actions .button-link {
+    display: inline-flex;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .detail-identity {
+    border: 0;
+    padding: 0;
+    max-width: 260px;
+    flex: none;
+    background: transparent;
+  }
+  .detail-logo {
+    margin: 0;
+    display: block;
+  }
+  .detail-grid {
+    display: block;
+    margin-block: 1.5rem;
+    padding-top: 1.5rem;
+  }
+  .detail-grid .prose {
+    max-width: 800px;
+  }
+  .detail-grid .prose section {
+    margin-bottom: 1.5rem;
+  }
+  .detail-grid h2 {
+    font-size: 1.5rem;
+  }
+  .detail-summary {
+    font-size: 1.05rem;
+  }
+  .detail-technologies {
+    margin-top: 1rem;
+  }
+  .detail-technologies li {
+    border: 0;
+    padding: 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .detail-technologies {
+    gap: 0.5rem 1rem;
+  }
+  .detail-cover {
+    max-width: 800px;
+    margin: 1rem auto 1.5rem;
+  }
+  .kupcoz-identity .detail-logo {
+    width: 260px;
+  }
+  .light-logo {
+    display: block;
+  }
+  :global([data-theme='dark']) .light-logo {
+    display: none;
+  }
+  :global([data-theme='light']) .has-light-logo > :global(.screenshot) {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    .detail-intro {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 1.25rem;
+      padding-top: 1rem;
+    }
+    .detail-identity {
+      order: 0;
+    }
+    .kupcoz-identity .detail-logo {
+      width: 200px;
+    }
+    .detail-grid {
+      margin-top: 1rem;
+    }
+    .detail-summary {
+      font-size: 1rem;
+    }
   }
 </style>

@@ -136,11 +136,13 @@ export const copy = {
 
 export const statuses: Record<Locale, Record<Status, string>> = {
   en: {
+    live: 'Live',
     'in-development': 'In development',
     unreleased: 'Unreleased',
     'on-hold': 'On hold',
   },
   tr: {
+    live: 'Yayında',
     'in-development': 'Geliştiriliyor',
     unreleased: 'Yayınlanmadı',
     'on-hold': 'Ara verildi',

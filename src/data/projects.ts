@@ -395,7 +395,10 @@ export const projects: Project[] = [
     title: 'SecureFace',
     year: 2026,
     timelineOrder: 10,
-    category: { en: 'Research & development', tr: 'Araştırma ve geliştirme' },
+    category: {
+      en: 'Research & development',
+      tr: 'Araştırma ve geliştirme',
+    },
     technologies: [
       'React',
       'TypeScript',
@@ -407,8 +410,7 @@ export const projects: Project[] = [
     visibility: 'private',
     collaboration: 'team',
     status: 'in-development',
-    featured: 2,
-    currentlyBuilding: true,
+    featured: 3,
     translations: {
       en: {
         cardSummary:
@@ -435,42 +437,54 @@ export const projects: Project[] = [
   {
     id: 'rubikrl',
     ...projectImages.rubikrl,
-    slug: 'rubikrl',
-    title: 'RubikRL',
+    slug: 'kupcoz',
+    title: 'KüpÇöz',
     year: 2026,
     timelineOrder: 11,
-    category: { en: 'Reinforcement learning', tr: 'Pekiştirmeli öğrenme' },
+    category: {
+      tr: 'Etkileşimli 3B web uygulaması',
+      en: 'Interactive 3D web application',
+    },
     technologies: [
-      'Python',
-      'PyTorch',
-      'Double DQN',
-      'FastAPI',
       'React',
+      'TypeScript',
       'Three.js',
+      'React Three Fiber',
+      'Web Workers',
+      'Vite',
     ],
     visibility: 'private',
-    status: 'in-development',
-    currentlyBuilding: true,
+    demoUrl: 'https://ilhanbuilds.github.io/KupCoz/',
+    status: 'live',
+    featured: 2,
     translations: {
-      en: {
-        cardSummary:
-          'Experimental reinforcement learning and Double DQN work on the Rubik’s Cube.',
-        technicalDetails:
-          'A NumPy/FastAPI backend manages cube state, while React, TypeScript and React Three Fiber display moves. Model trials require a validated local PyTorch checkpoint.',
-        summary:
-          'An experimental project exploring reinforcement learning on the 3×3×3 Rubik’s Cube, combining training trials with an interface for inspecting cube states.',
-        overview:
-          'I experiment with a Double DQN agent on a mathematical cube engine and limited scramble depths. General 3×3×3 solving performance has not been demonstrated.',
-      },
       tr: {
         cardSummary:
-          'Rubik küpünde pekiştirmeli öğrenme ve Double DQN üzerine deneysel çalışma.',
-        technicalDetails:
-          'NumPy/FastAPI tabanı küp durumunu yönetir; React, TypeScript ve React Three Fiber arayüzü hareketleri gösterir. PyTorch modelinin denenmesi doğrulanmış yerel checkpoint gerektirir.',
+          'Tarayıcıda döndürmeli bulmacaları denemek, çözmek ve öğrenmek için geliştirdiğim 3B stüdyo.',
         summary:
-          '3×3×3 Rubik küpünde pekiştirmeli öğrenmeyi araştırdığım deneysel proje; eğitim denemeleri ve küp durumlarını inceleyen bir arayüz geliştiriyorum.',
+          'KüpÇöz, 50 döndürmeli bulmacayı tarayıcıda etkileşimli olarak inceleyebildiğim bir stüdyo. Kullanıcı bir model seçip hamle yapabiliyor, kendi küpünün renklerini girebiliyor veya çözümü adım adım izleyebiliyor.',
         overview:
-          'Küpün matematiksel motoru üzerinde Double DQN ajanı ve sınırlı karıştırma derinlikleriyle deneyler yapıyorum. Genel 3×3×3 çözüm başarısı gösterilmiş değil.',
+          'Projeyi RubikRL adıyla, 3×3 küpte bir Double DQN ajanının neler öğrenebildiğini araştırmak için başlattım. Küp motorunu daha sonra farklı mekanizmalara açıp bir simülatör, çözüm oynatıcı ve etkileşimli rehberler geliştirdim. KüpÇöz 1.0.0 bu çalışmanın herkese açık tarayıcı sürümü. Katalogda 50 model, 49 çözücü/rehber ve 34 fiziksel renk editörü bulunur.',
+        process:
+          'Önce hamlelerin küp durumunu nasıl değiştirdiğini modelledim. Ardından fizik kurallarını gerçekçi bir 3B sahne ve çözüm adımlarıyla birleştirdim. Farklı bulmaca aileleri eklenince katman, eksen ve parçaların birbirine bağlı olması gibi kuralları her mekanizma için ayrı doğruladım.',
+        technicalDetails:
+          'React ve TypeScript arayüzü, Three.js ve React Three Fiber sahnelerini yönetiyor. Çözücüler Web Workers içinde çalışıyor ve hamle dizileri fizik motoruyla kontrol ediliyor. Vite derlemesi GitHub Pages’te statik olarak sunuluyor. Python, NumPy, PyTorch ve FastAPI eğitim ve değerlendirme tarafındaki ayrı araştırma araçlarında kullanılıyor. Araştırma tarafındaki Double DQN genel 3×3 çözümü göstermedi; üründeki Adaptive V2 bu deneyden ayrıdır.',
+        lessons:
+          'Bir modelin iyi bir hamle önermesi kadar, hamlenin legal olması ve bütün çözümün fizik motorunda tekrar edilebilmesi önemli. Simülasyonu, çözücüyü ve ölçümü ayrı tutmak hem arayüzü hem deneyleri denetlemeyi kolaylaştırdı.',
+      },
+      en: {
+        cardSummary:
+          'A browser-based 3D studio I built for exploring, solving, and learning twisty puzzles.',
+        summary:
+          'KüpÇöz brings 50 twisty puzzles into an interactive browser studio. Users can select a model and make moves, enter the colors of a physical cube, or follow a solution one move at a time.',
+        overview:
+          'I started the project as RubikRL to explore what a Double DQN agent could learn on the 3×3 cube. I later extended the cube engine to support more mechanisms and built a simulator, solution playback, and interactive guides. KüpÇöz 1.0.0 is the public browser release of that work. The catalog contains 50 models, 49 solvers/guides and 34 physical color editors.',
+        process:
+          'I first modeled how moves change a cube’s state, then connected those rules to a 3D scene and solution steps. As the catalog expanded, I checked the layer, axis, and linked-piece rules for each mechanism separately.',
+        technicalDetails:
+          'React and TypeScript drive the interface, with Three.js and React Three Fiber for rendering. Solvers run in Web Workers, and the puzzle engine checks the move sequences. Vite builds the static site for GitHub Pages. Python, NumPy, PyTorch, and FastAPI are used in separate research tools for training and evaluation. The Double DQN research has not demonstrated general 3×3 solving; the product’s Adaptive V2 is separate from that experiment.',
+        lessons:
+          'A proposed move must be legal, and the full solution must replay correctly in the puzzle engine. Keeping simulation, solving, and evaluation separate made both the interface and the experiments easier to verify.',
       },
     },
   },
@@ -482,6 +496,3 @@ export const timeline = [...projects].sort(
 export const featured = projects
   .filter((p) => p.featured)
   .sort((a, b) => a.featured! - b.featured!);
-export const building = projects.filter(
-  (p) => p.currentlyBuilding && !p.featured,
-);

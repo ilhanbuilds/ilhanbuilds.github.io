@@ -1,5 +1,4 @@
 ---
-import { profile } from '../../data/profile';
 import { copy, route, alternate } from '../../i18n';
 import type { Locale } from '../../types/content';
 import Icon from '../common/Icon.astro';
@@ -12,6 +11,7 @@ const other = locale === 'en' ? 'tr' : 'en';
 const links = [
   ['work', t.work],
   ['about', t.about],
+  ['resume', t.resume],
 ];
 ---
 
@@ -47,9 +47,6 @@ const links = [
             {label}
           </a>
         ))}
-        <a href={profile.resume[locale]} download>
-          {t.resume}
-        </a>
       </nav>
       <div class="header-controls">
         <a

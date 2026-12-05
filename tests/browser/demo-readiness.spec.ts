@@ -23,28 +23,24 @@ for (const language of ['tr', 'en']) {
       });
       await requested;
       const controls = page.locator('button');
-      await expect(controls).toHaveCount(6);
+      await expect(controls).toHaveCount(1);
       for (const control of await controls.all())
         await expect(control).toBeDisabled();
       await expect(page.locator('.cube')).not.toHaveAttribute('data-solved');
       releaseScript();
-      const shuffle = page.getByRole('button', {
-        name: language === 'en' ? 'Shuffle' : 'Karıştır',
-        exact: true,
-      });
-      await expect(shuffle).toBeEnabled();
-      await expect(page.locator('.cube')).toHaveAttribute(
-        'data-solved',
-        'true',
+      await expect(page.locator('#reset')).toBeEnabled();
+      await expect(page.locator('.stage')).toHaveAttribute(
+        'aria-busy',
+        'false',
       );
-      await shuffle.click();
+      await page.locator('.stage').press('f');
       await expect(page.locator('.cube')).toHaveAttribute(
         'data-solved',
         'false',
       );
       await page
         .getByRole('button', {
-          name: language === 'en' ? 'Reset' : 'Sıfırla',
+          name: language === 'en' ? 'Reset cube' : 'Küpü sıfırla',
           exact: true,
         })
         .click();

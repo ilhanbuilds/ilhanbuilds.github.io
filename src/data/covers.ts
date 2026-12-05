@@ -3,8 +3,8 @@ import dinocore from '../assets/covers/dinocore.webp';
 import dinocoreEn from '../assets/covers/dinocore-en.webp';
 import secureface from '../assets/covers/secureface.webp';
 import securefaceEn from '../assets/covers/secureface-en.webp';
-import rubikrl from '../assets/covers/rubikrl.webp';
-import rubikrlEn from '../assets/covers/rubikrl-en.webp';
+import kupcozTr from '../assets/covers/kupcoz-cover-tr.webp';
+import kupcozEn from '../assets/covers/kupcoz-cover-en.webp';
 import deepfakedetection from '../assets/covers/deepfake-detection.webp';
 import deepfakedetectionEn from '../assets/covers/deepfake-detection-en.webp';
 import type { Locale, ProjectImage } from '../types/content';
@@ -69,17 +69,17 @@ export const promotionalCovers: Partial<
   },
   rubikrl: {
     tr: {
-      src: rubikrl,
+      src: kupcozTr,
       alt: {
-        tr: 'RubikRL tanıtımı: pekiştirmeli öğrenme ile deneysel küp araştırması.',
-        en: 'RubikRL promotional artwork: experimental reinforcement learning and cube research.',
+        tr: 'KüpÇöz tanıtımı: 3B bulmaca stüdyosu ve gerçek Türkçe 7×7 uygulama ekranı.',
+        en: 'KüpÇöz promotional artwork: a 3D puzzle studio with the real Turkish 7×7 application interface.',
       },
     },
     en: {
-      src: rubikrlEn,
+      src: kupcozEn,
       alt: {
-        tr: 'RubikRL tanıtımı: pekiştirmeli öğrenme ile deneysel küp araştırması.',
-        en: 'RubikRL promotional artwork: experimental reinforcement learning and cube research.',
+        tr: 'KüpÇöz tanıtımı: 3B bulmaca stüdyosu ve gerçek Türkçe 7×7 uygulama ekranı.',
+        en: 'KüpÇöz promotional artwork: a 3D puzzle studio with the real Turkish 7×7 application interface.',
       },
     },
   },
