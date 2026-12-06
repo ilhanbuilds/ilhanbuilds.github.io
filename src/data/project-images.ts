@@ -1,3 +1,4 @@
+import { kupcozGallery, kupcozLogo, kupcozLogoLight } from './kupcoz-images';
 import deepfakeInterface from '../assets/images/deepfake/interface-anonymized.webp';
 import type { ProjectImage } from '../types/content';
 import idleMenu from '../assets/images/idleoyun/menu.webp';
@@ -12,9 +13,6 @@ import linaDark from '../assets/images/lina/dark-chat.webp';
 import linaLight from '../assets/images/lina/light-chat.webp';
 import linaAppearance from '../assets/images/lina/appearance.webp';
 import linaWelcome from '../assets/images/lina/welcome.webp';
-import rubikSolved from '../assets/images/rubikrl/solved-state.webp';
-import rubikScrambled from '../assets/images/rubikrl/scrambled-state.webp';
-import rubikInterface from '../assets/images/rubikrl/interface.webp';
 import rackerOverview from '../assets/images/racker/overview.webp';
 import rackerPlanning from '../assets/images/racker/android-planning.webp';
 import rackerTracking from '../assets/images/racker/android-tracking.webp';
@@ -37,6 +35,7 @@ interface ProjectMedia {
   gallery?: ProjectImage[];
   timelineImage?: ProjectImage;
   logo?: ProjectImage;
+  logoLight?: ProjectImage;
 }
 
 export const projectImages = {
@@ -276,28 +275,9 @@ export const projectImages = {
     ],
   },
   rubikrl: {
-    coverImage: {
-      src: rubikInterface,
-      alt: {
-        en: 'RubikRL’s cube simulator and manual move controls.',
-        tr: 'RubikRL küp simülatörü ve elle hamle kontrolleri.',
-      },
-    },
-    gallery: [
-      {
-        src: rubikSolved,
-        alt: {
-          en: 'An ordered cube state in the RubikRL simulator.',
-          tr: 'RubikRL simülatöründe düzenli küp durumu.',
-        },
-      },
-      {
-        src: rubikScrambled,
-        alt: {
-          en: 'A scrambled cube in the RubikRL simulator.',
-          tr: 'RubikRL simülatöründe karıştırılmış küp.',
-        },
-      },
-    ],
+    coverImage: kupcozGallery[0]!,
+    logo: kupcozLogo,
+    logoLight: kupcozLogoLight,
+    gallery: kupcozGallery,
   },
 } satisfies Record<string, ProjectMedia>;

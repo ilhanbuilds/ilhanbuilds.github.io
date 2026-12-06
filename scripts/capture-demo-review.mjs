@@ -18,7 +18,7 @@ try {
           'idleoyun',
           'calculator',
           'hcjeditor',
-          'rubikrl',
+          'kupcoz',
           'secureface',
           'racker',
           'bilekten',
@@ -43,7 +43,7 @@ try {
             await page.locator('[data-demo-host]').scrollIntoViewIfNeeded();
             const frame = page.locator('.demo-frame').contentFrame();
             const ready =
-              slug === 'rubikrl'
+              slug === 'kupcoz'
                 ? '.sticker'
                 : slug === 'hcjeditor'
                   ? '#html-code'

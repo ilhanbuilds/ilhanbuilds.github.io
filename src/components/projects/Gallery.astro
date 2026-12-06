@@ -9,22 +9,31 @@ interface Props {
   locale: Locale;
   title?: string;
   note?: string;
+  documentLabel?: string;
 }
-const { images, locale, title, note } = Astro.props;
+const { images, locale, title, note, documentLabel } = Astro.props;
 const t = copy[locale];
 const english = locale === 'en';
 ---
 
-<section class="section screenshot-gallery" data-gallery>
-  <div class="gallery-heading">
-    <h2>{title ?? t.screenshots}</h2>
-    <p>
-      {note ??
-        (english
-          ? 'Select an image to view it in full.'
-          : 'Tam boy görmek için bir görsel seçin.')}
-    </p>
-  </div>
+<section
+  class:list={[
+    'section screenshot-gallery',
+    { 'document-gallery': documentLabel, 'single-image': images.length === 1 },
+  ]}
+  data-gallery
+>
+  {!documentLabel && (
+    <div class="gallery-heading">
+      <h2>{title ?? t.screenshots}</h2>
+      <p>
+        {note ??
+          (english
+            ? 'Select an image to view it in full.'
+            : 'Tam boy görmek için bir görsel seçin.')}
+      </p>
+    </div>
+  )}
   <div class="gallery screenshot-grid">
     {images.map((image, index) => (
       <figure>
@@ -32,15 +41,24 @@ const english = locale === 'en';
           class="gallery-image-link"
           href={image.src.src}
           data-gallery-index={index}
-          aria-label={`${t.openImage}: ${image.alt[locale]}`}
+          aria-label={documentLabel ?? `${t.openImage}: ${image.alt[locale]}`}
         >
           <Screenshot
             image={image}
             locale={locale}
-            sizes="(max-width: 599px) 90vw, (max-width: 1023px) 45vw, 30vw"
+            sizes={
+              documentLabel
+                ? '190px'
+                : '(max-width: 599px) 90vw, (max-width: 1023px) 45vw, 30vw'
+            }
           />
+          {documentLabel && <span class="document-label">{documentLabel}</span>}
         </a>
-        <figcaption>{image.alt[locale]}</figcaption>
+        {!documentLabel && (
+          <figcaption>
+            {image.caption?.[locale] ?? image.alt[locale]}
+          </figcaption>
+        )}
       </figure>
     ))}
   </div>
@@ -323,6 +341,48 @@ const english = locale === 'en';
     color: var(--muted);
     font-size: 0.875rem;
     line-height: 1.5;
+  }
+  .single-image:not(.document-gallery) {
+    max-width: 800px;
+    margin-inline: auto;
+  }
+  .single-image:not(.document-gallery) .screenshot-grid {
+    grid-template-columns: minmax(0, 24rem);
+    justify-content: center;
+  }
+  .document-gallery {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .document-gallery .screenshot-grid {
+    display: block;
+    margin: 0;
+  }
+  .document-gallery .gallery-image-link {
+    display: grid;
+    aspect-ratio: auto;
+    min-height: 44px;
+    gap: 0.45rem;
+    padding: 0.5rem;
+  }
+  .document-gallery .screenshot-grid :global(.screenshot) {
+    position: static;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    max-height: none;
+  }
+  .document-gallery .gallery-image-link:hover {
+    transform: none;
+  }
+  .document-label {
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 650;
+  }
+  .document-gallery .gallery-lightbox {
+    width: min(54rem, calc(100vw - 2rem));
   }
   @media (max-width: 63.99rem) {
     .screenshot-grid {

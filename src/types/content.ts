@@ -2,7 +2,7 @@ import type { ImageMetadata } from 'astro';
 
 export type Locale = 'en' | 'tr';
 export type Localized<T> = Record<Locale, T>;
-export type Status = 'in-development' | 'unreleased' | 'on-hold';
+export type Status = 'in-development' | 'unreleased' | 'on-hold' | 'live';
 export interface ProjectCopy {
   summary: string;
   cardSummary?: string;
@@ -13,6 +13,7 @@ export interface ProjectCopy {
 }
 export interface ProjectImage {
   src: ImageMetadata;
+  caption?: Localized<string>;
   alt: Localized<string>;
 }
 export interface ProductFeature {
@@ -40,6 +41,7 @@ export interface Project {
   storeUrl?: string;
   coverImage?: ProjectImage;
   logo?: ProjectImage;
+  logoLight?: ProjectImage;
   timelineImage?: ProjectImage;
   gallery?: ProjectImage[];
   storeGallery?: ProjectImage[];

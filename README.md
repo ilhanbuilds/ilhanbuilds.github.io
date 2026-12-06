@@ -1,8 +1,8 @@
 # ilhanbuilds — İlhan Kılıç
 
-Current version: **v1.1.1**. Published on [GitHub Pages](https://ilhanbuilds.github.io/), with Turkish at the root and English under `/en/`.
+Current version: **v1.2.0**. Published on [GitHub Pages](https://ilhanbuilds.github.io/), with Turkish at the root and English under `/en/`.
 
-A bilingual, static portfolio tracing my development from a first Python game in 2024 to mobile applications and research projects. Racker and SecureFace lead the showcase; the newest-first project timeline keeps earlier experiments and paused work in context.
+A bilingual, static portfolio tracing my development from a first Python game in 2024 to mobile applications and research projects. Racker, KüpÇöz and SecureFace share the accessible carousel showcase; the newest-first project timeline keeps earlier experiments and paused work in context.
 
 ## Stack
 
@@ -34,7 +34,7 @@ npm run preview
 
 ## Content management
 
-`src/data/projects.ts` is the single public content source. To add a project, add one typed `Project` entry with a unique ID, slug, year, timeline order, technologies, category, visibility, and both translations. Lists, detail pages, timeline cards and both language routes are generated from it. Set `featured` to an ordering number or `currentlyBuilding` to `true` as appropriate.
+`src/data/projects.ts` is the single public content source. To add a project, add one typed `Project` entry with a unique ID, slug, year, timeline order, technologies, category, visibility, and both translations. Lists, detail pages, timeline cards and both language routes are generated from it. Set `featured` to an ordering number for the shared showcase.
 
 Optional detail fields include overview, process, technical details, lessons, cover image, gallery, repository and demo URLs. Missing sections are omitted. SecureFace and Deepfake Detection are described as shared team work, without separate individual contribution sections. Status is optional when it has not been established; absence does not mean completion.
 
@@ -44,7 +44,7 @@ Only publish approved information. `visibility: 'private'` describes the source 
 
 Turkish is the default at `/`; English is under `/en/`. Shared UI translations and route helpers live in `src/i18n/index.ts`; project text lives in each project’s `translations` field. The language switch links to the corresponding page and remembers the choice in localStorage. Visiting `/` with an English preference opens `/en/`; explicit localized deep links take priority and update the preference. Storage-blocked and JavaScript-disabled visitors can use normal language links.
 
-Old `/tr/…` addresses are static noindex redirects to their root Turkish counterparts, preserving query parameters and fragments with JavaScript and providing a no-JavaScript refresh/link fallback. Previous unprefixed addresses remain valid as Turkish pages; their English counterparts now live under `/en/`. Error pages are at `/404.html` and `/en/404/`; GitHub Pages serves the root Turkish error page for unknown addresses. The sitemap lists only the 28 canonical content pages and includes language alternatives.
+Old `/tr/…` addresses are static noindex redirects to their root Turkish counterparts, preserving query parameters and fragments with JavaScript and providing a no-JavaScript refresh/link fallback. Previous unprefixed addresses remain valid as Turkish pages; their English counterparts now live under `/en/`. Error pages are at `/404.html` and `/en/404/`; GitHub Pages serves the root Turkish error page for unknown addresses. The sitemap lists only the 30 canonical content pages and includes language alternatives.
 
 ## Structure
 
@@ -67,7 +67,7 @@ docs/                 Assets, design and development notes
 
 Approved real project imagery lives in `src/assets/images/` and is mapped in `src/data/project-images.ts`. It includes the supplied Racker compositions, original historical screenshots, interface galleries and an About portrait. Missing approved imagery falls back to text. The shared screenshot component uses Astro optimization, responsive widths, intrinsic dimensions and lazy loading. Project screenshots preserve their native aspect ratio; covers are never forced into a landscape crop. The unchanged personal portrait is displayed as an intentional square CSS crop with a face-preserving object position. Gallery links expose only sanitized full-size images. Add localized alt text and remove sensitive data and metadata before committing. Manrope is served locally with its OFL license in `public/fonts/Manrope-OFL.txt`.
 
-Confirmed profile links and locale-specific résumé paths are centralized in `src/data/profile.ts`. The two approved one-page PDFs are copied unchanged to `public/documents/`; Turkish pages download the Turkish PDF and English pages the English PDF. Hash tests guard their original bytes. See [the asset checklist](docs/ASSETS.md) before adding files. A technical writing section can be added as a separate content collection later; no empty blog is published.
+Confirmed profile links and locale-specific résumé paths are centralized in `src/data/profile.ts`. The two approved one-page PDFs are copied unchanged to `public/documents/`; Site résumé links open `/resume/` or `/en/resume/`; the preview page offers the unchanged matching PDF through explicit open and download actions. Hash tests guard their original bytes. See [the asset checklist](docs/ASSETS.md) before adding files. A technical writing section can be added as a separate content collection later; no empty blog is published.
 
 ## GitHub Pages
 
@@ -77,9 +77,9 @@ In repository **Settings → Pages → Build and deployment**, choose **GitHub A
 
 Further details: [design](docs/DESIGN.md), [development](docs/DEVELOPMENT.md), [assets](docs/ASSETS.md).
 
-For a local visual review, run `node scripts/capture-review.mjs <output-directory>` while the production preview is running. This saves 120 real full-page Chromium screenshots covering every localized content/error page in both themes and desktop/mobile viewports, and a local review index outside the public site. The [v1 report](docs/V1_TR.md), [phase3](docs/PHASE_3_TR.md) and [phase2](docs/PHASE_2_TR.md) remain historical records.
+For a local visual review, run `node scripts/capture-review.mjs <output-directory>` while the production preview is running. This saves localized real full-page Chromium screenshots covering every localized content/error page in both themes and desktop/mobile viewports, and a local review index outside the public site. The [v1 report](docs/V1_TR.md), [phase3](docs/PHASE_3_TR.md) and [phase2](docs/PHASE_2_TR.md) remain historical records.
 
-The detail pages include faithful browser adaptations of IdleOyun/Calculator, the real sandboxed HCJEditor, an independent cube simulation, a recorded SecureFace comparison and local symbolic Racker/Bilekten synchronization examples. The four iframe experiences load near the viewport; no AI inference or live encryption is claimed. DinoCore uses its existing external Unity demo. Source provenance and compatibility limits are documented in `docs/DEMO_*_SOURCES.md`. No new dependencies or private project sources were added.
+The detail pages include faithful browser adaptations of IdleOyun/Calculator, the real sandboxed HCJEditor, a minimal independent 3D cube with direct layer dragging, a recorded SecureFace comparison and local symbolic Racker/Bilekten synchronization examples. The four iframe experiences load near the viewport; no AI inference or live encryption is claimed. DinoCore uses its existing external Unity demo. Source provenance and compatibility limits are documented in `docs/DEMO_*_SOURCES.md`. No new dependencies or private project sources were added.
 
 ## Current experience
 
@@ -89,6 +89,16 @@ The existing header stays expanded at the top and becomes a fixed 64px navigatio
 
 Racker has a product-specific identity/Google Play CTA and four compact verified feature groups. Nine current official store images supplement the four original interface compositions; the original orange cover and icon remain unchanged. Phone SQLite is canonical; the Kotlin/Compose Wear app communicates through Wear Data Layer. Portfolio synchronization examples use temporary browser state rather than real devices.
 
-Social metadata uses versioned 1200×630 Turkish/English PNGs under `public/branding/v1.1.1/`. Their supplied composition is preserved; the English variant changes promotional text only. The brand generator writes icons/manifest and cannot overwrite approved social images.
+Social metadata uses versioned 1200×630 Turkish/English PNGs under `public/branding/v1.2.0/`. Their supplied composition is preserved; the updated screen regions show the real localized Work pages; surrounding artwork is unchanged. The brand generator writes icons/manifest and cannot overwrite approved social images.
+
+The About page combines a compact profile, verified internship, ongoing education, four focus areas, certificate preview and distinct contact purposes. Career data is centralized in `experience.ts`, `education.ts` and `certifications.ts`; static CV previews derive from the original PDFs without modifying them.
 
 Source audit, implementation details and asset limits: [content verification](docs/CONTENT_ACCURACY_V1_1_1.md), [v1.1.1 notes](docs/V1_1_1_TR.md). Historical delivery reports remain unchanged. Current measurements, production screenshots and the owner's Turkish delivery report stay outside the public repository in `PortfolioReview/v1.1.1`.
+
+## v1.2.0
+
+The existing `rubikrl` ID now represents **KüpÇöz 1.0.0**, a released browser studio. Its private source is not exposed as a public link. The current studio stack and separate Double DQN research remain distinct. All three old RubikRL routes redirect to their corresponding KüpÇöz pages while preserving query/fragment. The eleven-project chronology remains unchanged.
+
+The 7-second, 650ms showcase pauses for explicit pause, hover, focus, hidden tabs, off-screen state and reduced motion. Hidden slides are inert. Without JavaScript, all three project links remain available. The isolated cube uses its existing integer sticker model with CSS 3D projection, legal layer gestures, keyboard shortcuts and bounded zoom; no WebGL, solvers, continuous render loop or model artifacts are required.
+
+See [v1.2.0 implementation notes](docs/V1_2_0_TR.md). Review evidence and screenshots remain outside the repository in PortfolioReview/v1.2.0.

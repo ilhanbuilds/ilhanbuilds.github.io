@@ -1,17 +1,16 @@
 ---
-import Icon from './common/Icon.astro';
+import About from './profile/About.astro';
+import Resume from './profile/Resume.astro';
 import Base from '../layouts/Base.astro';
 import Featured from './projects/Featured.astro';
-import ProjectCard from './projects/ProjectCard.astro';
 import ProjectChronology from './projects/ProjectChronology.astro';
 import { Image } from 'astro:assets';
-import { building } from '../data/projects';
 import { profile } from '../data/profile';
 import { copy, route } from '../i18n';
 import type { Locale } from '../types/content';
 interface Props {
   locale: Locale;
-  page: 'home' | 'work' | 'about' | '404';
+  page: 'home' | 'work' | 'about' | 'resume' | '404';
 }
 const { locale, page } = Astro.props;
 const t = copy[locale];
@@ -19,34 +18,19 @@ const titles = {
   home: profile.name,
   work: t.work,
   about: t.about,
+  resume: t.resume,
   '404': '404',
 };
 const descriptions = {
   home: t.homeDescription,
   work: t.projectDescription,
   about: t.aboutDescription,
+  resume:
+    locale === 'tr'
+      ? 'İlhan Kılıç özgeçmiş önizlemesi ve PDF indirme.'
+      : 'Preview and download the resume of İlhan Kılıç.',
   '404': t.notFoundBody,
 };
-const interests =
-  locale === 'en'
-    ? [
-        'Software development',
-        'Software testing and quality assurance',
-        'Mobile applications',
-        'Web development',
-        'Machine learning',
-        'Computer vision',
-        'Wearable technologies',
-      ]
-    : [
-        'Yazılım geliştirme',
-        'Yazılım testi ve kalite güvencesi',
-        'Mobil uygulamalar',
-        'Web geliştirme',
-        'Makine öğrenmesi',
-        'Bilgisayarlı görü',
-        'Giyilebilir teknolojiler',
-      ];
 ---
 
 <Base
@@ -71,7 +55,7 @@ const interests =
           </p>
           <p class="hero-intro">{t.intro}</p>
           <div class="hero-actions">
-            <a class="button-link" href={profile.resume[locale]} download>
+            <a class="button-link" href={route(locale, 'resume')}>
               {t.resume}
             </a>
             <a class="button-link secondary" href={route(locale, 'work')}>
@@ -129,17 +113,6 @@ const interests =
         </div>
         <Featured locale={locale} />
       </section>
-      <section class="section currently" aria-labelledby="currently-building">
-        <div class="section-side">
-          <h2 id="currently-building">{t.currently}</h2>
-          <p>{t.currentlyNote}</p>
-        </div>
-        <div>
-          {building.map((p) => (
-            <ProjectCard project={p} locale={locale} />
-          ))}
-        </div>
-      </section>
     </>
   )}
   {page === 'work' && (
@@ -157,95 +130,8 @@ const interests =
       <ProjectChronology locale={locale} />
     </>
   )}
-  {page === 'about' && (
-    <>
-      <div class="page-intro">
-        <p class="eyebrow">
-          {profile.name} / {t.about}
-        </p>
-        <h1>{t.aboutTitle}</h1>
-        <p>{t.aboutIntro}</p>
-      </div>
-      <div class="about-grid">
-        <figure class="about-portrait">
-          <Image
-            src={profile.portrait}
-            alt={
-              locale === 'en'
-                ? 'Portrait of İlhan Kılıç.'
-                : 'İlhan Kılıç’ın portresi.'
-            }
-            widths={[360, 600, 900]}
-            sizes="(max-width: 767px) 85vw, (max-width: 1024px) 40vw, 480px"
-            format="webp"
-            loading="eager"
-          />
-        </figure>
-        <div class="about-copy">
-          <div class="prose">
-            <p>{t.aboutBody}</p>
-            <p>{t.aboutBody2}</p>
-          </div>
-          <aside class="about-facts">
-            <section>
-              <h2>{t.education}</h2>
-              <p>
-                {profile.university[locale]} ·{' '}
-                {locale === 'en'
-                  ? 'Computer Engineering'
-                  : 'Bilgisayar Mühendisliği'}
-              </p>
-            </section>
-            <section class="about-interests">
-              <h2>{t.interests}</h2>
-              <ul>
-                {interests.map((interest) => (
-                  <li>{interest}</li>
-                ))}
-              </ul>
-            </section>
-            <section>
-              <h2>{t.contact}</h2>
-              <div class="contact-actions">
-                <a href={profile.github} rel="noopener noreferrer">
-                  <Icon name="github" />
-                  GitHub
-                </a>
-                <a href={profile.linkedin} rel="noopener noreferrer">
-                  <Icon name="linkedin" />
-                  LinkedIn
-                </a>
-                <a href={profile.resume[locale]} download>
-                  <Icon name="download" />
-                  {t.resume}
-                </a>
-              </div>
-              <div class="contact-purpose">
-                <h3>{t.developerContact}</h3>
-                <a
-                  class="contact-email"
-                  href={`mailto:${profile.developerEmail}`}
-                >
-                  <Icon name="mail" />
-                  {profile.developerEmail}
-                </a>
-              </div>
-              <div class="contact-purpose">
-                <h3>{t.professionalContact}</h3>
-                <a
-                  class="contact-email"
-                  href={`mailto:${profile.professionalEmail}`}
-                >
-                  <Icon name="mail" />
-                  {profile.professionalEmail}
-                </a>
-              </div>
-            </section>
-          </aside>
-        </div>
-      </div>
-    </>
-  )}
+  {page === 'about' && <About locale={locale} />}
+  {page === 'resume' && <Resume locale={locale} />}
   {page === '404' && (
     <section class="page-intro not-found">
       <p class="eyebrow">404</p>

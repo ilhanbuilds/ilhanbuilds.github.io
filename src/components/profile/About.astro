@@ -1,0 +1,431 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../common/Icon.astro';
+import Gallery from '../projects/Gallery.astro';
+import { profile } from '../../data/profile';
+import { experience } from '../../data/experience';
+import { education } from '../../data/education';
+import { certifications } from '../../data/certifications';
+import { copy, route } from '../../i18n';
+import type { Locale } from '../../types/content';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const en = locale === 'en',
+  t = copy[locale];
+const sections = en
+  ? ['About', 'Experience', 'Education', 'Focus areas', 'Certificates']
+  : ['Hakkımda', 'Deneyim', 'Eğitim', 'Odak alanlarım', 'Sertifikalar'];
+const ids = ['profile', 'experience', 'education', 'focus', 'certificates'];
+const focus = en
+  ? [
+      ['Software development', 'Web and mobile applications.', 'external'],
+      [
+        'Software testing & quality assurance',
+        'Test cases, bug analysis and test automation.',
+        'chart',
+      ],
+      [
+        'Artificial intelligence',
+        'Machine learning and computer vision.',
+        'activity',
+      ],
+      ['Wearable technologies', 'Android and Wear OS.', 'watch'],
+    ]
+  : [
+      ['Yazılım geliştirme', 'Web ve mobil uygulamalar.', 'external'],
+      [
+        'Yazılım testi ve kalite güvencesi',
+        'Test senaryoları, hata analizi ve test otomasyonu.',
+        'chart',
+      ],
+      ['Yapay zekâ', 'Makine öğrenmesi ve bilgisayarlı görü.', 'activity'],
+      ['Giyilebilir teknolojiler', 'Android ve Wear OS.', 'watch'],
+    ];
+---
+
+<div class="profile-layout">
+  <aside class="profile-sidebar" aria-label={profile.name}>
+    <figure class="about-portrait">
+      <Image
+        src={profile.portrait}
+        alt={en ? 'Portrait of İlhan Kılıç.' : 'İlhan Kılıç’ın portresi.'}
+        widths={[300, 480, 600]}
+        sizes="(max-width:767px) 200px, 254px"
+        loading="eager"
+      />
+    </figure>
+    <div class="profile-identity">
+      <p class="profile-name">{profile.name}</p>
+      <p>
+        {en
+          ? 'Computer Engineering Student'
+          : 'Bilgisayar Mühendisliği Öğrencisi'}
+      </p>
+      <p class="meta">{profile.location[locale]}</p>
+    </div>
+    <div class="profile-social">
+      <a href={profile.github}>
+        <Icon name="github" /> GitHub
+      </a>
+      <a href={profile.linkedin}>
+        <Icon name="linkedin" /> LinkedIn
+      </a>
+      <a href={route(locale, 'resume')}>
+        <Icon name="document" /> {t.resume}
+      </a>
+    </div>
+    <div class="profile-contact" id="contact">
+      <div>
+        <p>{t.professionalContact}</p>
+        <a href={`mailto:${profile.professionalEmail}`}>
+          {profile.professionalEmail}
+        </a>
+      </div>
+      <div>
+        <p>{t.developerContact}</p>
+        <a href={`mailto:${profile.developerEmail}`}>
+          {profile.developerEmail}
+        </a>
+      </div>
+    </div>
+  </aside>
+  <div class="profile-content">
+    <nav class="profile-nav" aria-label={en ? 'On this page' : 'Bu sayfada'}>
+      {sections.map((label, i) => (
+        <a href={`#${ids[i]}`}>{label}</a>
+      ))}
+    </nav>
+    <section class="profile-intro" id="profile">
+      <div>
+        <h1>{en ? 'About me' : 'Hakkımda'}</h1>
+        <p>{t.aboutBody}</p>
+        <p>
+          {en
+            ? 'I build mobile and web applications, and explore machine learning through individual projects and shared research.'
+            : 'Bireysel projeler ve ekip araştırmalarıyla mobil/web uygulamaları geliştiriyor, makine öğrenmesi üzerine çalışıyorum.'}
+        </p>
+      </div>
+    </section>
+    <section id="experience">
+      <h2>{sections[1]}</h2>
+      {experience.map((e) => (
+        <article class="profile-record">
+          <span class="record-icon">
+            <Icon name="external" />
+          </span>
+          <div>
+            <p class="meta">
+              {e.period[locale]} · {e.location}
+            </p>
+            <h3>{e.role[locale]}</h3>
+            <p>{e.organization}</p>
+            <ul>
+              {e.responsibilities[locale].map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </section>
+    <section id="education">
+      <h2>{sections[2]}</h2>
+      {education.map((e) => (
+        <article class="profile-record">
+          <span class="record-icon">
+            <Icon name="calendar" />
+          </span>
+          <div>
+            <h3>{e.institution[locale]}</h3>
+            <p>{e.program[locale]}</p>
+            <p class="meta">{e.period[locale]}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+    <section id="focus">
+      <h2>{sections[3]}</h2>
+      <ul class="focus-list">
+        {focus.map(([title, description, icon]) => (
+          <li>
+            <Icon name={icon as 'external' | 'chart' | 'activity' | 'watch'} />
+            <div>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section id="certificates">
+      <h2>{en ? 'Certificates & learning' : 'Sertifikalar ve eğitimler'}</h2>
+      <div class="learning-list">
+        {certifications.map((c) => (
+          <article
+            class:list={['learning-record', { 'with-document': c.preview }]}
+          >
+            <div>
+              <p class="meta">
+                {c.issuer} {c.dateLabel && `· ${c.dateLabel[locale]}`}
+              </p>
+              <h3>{c.title[locale]}</h3>
+              <p class="learning-status">
+                {c.status === 'completed'
+                  ? en
+                    ? 'Completed'
+                    : 'Tamamlandı'
+                  : en
+                    ? 'Training in progress'
+                    : 'Eğitim devam ediyor'}
+              </p>
+              <p>{c.description[locale]}</p>
+              {c.verificationUrl && (
+                <a class="text-link" href={c.verificationUrl}>
+                  {en ? 'Verify certificate' : 'Sertifikayı doğrula'}
+                </a>
+              )}
+            </div>
+            {c.preview && c.previewAlt && (
+              <div id="certificate-preview">
+                <Gallery
+                  images={[{ src: c.preview, alt: c.previewAlt }]}
+                  locale={locale}
+                  title={c.title[locale]}
+                  documentLabel={
+                    en ? 'View certificate' : 'Sertifikayı görüntüle'
+                  }
+                />
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>('.profile-nav a'),
+  ];
+  const update = () => {
+    const hash = window.location.hash || '#profile';
+    links.forEach((link) => {
+      if (link.hash === hash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('hashchange', update);
+  update();
+</script>
+<style>
+  .profile-layout {
+    display: grid;
+    grid-template-columns: minmax(225px, 254px) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+  }
+  .profile-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.15rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+  }
+  .profile-nav a {
+    padding: 0.6rem 0;
+    min-height: 44px;
+  }
+  .profile-nav [aria-current] {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .profile-content > section > h2 {
+    font-size: 1.5rem;
+  }
+  .profile-content {
+    min-width: 0;
+  }
+  .profile-content > section {
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .profile-intro h1 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    margin: 0.5rem 0 1rem;
+  }
+  .profile-intro p + p {
+    margin-top: 0.8rem;
+  }
+  .profile-sidebar .about-portrait {
+    margin: 0;
+    width: 100%;
+    max-width: 254px;
+  }
+  .profile-identity {
+    margin-top: 1.75rem;
+  }
+  .profile-name {
+    font-size: 1.55rem;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    margin-bottom: 0.2rem;
+  }
+  .profile-identity .meta {
+    margin-top: 0.3rem;
+  }
+  .profile-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin-top: 0.6rem;
+    padding-block: 0.35rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .profile-social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    font-size: 0.875rem;
+  }
+  .profile-social :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+  }
+  .profile-record {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.1rem;
+  }
+  .record-icon {
+    color: var(--accent);
+    padding-top: 0.3rem;
+  }
+  .profile-record h3 {
+    font-size: 1.1rem;
+    margin: 0.2rem 0;
+  }
+  .profile-record ul {
+    padding-left: 1.1rem;
+    margin: 0.8rem 0 0;
+    color: var(--muted);
+  }
+  .profile-record li + li {
+    margin-top: 0.4rem;
+  }
+  .focus-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 1.25rem 0 0;
+  }
+  .focus-list li {
+    display: flex;
+    gap: 0.8rem;
+  }
+  .focus-list svg {
+    color: var(--accent);
+    flex: none;
+  }
+  .focus-list h3 {
+    font-size: 1rem;
+    line-height: 1.4;
+    margin-bottom: 0.25rem;
+  }
+  .focus-list p {
+    color: var(--muted);
+  }
+  .learning-list {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.1rem;
+  }
+  .learning-list h3 {
+    font-size: 1.1rem;
+    line-height: 1.4;
+    margin: 0.3rem 0;
+  }
+  .learning-list p {
+    color: var(--muted);
+  }
+  .learning-list .learning-status {
+    color: var(--accent);
+    font-size: 0.875rem;
+    margin-block: 0.4rem;
+  }
+  .learning-list .text-link {
+    display: inline-block;
+    margin-top: 0.7rem;
+  }
+  .learning-record {
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+  .learning-record.with-document {
+    display: grid;
+    grid-template-columns: minmax(0, 390px) minmax(120px, 184px);
+    align-items: start;
+    gap: 1.2rem;
+  }
+  .profile-contact {
+    display: grid;
+    gap: 0.65rem;
+    margin-top: 1rem;
+  }
+  .profile-contact p {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .profile-contact a {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 767px) {
+    .profile-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      padding-top: 1rem;
+    }
+    .profile-sidebar .about-portrait {
+      width: 200px;
+    }
+    .focus-list {
+      grid-template-columns: 1fr;
+    }
+    .profile-content > section {
+      padding-block: 1.5rem;
+    }
+  }
+  @media (max-width: 540px) {
+    .profile-nav {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0 0.5rem;
+    }
+    .profile-nav a {
+      grid-column: span 2;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+    .profile-nav a:nth-last-child(-n + 2) {
+      grid-column: span 3;
+    }
+  }
+  @media (max-width: 415px) {
+    .learning-record.with-document {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #certificate-preview {
+      width: min(100%, 180px);
+    }
+  }
+</style>

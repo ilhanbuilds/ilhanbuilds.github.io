@@ -90,3 +90,11 @@ Legacy public-app adaptations, HCJEditor isolation and independent cube behavior
 See [cover audit](COVERS_V1_1.md) for all ten exact filenames, feature-claim checks, face-permission exclusions and optimization details. New compositions live in `src/assets/covers` with a separate localized `src/data/covers.ts` map; original `project-images.ts` assets remain byte-identical. Racker keeps the original cover. The withheld Deepfake cover and `1.jpeg` are not public assets. Promotional artwork and original interface captures have separate captions and display contexts.
 
 Bilekten adds five owner-supplied phone/watch images and a reviewed cover with its English composition. Media import is separate from read-only source inspection. The phone overview is labeled as a presentation; camera UI does not establish physical shutter/save acceptance. Existing27 assets are unchanged, making 32 approved screenshot/icon/portrait assets plus 12 separate cover compositions. No private Bilekten source or repository link is published.
+
+## v1.2.0 approved assets
+
+KüpÇöz assets replace only the old RubikRL images: two original 1920×960 WebP covers, 17 real screens in manifest order, transparent/light-background logos and the512px icon. Original package PNGs remain with the owner; private source code/workers/models are not copied. `approved-kupcoz.json` guards exact output hashes and dimensions. Screenshot language is Turkish; English portfolio captions do not imply an English product UI.
+
+CV previews under `src/assets/resume/` are metadata-free WebP renders of the two approved public CV PDFs. The v1.2.0 CV update changes those PDFs and previews at their existing paths. `src/assets/certificates/odoo.webp` is a viewing-only certificate derivative: no certificate ID, QR or private contact was found. Original certificate PDF is not published. `approved-documents-v1.2.0.json` guards derived bytes.
+
+`public/branding/v1.2.0/og-tr.png` and `og-en.png` preserve the approved1200×630 composition. Only the old framed screen was replaced with real current localized Work screenshots; all pixels outside that mask remain identical. The old OG files and all historical reports remain unchanged.

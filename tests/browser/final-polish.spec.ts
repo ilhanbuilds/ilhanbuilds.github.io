@@ -62,7 +62,7 @@ for (const theme of ['light', 'dark'] as const)
             await page.locator('.menu-toggle').click();
             await expect(page.locator('#main-nav')).toBeVisible();
             await expect(
-              page.locator('#main-nav a[download]'),
+              page.locator('#main-nav a[href$="/resume/"]'),
             ).toBeInViewport();
             await page.keyboard.press('Escape');
             await expect(page.locator('.menu-toggle')).toBeFocused();
@@ -145,10 +145,10 @@ for (const theme of ['light', 'dark'] as const)
       await expect(page).toHaveURL(`${prefix}/work/racker/`);
       await page.goto(`${prefix}/`);
       await expect(
-        page.locator('.primary-project [data-store-cta]'),
+        page.locator('.showcase-slide:first-child [data-store-cta]'),
       ).toHaveCount(1);
       await expect(
-        page.locator('.primary-project [data-store-cta]'),
+        page.locator('.showcase-slide:first-child [data-store-cta]'),
       ).toHaveAttribute('href', store);
       await expect(page.locator('a a')).toHaveCount(0);
     });

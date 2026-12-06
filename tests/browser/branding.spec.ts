@@ -42,7 +42,7 @@ for (const theme of ['light', 'dark'] as const) {
         expect(geometry.frame).toBe('1px');
         expect(geometry.offset).toBe('12px');
         const picture = await page.locator('.about-portrait').boundingBox();
-        const copy = await page.locator('.about-copy').boundingBox();
+        const copy = await page.locator('.profile-intro > div').boundingBox();
         expect(picture).not.toBeNull();
         expect(copy).not.toBeNull();
         if (width < 768)
@@ -68,7 +68,7 @@ for (const theme of ['light', 'dark'] as const) {
           ],
         ] as const) {
           const block = page
-            .locator('.contact-purpose')
+            .locator('.profile-contact > div')
             .filter({ hasText: purpose });
           await expect(block.locator('a')).toHaveAttribute(
             'href',
@@ -95,7 +95,7 @@ for (const theme of ['light', 'dark'] as const) {
     ]) {
       await expect(page.locator(selector)).toHaveAttribute(
         'content',
-        `https://ilhanbuilds.github.io/branding/v1.1.1/og-${socialLocale}.png`,
+        `https://ilhanbuilds.github.io/branding/v1.2.0/og-${socialLocale}.png`,
       );
     }
     await expect(

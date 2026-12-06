@@ -17,6 +17,38 @@ async function files(dir) {
   ).flat();
 }
 
+test('all current approved v1.2.0 source assets match their hashes and no audit assets are added', async () => {
+  const { sha256 } = JSON.parse(
+    await readFile('tests/fixtures/approved-v1.2.0-assets.json', 'utf8'),
+  );
+  const normalized = (path) => path.replaceAll('\\', '/');
+  const publicMedia = (await files('public')).filter((path) =>
+    /\.(png|webp|jpe?g|svg|ico|pdf|avif|gif)$/i.test(path),
+  );
+  assert.deepEqual(
+    [...(await files('src/assets')), ...publicMedia].map(normalized).sort(),
+    Object.keys(sha256).sort(),
+  );
+  for (const [path, hash] of Object.entries(sha256)) {
+    assert.equal(
+      createHash('sha256')
+        .update(await readFile(path))
+        .digest('hex'),
+      hash,
+      path,
+    );
+  }
+});
+
+test('build excludes rejected projects and audit materials', async () => {
+  const rejected = /arduino-guvenlik|film-tavsiye|labverse|projectaudit/i;
+  for (const path of await files('dist')) {
+    assert.doesNotMatch(path, rejected);
+    if (/\.(html|xml)$/.test(path))
+      assert.doesNotMatch(await readFile(path, 'utf8'), rejected, path);
+  }
+});
+
 test('build contains only the approved project routes in both languages', async () => {
   const slugs = [
     'idleoyun',
@@ -29,6 +61,7 @@ test('build contains only the approved project routes in both languages', async 
     'bilekten',
     'deepfake-detection',
     'secureface',
+    'kupcoz',
     'rubikrl',
   ];
   for (const base of ['dist/work', 'dist/en/work', 'dist/tr/work']) {
@@ -60,9 +93,9 @@ test('published text and metadata exclude secrets', async () => {
   }
 });
 
-test('sitemap has all 28 indexable pages and excludes error pages', async () => {
+test('sitemap has all 30 indexable pages and excludes error pages', async () => {
   const xml = await readFile('dist/sitemap-0.xml', 'utf8');
-  assert.equal((xml.match(/<loc>/g) ?? []).length, 28);
+  assert.equal((xml.match(/<loc>/g) ?? []).length, 30);
   assert.equal(xml.includes('404'), false);
   assert.equal(xml.includes('/journey/'), false);
   assert.equal(xml.includes('https://ilhanbuilds.github.io/tr/'), false);
@@ -72,10 +105,16 @@ test('sitemap has all 28 indexable pages and excludes error pages', async () => 
 test('approved CVs are byte-identical to the reviewed one-page phone-free originals', async () => {
   const approved = {
     'Ilhan_Kilic_CV_Portfolyo.pdf':
-      '60d6a3bf3bc22cb599927dc81789ad7b9ed32dbbc85455751767d3d8b69192ce',
+      '58f828fffb5220c9b6365c68819e4f3d16d8fe06aad1c62092ffea10f28222cc',
     'Ilhan_Kilic_CV_EN_Portfolyo.pdf':
-      '870acbf5a2c0e6ba5c4625d6541ff8232944459445aa6e4beb98b1107c586b1e',
+      '46e0c211d1c55eaf709a559153357d32c86e9658e3c2cbf8dae9ee5e546edaf9',
   };
+  for (const root of ['public', 'dist']) {
+    assert.deepEqual(
+      (await readdir(`${root}/documents`)).sort(),
+      Object.keys(approved).sort(),
+    );
+  }
   for (const [name, hash] of Object.entries(approved)) {
     for (const root of ['public', 'dist']) {
       const bytes = await readFile(`${root}/documents/${name}`);
@@ -123,7 +162,7 @@ test('no analytics, trackers, remote fonts or private source links in HTML', asy
       path,
     );
     assert.equal(
-      /https:\/\/github\.com\/ilhanbuilds\/(?:Racker["'/]|SecureFace|RubikRL|kutlumi|Bilekten)/i.test(
+      /https:\/\/github\.com\/ilhanbuilds\/(?:Racker["'/]|SecureFace|RubikRL|KupCoz|kutlumi|Bilekten)/i.test(
         html,
       ),
       false,
@@ -148,9 +187,7 @@ test('only reviewed local images are published without identifying metadata', as
     'lina/light-chat.webp',
     'lina/appearance.webp',
     'lina/welcome.webp',
-    'rubikrl/solved-state.webp',
-    'rubikrl/scrambled-state.webp',
-    'rubikrl/interface.webp',
+
     'personal/portrait.webp',
     'bilekten/phone-overview.webp',
     'bilekten/watch-controls.webp',
@@ -178,6 +215,12 @@ test('only reviewed local images are published without identifying metadata', as
     'secureface/upload.webp',
     'secureface/anonymization.webp',
   ]);
+  const kupcoz = JSON.parse(
+    await readFile('tests/fixtures/approved-kupcoz.json', 'utf8'),
+  );
+  for (const file of Object.keys(kupcoz.files ?? {}))
+    if (file.startsWith('src/assets/images/'))
+      allowed.add(file.replace('src/assets/images/', ''));
   const actual = await files('src/assets/images');
   assert.deepEqual(
     actual
@@ -226,8 +269,12 @@ test('only reviewed truthful promotional covers are imported; withheld face and 
     assert.equal(createHash('sha256').update(bytes).digest('hex'), hash, name);
     const { default: sharp } = await import('sharp');
     const metadata = await sharp(bytes).metadata();
-    assert.equal(metadata.width, 1440, name);
-    assert.equal(metadata.height, 720, name);
+    assert.equal(
+      metadata.width,
+      name.startsWith('kupcoz-') ? 1920 : 1440,
+      name,
+    );
+    assert.equal(metadata.height, name.startsWith('kupcoz-') ? 960 : 720, name);
   }
   for (const [path, target, lang] of [
     ['journey', '/work/', 'tr'],
@@ -355,5 +402,100 @@ test('reviewed versioned social images and truthful public content are preserved
     assert.doesNotMatch(html, /nutrition|beslenme/i, path);
     assert.doesNotMatch(html, /\uFFFD|Ã[¼¶§]|Ä[±Ÿ]|ÅŸ|â€[™œž]/u, path);
     assert.doesNotMatch(html, /play-lh\.googleusercontent/, path);
+  }
+});
+
+test('KüpÇöz approved asset bytes, 17-screen order and current localized routes are exact', async () => {
+  const fixture = JSON.parse(
+    await readFile('tests/fixtures/approved-kupcoz.json', 'utf8'),
+  );
+  assert.equal(fixture.galleryOrder.length, 17);
+  const { default: sharp } = await import('sharp');
+  for (const [path, record] of Object.entries(fixture.files)) {
+    const bytes = await readFile(path);
+    assert.equal(
+      createHash('sha256').update(bytes).digest('hex'),
+      record.sha256,
+      path,
+    );
+    const meta = await sharp(bytes).metadata();
+    assert.equal(meta.width, record.width);
+    assert.equal(meta.height, record.height);
+  }
+  for (const [old, target] of [
+    ['work/rubikrl', '/work/kupcoz/'],
+    ['en/work/rubikrl', '/en/work/kupcoz/'],
+    ['tr/work/rubikrl', '/work/kupcoz/'],
+  ]) {
+    const html = await readFile(`dist/${old}/index.html`, 'utf8');
+    assert.match(html, /name="robots" content="noindex"/);
+    assert.ok(html.includes(target));
+    assert.ok(
+      html.includes('location.search') && html.includes('location.hash'),
+    );
+  }
+  const sitemap = await readFile('dist/sitemap-0.xml', 'utf8');
+  assert.equal(sitemap.includes('/rubikrl/'), false);
+  assert.ok(sitemap.includes('/resume/'));
+  assert.ok(sitemap.includes('/work/kupcoz/'));
+  const product = await readFile('dist/work/kupcoz/index.html', 'utf8');
+  assert.match(
+    product,
+    /<img[^>]*kupcoz-cover-tr[^>]*loading="eager"[^>]*fetchpriority="high"/,
+  );
+});
+
+test('career previews are approved metadata-free bitmaps; original certificate is not published', async () => {
+  const fixture = JSON.parse(
+    await readFile('tests/fixtures/approved-documents-v1.2.0.json', 'utf8'),
+  );
+  const { default: sharp } = await import('sharp');
+  for (const [path, hash] of Object.entries(fixture)) {
+    const bytes = await readFile(path);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
+    const m = await sharp(bytes).metadata();
+    assert.equal(m.exif, undefined);
+    assert.equal(m.xmp, undefined);
+  }
+  assert.deepEqual((await readdir('src/assets/certificates')).sort(), [
+    'odoo.webp',
+  ]);
+  const html = await readFile('dist/about/index.html', 'utf8');
+  assert.ok(html.includes('UR-GE Yazılım'));
+  assert.ok(html.includes('Eğitim devam ediyor'));
+  assert.equal(html.includes('Henüz sertifika almadım'), false);
+  assert.ok(html.includes('2027'));
+  assert.equal(html.includes('verificationUrl'), false);
+  for (const prefix of ['', 'en/']) {
+    const resume = await readFile(`dist/${prefix}resume/index.html`, 'utf8');
+    assert.equal(
+      (resume.match(/<a\b[^>]*\sdownload(?:\s|>)/g) || []).length,
+      1,
+    );
+    const home = await readFile(`dist/${prefix}index.html`, 'utf8');
+    assert.equal(home.includes(' download'), false);
+  }
+});
+
+test('v1.2 social composition bytes and metadata use approved versioned PNGs', async () => {
+  const fixture = JSON.parse(
+    await readFile('tests/fixtures/approved-social-v1.2.0.json', 'utf8'),
+  );
+  for (const [name, hash] of Object.entries(fixture)) {
+    const bytes = await readFile(`public/branding/v1.2.0/${name}`);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
+    assert.equal(bytes.readUInt32BE(16), 1200);
+    assert.equal(bytes.readUInt32BE(20), 630);
+  }
+  for (const [prefix, locale] of [
+    ['', 'tr'],
+    ['en/', 'en'],
+  ]) {
+    const html = await readFile(`dist/${prefix}index.html`, 'utf8');
+    assert.ok(
+      html.includes(
+        `https://ilhanbuilds.github.io/branding/v1.2.0/og-${locale}.png`,
+      ),
+    );
   }
 });

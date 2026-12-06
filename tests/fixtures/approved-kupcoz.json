@@ -1,0 +1,134 @@
+{
+  "galleryOrder": [
+    "studio-7x7",
+    "home",
+    "adaptive-playback",
+    "physical-editor",
+    "reduction-guide",
+    "catalog",
+    "studio-3x3",
+    "dodecahedron",
+    "square-1",
+    "bicube",
+    "pyramid-guide",
+    "help",
+    "mobile-home",
+    "mobile-studio",
+    "mobile-catalog",
+    "mobile-solution",
+    "tablet-studio"
+  ],
+  "applicationLanguages": ["tr"],
+  "files": {
+    "src/assets/images/kupcoz/studio-7x7.webp": {
+      "sha256": "ee4a66104ee620a44a42ec874e41ded292397a05226874a484458114170b6c93",
+      "width": 2400,
+      "height": 1260
+    },
+    "src/assets/images/kupcoz/home.webp": {
+      "sha256": "679ad6b5a48e6d31d1ebf6c29c02d6a63d14191048cddc7f557f43bce13a4a7b",
+      "width": 1920,
+      "height": 1080
+    },
+    "src/assets/images/kupcoz/adaptive-playback.webp": {
+      "sha256": "c05766a8d94a38e0ea2dab05773a457b10e20c657e75cf1c839ef2d9217a6830",
+      "width": 1920,
+      "height": 1080
+    },
+    "src/assets/images/kupcoz/physical-editor.webp": {
+      "sha256": "e536c1e8856458381eeed4de81f501ac09d4986c9dd69bb272938949b6920cc8",
+      "width": 1920,
+      "height": 1080
+    },
+    "src/assets/images/kupcoz/reduction-guide.webp": {
+      "sha256": "f35fda71ccc9b382b4723fff7e51420c9e716e046688371e83c2f0a9306062b5",
+      "width": 1920,
+      "height": 1080
+    },
+    "src/assets/images/kupcoz/catalog.webp": {
+      "sha256": "d4bc8c769d0915bb6f2fc305a7568a22d563071159d7db68a25bc6fd61ac80a9",
+      "width": 1920,
+      "height": 1080
+    },
+    "src/assets/images/kupcoz/studio-3x3.webp": {
+      "sha256": "7d76a3d5eb3b6027b8e93a6c0709a3e72ab37a1bd443615743cf8dbd0c07d7ef",
+      "width": 1920,
+      "height": 1080
+    },
+    "src/assets/images/kupcoz/dodecahedron.webp": {
+      "sha256": "cfebeaf90179980e29606f81be40756cfd368dbae81ae8639564f3d43149064a",
+      "width": 1920,
+      "height": 1080
+    },
+    "src/assets/images/kupcoz/square-1.webp": {
+      "sha256": "6f636ec2f2dcf5eea283953733e569ca9d6109ad2c8dad3234d27d5bfcdd3781",
+      "width": 1920,
+      "height": 1080
+    },
+    "src/assets/images/kupcoz/bicube.webp": {
+      "sha256": "9b69b74ee2e680e768b782442a0fe1f9893951ee4f14280fb932404965358d69",
+      "width": 1920,
+      "height": 1080
+    },
+    "src/assets/images/kupcoz/pyramid-guide.webp": {
+      "sha256": "bc936e5c22f2e7b6077843fad9ba1b2c588cf98aeb31bddf950d6ee8a76936cd",
+      "width": 1920,
+      "height": 1080
+    },
+    "src/assets/images/kupcoz/help.webp": {
+      "sha256": "2d0968b3e1b3ca81ab4fea16eb960752d7bed2ac667e31ff4ab844dc439748ea",
+      "width": 1920,
+      "height": 1080
+    },
+    "src/assets/images/kupcoz/mobile-home.webp": {
+      "sha256": "fa4504d5082c7496b3a4586e9a5ebeb8abfc1e75d464ea05cb4c201ea8c40d76",
+      "width": 780,
+      "height": 1688
+    },
+    "src/assets/images/kupcoz/mobile-studio.webp": {
+      "sha256": "599c1600de137c4dfbc2ca6fa25c3072a1e5d668d1fa65f21cfbb017bd4557d6",
+      "width": 780,
+      "height": 1688
+    },
+    "src/assets/images/kupcoz/mobile-catalog.webp": {
+      "sha256": "5a2a5dc5ed3f3ae89a67359d8214b557d2ab269e28c17ef6f33651fa13b9629f",
+      "width": 780,
+      "height": 1688
+    },
+    "src/assets/images/kupcoz/mobile-solution.webp": {
+      "sha256": "87db4122c318eeee8305c72aff1aefc0f947ef9c3d2e6436051810356cb8135d",
+      "width": 780,
+      "height": 1688
+    },
+    "src/assets/images/kupcoz/tablet-studio.webp": {
+      "sha256": "12eeb4e54bfde8e8b0ce2c0cd2e24e424cc56092da8fb83096d24f83895c7d7a",
+      "width": 1640,
+      "height": 2360
+    },
+    "src/assets/images/kupcoz/logo.webp": {
+      "sha256": "4e19ecf366d27255bd8ccc3cada9df70618831f2b70b3f1af45ad26bfde2aeb1",
+      "width": 1836,
+      "height": 426
+    },
+    "src/assets/images/kupcoz/logo-light.webp": {
+      "sha256": "6b826595236586ba8582752c638cf5a84dd46210e06185998d7e99a8e8d36a21",
+      "width": 1960,
+      "height": 550
+    },
+    "src/assets/covers/kupcoz-cover-tr.webp": {
+      "sha256": "49f635f758158ec1b50860b82816b054dba98902a5e4a46d5c33883c636fa625",
+      "width": 1920,
+      "height": 960
+    },
+    "src/assets/covers/kupcoz-cover-en.webp": {
+      "sha256": "f240fa7f5555bbc199a591290400b49a743c38f174a304240e56930abcd0328b",
+      "width": 1920,
+      "height": 960
+    },
+    "src/assets/images/kupcoz/icon.webp": {
+      "sha256": "7cc73a08d6a8846ecfaa74b2a85a1c517727ccc0169bf8bfd8cb816b17d6ca0d",
+      "width": 512,
+      "height": 512
+    }
+  }
+}

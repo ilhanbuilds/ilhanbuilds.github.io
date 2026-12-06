@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const order = [
-  'RubikRL',
+  'KüpÇöz',
   'SecureFace',
   'Deepfake Detection',
   'Bilekten',
@@ -21,14 +21,11 @@ test('home identifies the person and offers CV, projects and approved social con
     await page.goto(`${prefix}/`);
     await expect(page.locator('h1')).toHaveText('İlhan Kılıç');
     await expect(page.locator('.home-portrait img')).toBeVisible();
-    await expect(page.locator('.hero-actions a[download]')).toHaveAttribute(
-      'href',
-      prefix
-        ? '/documents/Ilhan_Kilic_CV_EN_Portfolyo.pdf'
-        : '/documents/Ilhan_Kilic_CV_Portfolyo.pdf',
-    );
     await expect(
-      page.locator('.hero-actions a:not([download])'),
+      page.locator('.hero-actions a[href$="/resume/"]'),
+    ).toHaveAttribute('href', `${prefix}/resume/`);
+    await expect(
+      page.locator('.hero-actions a[href$="/work/"]'),
     ).toHaveAttribute('href', `${prefix}/work/`);
     for (const href of [
       'https://github.com/ilhanbuilds',
@@ -36,14 +33,12 @@ test('home identifies the person and offers CV, projects and approved social con
       'mailto:ilhanbuilds@gmail.com',
     ])
       await expect(page.locator(`.hero a[href="${href}"]`)).toBeVisible();
-    await expect(
-      page.locator('.featured-project h3').filter({ hasText: 'SecureFace' }),
-    ).toHaveCount(1);
-    await expect(page.locator('.currently')).not.toContainText('SecureFace');
-    await expect(page.locator('.currently img')).toBeVisible();
-    await expect(page.locator('.featured-project h3').first()).toHaveText(
+    await expect(page.locator('.showcase-slide h3')).toHaveText([
       'Racker',
-    );
+      'KüpÇöz',
+      'SecureFace',
+    ]);
+    await expect(page.locator('.currently')).toHaveCount(0);
   }
 });
 
@@ -102,7 +97,7 @@ test('demo resources load near the viewport without buttons or focus theft and s
     ['idleoyun', 'idleoyun'],
     ['calculator', 'calculator'],
     ['hcjeditor', 'hcjeditor'],
-    ['rubikrl', 'cube'],
+    ['kupcoz', 'cube'],
   ]) {
     const requests: string[] = [];
     const listener = (request: { url(): string }) => {
@@ -140,10 +135,8 @@ test('demo resources load near the viewport without buttons or focus theft and s
       )
       .toBe(true);
     const preview = frame.contentFrame();
-    if (slug === 'rubikrl') {
-      await preview
-        .getByRole('button', { name: 'Karıştır', exact: true })
-        .click();
+    if (slug === 'kupcoz') {
+      await preview.locator('.stage').press('f');
       await expect(preview.locator('.cube')).toHaveAttribute(
         'data-solved',
         'false',
@@ -211,6 +204,7 @@ for (const theme of ['light', 'dark'] as const) {
         for (const path of [
           '',
           'about/',
+          'resume/',
           'work/',
           ...[
             'idleoyun',
@@ -223,7 +217,7 @@ for (const theme of ['light', 'dark'] as const) {
             'bilekten',
             'deepfake-detection',
             'secureface',
-            'rubikrl',
+            'kupcoz',
           ].map((slug) => `work/${slug}/`),
         ]) {
           const response = await page.goto(`${prefix}/${path}`);

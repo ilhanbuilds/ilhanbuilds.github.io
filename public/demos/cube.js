@@ -1,62 +1,27 @@
-/* global document, window, URLSearchParams */
-// Independently authored coordinate simulation. No research engine or model is bundled.
+/* global document, window, URLSearchParams, ResizeObserver, requestAnimationFrame */
+// Independent 54-sticker integer model. No product engine, solvers or models bundled.
 (() => {
   const params = new URLSearchParams(window.location.search);
   const en = params.get('lang') === 'en';
-  const copy = en
-    ? {
-        title: 'Interactive cube simulation',
-        disclaimer:
-          'Independent browser preview. No AI model or automatic solver is running.',
-        turns: 'Turn a face',
-        help: 'U: up · D: down · L: left · R: right · F: front · B: back. ′ means inverse. Use face letters on the keyboard; Shift reverses a turn.',
-        shuffle: 'Shuffle',
-        reset: 'Reset',
-        camera: 'View angle',
-        left: 'Left',
-        right: 'Right',
-        up: 'Up',
-        down: 'Down',
-      }
-    : {
-        title: 'Etkileşimli küp simülasyonu',
-        disclaimer:
-          'Bağımsız tarayıcı ön izlemesi. Yapay zekâ modeli veya otomatik çözücü çalıştırılmaz.',
-        turns: 'Yüzü çevir',
-        help: 'U: üst · D: alt · L: sol · R: sağ · F: ön · B: arka. ′ ters yönü belirtir. Klavyede yüz harfi; Shift ile ters yön.',
-        shuffle: 'Karıştır',
-        reset: 'Sıfırla',
-        camera: 'Bakış açısı',
-        left: 'Sola',
-        right: 'Sağa',
-        up: 'Yukarı',
-        down: 'Aşağı',
-      };
   document.documentElement.lang = en ? 'en' : 'tr';
-  const theme = params.get('theme');
   document.documentElement.dataset.theme =
-    theme === 'light' || theme === 'dark'
-      ? theme
-      : window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light';
-  document.title = `RubikRL — ${copy.title}`;
-  document.querySelectorAll('[data-copy]').forEach((element) => {
-    element.textContent = copy[element.dataset.copy];
-  });
-  document
-    .querySelector('.stage')
-    .setAttribute(
-      'aria-label',
-      en ? 'Rotatable 3D cube' : 'Döndürülebilir 3B küp',
-    );
-  document
-    .querySelector('section')
-    .setAttribute('aria-label', en ? 'Cube controls' : 'Küp kontrolleri');
-  document
-    .querySelector('#notation')
-    .setAttribute('aria-label', en ? 'Recent moves' : 'Son hamleler');
-
+    params.get('theme') === 'dark' ? 'dark' : 'light';
+  document.title = 'KüpÇöz — 3×3×3';
+  document.querySelector('#help').textContent = en
+    ? 'Drag a face to turn a layer. Drag the background to orbit; scroll to zoom.'
+    : 'Katmanı çevirmek için bir yüzü, kamerayı döndürmek için boşluğu sürükleyin. Tekerlekle yakınlaştırın.';
+  document.querySelector('#keys').textContent = en
+    ? 'Keyboard: U D L R F B turn faces; Shift reverses. Arrow keys orbit. +/− zoom. Home resets.'
+    : 'Klavye: U D L R F B yüzleri çevirir; Shift tersine çevirir. Oklar kamerayı döndürür. +/− yakınlaştırır. Home sıfırlar.';
+  const resetButton = document.querySelector('#reset');
+  resetButton.setAttribute('aria-label', en ? 'Reset cube' : 'Küpü sıfırla');
+  const stage = document.querySelector('.stage');
+  stage.setAttribute(
+    'aria-label',
+    en
+      ? 'Interactive 3D cube. Keyboard help follows.'
+      : 'Etkileşimli 3B küp. Klavye yardımı aşağıdadır.',
+  );
   const faces = [
     { name: 'U', axis: 1, sign: 1, color: '#f6f3e9', tilt: 'rotateX(90deg)' },
     { name: 'D', axis: 1, sign: -1, color: '#ffd32c', tilt: 'rotateX(-90deg)' },
@@ -80,6 +45,7 @@
         normal[face.axis] = face.sign;
         const tile = document.createElement('span');
         tile.className = 'sticker';
+        tile.dataset.slot = String(slots.length);
         tile.style.transform = `translate3d(${position[0] * 52 + normal[0] * 26}px,${-position[1] * 52 - normal[1] * 26}px,${position[2] * 52 + normal[2] * 26}px) ${face.tilt}`;
         cube.append(tile);
         slots.push({ position, normal, color, tile });
@@ -88,11 +54,13 @@
   });
   const same = (a, b) => a.every((value, index) => value === b[index]);
   let stickers;
-  let history;
+  let moves = 0;
+  let zoom = 1;
   let pitch = -24;
   let yaw = -32;
   const camera = () => {
-    cube.style.transform = `rotateX(${pitch}deg) rotateY(${yaw}deg)`;
+    cube.style.transform = `scale(${zoom}) rotateX(${pitch}deg) rotateY(${yaw}deg)`;
+    cube.dataset.camera = `${pitch},${yaw},${zoom}`;
   };
   const render = () => {
     const colors = slots.map((slot) => {
@@ -107,12 +75,14 @@
     const solved = colors.every((color, index) => color === slots[index].color);
     cube.dataset.state = colors.join('');
     cube.dataset.solved = String(solved);
+    cube.dataset.moves = String(moves);
     document.querySelector('#state').textContent = en
-      ? `${solved ? 'Solved' : 'Mixed'} · ${history.length} moves`
-      : `${solved ? 'Düzenli' : 'Karışık'} · ${history.length} hamle`;
-    document.querySelector('#notation').textContent = history
-      .slice(-20)
-      .join(' ');
+      ? solved
+        ? 'Solved cube'
+        : 'Mixed cube'
+      : solved
+        ? 'Çözülmüş küp'
+        : 'Karışık küp';
   };
   const reset = () => {
     stickers = slots.map(({ position, normal, color }) => ({
@@ -120,7 +90,7 @@
       normal: [...normal],
       color,
     }));
-    history = [];
+    moves = 0;
     render();
   };
   // A 90-degree integer rotation preserves cubie positions and all sticker normals.
@@ -130,83 +100,81 @@
     if (axis === 1) return [direction * z, y, -direction * x];
     return [-direction * y, direction * x, z];
   };
-  const turn = (face, inverse = false) => {
-    const direction = face.sign * (inverse ? 1 : -1);
+  const applyTurn = (axis, layer, direction) => {
     stickers.forEach((sticker) => {
-      if (sticker.position[face.axis] !== face.sign) return;
-      sticker.position = quarter(sticker.position, face.axis, direction);
-      sticker.normal = quarter(sticker.normal, face.axis, direction);
+      if (sticker.position[axis] === layer) {
+        sticker.position = quarter(sticker.position, axis, direction);
+        sticker.normal = quarter(sticker.normal, axis, direction);
+      }
     });
-    history.push(face.name + (inverse ? "'" : ''));
+    moves++;
     render();
   };
-  const buttons = document.querySelector('#turn-buttons');
-  for (const inverse of [false, true]) {
-    faces.forEach((face) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = face.name + (inverse ? '′' : '');
-      button.dataset.move = face.name + (inverse ? "'" : '');
-      button.setAttribute(
-        'aria-label',
-        `${face.name}${inverse ? (en ? ' inverse' : ' ters') : en ? ' clockwise' : ' saat yönünde'}`,
-      );
-      button.addEventListener('click', () => turn(face, inverse));
-      buttons.append(button);
+
+  let busy = false,
+    drag;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const rotateLayer = (axis, layer, direction) => {
+    if (busy) return;
+    busy = true;
+    cube.dataset.turning = 'true';
+    const group = document.createElement('div');
+    group.className = 'turn-layer';
+    const tiles = slots
+      .filter((slot) => slot.position[axis] === layer)
+      .map((slot) => slot.tile);
+    tiles.forEach((tile) => group.append(tile));
+    cube.append(group);
+    const cssAxis = ['X', 'Y', 'Z'][axis];
+    const angle = direction * (axis === 1 ? 90 : -90);
+    const animation = group.animate(
+      [
+        { transform: `rotate${cssAxis}(0deg)` },
+        { transform: `rotate${cssAxis}(${angle}deg)` },
+      ],
+      {
+        duration: reduced.matches ? 0 : 180,
+        easing: 'ease-out',
+        fill: 'forwards',
+      },
+    );
+    animation.finished.finally(() => {
+      tiles.forEach((tile) => cube.append(tile));
+      group.remove();
+      applyTurn(axis, layer, direction);
+      busy = false;
+      cube.dataset.turning = 'false';
     });
-  }
-  document.querySelector('#shuffle').addEventListener('click', () => {
-    reset();
-    let last;
-    for (let index = 0; index < 20; index++) {
-      const candidates = faces.filter((face) => face !== last);
-      const face = candidates[Math.floor(Math.random() * candidates.length)];
-      turn(face, Math.random() < 0.5);
-      last = face;
-    }
-    if (cube.dataset.solved === 'true') turn(faces[4]);
-  });
-  document.querySelector('#reset').addEventListener('click', () => {
-    reset();
-    pitch = -24;
-    yaw = -32;
-    camera();
-  });
-  document.querySelectorAll('[data-camera]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const direction = button.dataset.camera;
-      if (direction === 'left') yaw -= 30;
-      if (direction === 'right') yaw += 30;
-      if (direction === 'up') pitch = Math.max(-75, pitch - 20);
-      if (direction === 'down') pitch = Math.min(75, pitch + 20);
-      camera();
-    });
-  });
-  document.addEventListener('keydown', (event) => {
-    if (
-      event.ctrlKey ||
-      event.metaKey ||
-      event.altKey ||
-      event.target instanceof window.HTMLInputElement ||
-      event.target instanceof window.HTMLTextAreaElement ||
-      event.target instanceof window.HTMLSelectElement
-    )
-      return;
-    const face = faces.find((item) => item.name === event.key.toUpperCase());
-    if (face) {
-      event.preventDefault();
-      turn(face, event.shiftKey);
-    }
-  });
-  const stage = document.querySelector('.stage');
-  let drag;
+  };
+  // Project a mathematical cube direction through the same CSS camera rotations.
+  const project = (vector) => {
+    const [x, y, z] = [vector[0], -vector[1], vector[2]];
+    const ry = (yaw * Math.PI) / 180,
+      rx = (pitch * Math.PI) / 180;
+    const xx = Math.cos(ry) * x + Math.sin(ry) * z;
+    const zz = -Math.sin(ry) * x + Math.cos(ry) * z;
+    return [xx, Math.cos(rx) * y - Math.sin(rx) * zz];
+  };
+  const cross = (a, b) => [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0],
+  ];
   stage.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0) return;
-    drag = { x: event.clientX, y: event.clientY, pitch, yaw };
+    if (!ready || busy || event.button !== 0 || drag) return;
+    const tile = event.target.closest('.sticker');
+    drag = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      pitch,
+      yaw,
+      slot: tile ? slots[Number(tile.dataset.slot)] : undefined,
+    };
     stage.setPointerCapture(event.pointerId);
   });
   stage.addEventListener('pointermove', (event) => {
-    if (!drag) return;
+    if (!drag || drag.id !== event.pointerId || drag.slot) return;
     yaw = drag.yaw + (event.clientX - drag.x) * 0.45;
     pitch = Math.max(
       -75,
@@ -214,14 +182,114 @@
     );
     camera();
   });
-  const stopDragging = () => {
+  const finish = (event) => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const gesture = drag;
     drag = undefined;
+    if (stage.hasPointerCapture(event.pointerId))
+      stage.releasePointerCapture(event.pointerId);
+    if (event.type !== 'pointerup' || !gesture.slot || busy) return;
+    const delta = [event.clientX - gesture.x, event.clientY - gesture.y];
+    if (Math.hypot(...delta) < 18) return;
+    const slot = gesture.slot;
+    const tangents = [0, 1, 2]
+      .filter((axis) => slot.normal[axis] === 0)
+      .map((axis) => {
+        const vector = [0, 0, 0];
+        vector[axis] = 1;
+        const screen = project(vector);
+        const length = Math.hypot(...screen);
+        return {
+          vector,
+          score:
+            (delta[0] * screen[0] + delta[1] * screen[1]) /
+            Math.max(0.001, length),
+        };
+      });
+    const chosen = tangents.sort(
+      (a, b) => Math.abs(b.score) - Math.abs(a.score),
+    )[0];
+    const rotation = cross(slot.normal, chosen.vector);
+    const axis = rotation.findIndex((value) => value !== 0);
+    rotateLayer(
+      axis,
+      slot.position[axis],
+      Math.sign(chosen.score) * rotation[axis],
+    );
   };
-  stage.addEventListener('pointerup', stopDragging);
-  stage.addEventListener('pointercancel', stopDragging);
-  stage.addEventListener('lostpointercapture', stopDragging);
-  reset();
-  document.querySelectorAll('button[disabled]').forEach((button) => {
-    button.disabled = false;
+  stage.addEventListener('pointerup', finish);
+  stage.addEventListener('pointercancel', finish);
+  stage.addEventListener('lostpointercapture', () => {
+    drag = undefined;
   });
+  stage.addEventListener(
+    'wheel',
+    (event) => {
+      if (!ready) return;
+      event.preventDefault();
+      zoom = Math.max(0.75, Math.min(1.5, zoom - event.deltaY * 0.001));
+      camera();
+    },
+    { passive: false },
+  );
+  stage.addEventListener('keydown', (event) => {
+    if (!ready || busy || event.ctrlKey || event.altKey || event.metaKey)
+      return;
+    const face = faces.find((face) => face.name === event.key.toUpperCase());
+    if (face) {
+      event.preventDefault();
+      rotateLayer(face.axis, face.sign, face.sign * (event.shiftKey ? 1 : -1));
+      return;
+    }
+    if (event.key === 'Home') {
+      event.preventDefault();
+      restore();
+    } else if (event.key.startsWith('Arrow')) {
+      event.preventDefault();
+      if (event.key === 'ArrowLeft') yaw -= 15;
+      if (event.key === 'ArrowRight') yaw += 15;
+      if (event.key === 'ArrowUp') pitch = Math.max(-75, pitch - 15);
+      if (event.key === 'ArrowDown') pitch = Math.min(75, pitch + 15);
+      camera();
+    } else if (['+', '-', '='].includes(event.key)) {
+      event.preventDefault();
+      zoom = Math.max(
+        0.75,
+        Math.min(1.5, zoom + (event.key === '-' ? -0.1 : 0.1)),
+      );
+      camera();
+    }
+  });
+  const restore = () => {
+    if (busy) return;
+    drag = undefined;
+    reset();
+    pitch = -24;
+    yaw = -32;
+    zoom = 1;
+    camera();
+  };
+  resetButton.addEventListener('click', restore);
+  let ready = false;
+  reset();
+  camera();
+  ready = true;
+  resetButton.disabled = false;
+  stage.setAttribute('aria-busy', 'false');
+  cube.dataset.ready = 'true';
+  cube.dataset.turning = 'false';
+  // No perpetual render loop: CSS composites only camera gestures/180ms turns.
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) drag = undefined;
+  });
+  const reportHeight = () =>
+    window.parent.postMessage(
+      {
+        type: 'portfolio-cube-height',
+        height: document.body.getBoundingClientRect().height,
+      },
+      '*',
+    );
+  new ResizeObserver(reportHeight).observe(document.body);
+  requestAnimationFrame(reportHeight);
 })();

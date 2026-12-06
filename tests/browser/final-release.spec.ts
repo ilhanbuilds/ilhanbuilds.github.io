@@ -30,10 +30,10 @@ for (const prefix of ['', '/en']) {
   test(`bounded project neighbors and list position restore in ${prefix || 'tr'}`, async ({
     page,
   }) => {
-    await page.goto(`${prefix}/work/rubikrl/`);
+    await page.goto(`${prefix}/work/kupcoz/`);
     const nav = page.locator('.project-navigation');
     await expect(nav.locator('a')).toHaveCount(1);
-    await expect(nav.locator('[aria-current]')).toHaveText('RubikRL');
+    await expect(nav.locator('[aria-current]')).toHaveText('KüpÇöz');
     await expect(nav.locator('a')).toHaveAttribute(
       'href',
       `${prefix}/work/secureface/`,
@@ -56,7 +56,7 @@ for (const prefix of ['', '/en']) {
     ).toHaveAttribute('href', `${prefix}/work/deepfake-detection/`);
     await expect(
       nav.locator('.project-node').last().locator('a'),
-    ).toHaveAttribute('href', `${prefix}/work/rubikrl/`);
+    ).toHaveAttribute('href', `${prefix}/work/kupcoz/`);
     await page.goto(`${prefix}/work/`);
     const card = page.locator('[data-project="lina"] h3 a');
     await card.scrollIntoViewIfNeeded();
@@ -109,7 +109,7 @@ for (const width of [360, 390, 412, 768, 1024, 1440, 1920]) {
     test.setTimeout(90_000);
     await page.setViewportSize({ width, height: 1000 });
     for (const slug of [
-      'rubikrl',
+      'kupcoz',
       'hcjeditor',
       'calculator',
       'idleoyun',
@@ -156,11 +156,11 @@ for (const width of [360, 390, 412, 768, 1024, 1440, 1920]) {
   });
 }
 
-test('gallery keeps two cube states, anonymized Deepfake UI and chevrons outside images', async ({
+test('gallery keeps 17 approved product screens, anonymized Deepfake UI and chevrons outside images', async ({
   page,
 }) => {
-  await page.goto('/work/rubikrl/');
-  await expect(page.locator('.gallery-image-link')).toHaveCount(2);
+  await page.goto('/work/kupcoz/');
+  await expect(page.locator('.gallery-image-link')).toHaveCount(17);
   await page.locator('[data-demo-host]').scrollIntoViewIfNeeded();
   await expect(page.locator('[data-demo]')).toHaveAttribute(
     'data-fitted',
@@ -172,7 +172,7 @@ test('gallery keeps two cube states, anonymized Deepfake UI and chevrons outside
   const image = await page.locator('[data-gallery-media]').boundingBox();
   expect(left!.x + left!.width).toBeLessThanOrEqual(image!.x);
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('[data-gallery-count]')).toHaveText('2 / 2');
+  await expect(page.locator('[data-gallery-count]')).toHaveText('2 / 17');
   await page.keyboard.press('Escape');
   await expect(page.locator('.gallery-image-link').first()).toBeFocused();
   await page.goto('/work/deepfake-detection/');
@@ -190,7 +190,7 @@ test('gallery keeps two cube states, anonymized Deepfake UI and chevrons outside
 test('cube sizing accepts only its own bounded messages and defers changes during a pointer gesture', async ({
   page,
 }) => {
-  await page.goto('/work/rubikrl/');
+  await page.goto('/work/kupcoz/');
   const host = page.locator('[data-demo-host]');
   await host.scrollIntoViewIfNeeded();
   await expect(page.locator('[data-demo]')).toHaveAttribute(
@@ -240,13 +240,14 @@ for (const height of [720, 900, 1080])
         await page.setViewportSize({ width, height });
         await page.goto(`${prefix}/`);
         await page.evaluate(() => document.fonts.ready);
-        for (const selector of ['.primary-project', '.secondary-project']) {
+        for (const selector of ['.showcase']) {
           const card = await page.locator(selector).boundingBox();
           expect(card!.width).toBeGreaterThan(800);
-          expect(card!.width).toBeLessThanOrEqual(1152);
+          expect(card!.width).toBeLessThanOrEqual(1200);
           expect(card!.height).toBeLessThan(height - 30);
           const canvas = await page
             .locator(`${selector} .cover-canvas`)
+            .first()
             .boundingBox();
           expect(canvas!.width / canvas!.height).toBeCloseTo(2, 2);
         }

@@ -2,27 +2,31 @@ name: Validate and deploy portfolio
 
 on:
   push:
-    branches: [main, feat/portfolio-foundation]
+    branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  group: pages-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   validate:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: package-lock.json
       - run: npm ci
       - run: npm run check
       - run: npm run lint
@@ -40,19 +44,21 @@ jobs:
             sleep 1
           done
           export CHROME_PATH="$(node --input-type=module -e "import { chromium } from '@playwright/test'; process.stdout.write(chromium.executablePath())")"
-          for page in home work editor about en racker en-racker; do
+          for page in home work editor about resume kupcoz en racker en-racker; do
             case "$page" in
               home) path="/" ;;
               work) path="/work/" ;;
               editor) path="/work/hcjeditor/" ;;
               about) path="/about/" ;;
+              resume) path="/resume/" ;;
+              kupcoz) path="/work/kupcoz/" ;;
               en) path="/en/" ;;
               racker) path="/work/racker/" ;;
               en-racker) path="/en/work/racker/" ;;
             esac
             npm exec --yes --package=lighthouse@13.6.0 -- lighthouse "http://127.0.0.1:4321$path" --chrome-flags="--headless --no-sandbox" --output=json --output-path=".tools/lighthouse/$page.json" --quiet
           done
-          node scripts/check-lighthouse.mjs .tools/lighthouse/{home,work,editor,about,en,racker,en-racker}.json
+          node scripts/check-lighthouse.mjs .tools/lighthouse/{home,work,editor,about,resume,kupcoz,en,racker,en-racker}.json
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -71,6 +77,7 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: validate
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       pages: write
       id-token: write

@@ -1,0 +1,153 @@
+---
+import { deepfakeEvaluation } from '../../data/deepfake-evaluation';
+import type { Locale } from '../../types/content';
+
+interface Props {
+  locale: Locale;
+  kind: 'catalog' | 'evaluation';
+}
+
+const { locale, kind } = Astro.props;
+const en = locale === 'en';
+const format = (
+  value: number,
+  maximumFractionDigits: number,
+  percent = false,
+) =>
+  new Intl.NumberFormat(en ? 'en-US' : 'tr-TR', {
+    maximumFractionDigits,
+    style: percent ? 'percent' : 'decimal',
+  }).format(percent ? value / 100 : value);
+const catalog = [
+  { value: 50, caption: en ? 'Puzzle models' : 'Bulmaca modeli' },
+  { value: 49, caption: en ? 'Solvers' : 'Çözücü' },
+  { value: 49, caption: en ? 'Solution guides' : 'Çözüm rehberi' },
+  {
+    value: 34,
+    caption: en ? 'Physical color editors' : 'Fiziksel renk editörü',
+  },
+];
+---
+
+{kind === 'catalog' ? (
+  <section class="project-evidence" data-project-catalog>
+    <h2>{en ? 'Version 1.0.0 catalog' : '1.0.0 kataloğu'}</h2>
+    <dl class="catalog">
+      {catalog.map(({ value, caption }) => (
+        <div>
+          <dt>{caption}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+) : (
+  <section class="project-evidence" data-project-evaluation>
+    <h2>{en ? 'Model evaluation' : 'Model değerlendirmesi'}</h2>
+    <div class="evaluation">
+      {deepfakeEvaluation.map((entry) => (
+        <article>
+          <h3>
+            {entry.label[locale]} <span>{entry.model}</span>
+          </h3>
+          <p>{entry.dataset[locale]}</p>
+          <dl>
+            <div>
+              <dt>{en ? 'Accuracy' : 'Doğruluk'}</dt>
+              <dd>{format(entry.accuracy, 4, true)}</dd>
+            </div>
+            {entry.macroF1 !== undefined && (
+              <div>
+                <dt>Macro-F1</dt>
+                <dd>{format(entry.macroF1, 5)}</dd>
+              </div>
+            )}
+            {entry.meanFrames !== undefined && (
+              <div>
+                <dt>{en ? 'Mean frames' : 'Ortalama kare'}</dt>
+                <dd>{format(entry.meanFrames, 2)}</dd>
+              </div>
+            )}
+          </dl>
+        </article>
+      ))}
+    </div>
+    <p class="evaluation-note">
+      {en
+        ? 'These results describe the reported test sets. Performance on other sources may differ.'
+        : 'Sonuçlar raporlanan test kümelerine aittir. Başka kaynaklarda performans değişebilir.'}
+    </p>
+  </section>
+)}
+
+<style>
+  .project-evidence {
+    margin-block: 0 1.75rem;
+  }
+  h2 {
+    font-size: 1.45rem;
+    margin-bottom: 0.9rem;
+  }
+  .catalog,
+  .evaluation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.4rem;
+  }
+  .catalog > div,
+  .evaluation article {
+    min-width: 0;
+    border-top: 2px solid var(--border);
+    padding-block: 0.8rem 0;
+  }
+  .catalog dt,
+  .evaluation dt,
+  .evaluation p {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  dd {
+    margin: 0;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+  .catalog dd {
+    font-size: 1.85rem;
+    color: var(--accent);
+  }
+  .evaluation h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.35rem;
+  }
+  .evaluation h3 span {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.95rem;
+    letter-spacing: 0;
+  }
+  .evaluation dl {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.1rem;
+    row-gap: 0.55rem;
+    margin-top: 0.75rem;
+  }
+  .evaluation dd {
+    color: var(--accent);
+  }
+  .evaluation-note {
+    margin-top: 0.9rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  @media (min-width: 680px) {
+    .catalog {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .evaluation {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

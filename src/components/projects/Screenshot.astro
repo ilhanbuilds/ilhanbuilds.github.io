@@ -6,12 +6,14 @@ interface Props {
   locale: Locale;
   sizes?: string;
   loading?: 'eager' | 'lazy';
+  priority?: boolean;
 }
 const {
   image,
   locale,
   sizes = '(max-width: 767px) 100vw, 70vw',
   loading = 'lazy',
+  priority = false,
 } = Astro.props;
 const widths = [
   ...new Set(
@@ -30,6 +32,7 @@ const widths = [
   format="webp"
   quality={90}
   loading={loading}
+  fetchpriority={priority ? 'high' : undefined}
   decoding="async"
   class="screenshot"
 />

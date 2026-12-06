@@ -47,7 +47,7 @@ test('explicit localized links win over a saved preference and legacy links pres
   ]) {
     await page.goto(`/tr/${path}?from=old#main`);
     await expect(page).toHaveURL(
-      `/${path === 'journey/' ? 'work/' : path}?from=old#main`,
+      `/${path === 'journey/' ? 'work/' : path === 'work/rubikrl/' ? 'work/kupcoz/' : path}?from=old#main`,
     );
     await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
   }
@@ -94,10 +94,9 @@ for (const locale of ['tr', 'en'] as const) {
         : 'Ilhan_Kilic_CV_EN_Portfolyo.pdf';
     for (const suffix of ['', 'work/', 'journey/', 'about/', 'work/racker/']) {
       await page.goto(`${prefix}${suffix}`);
-      await expect(page.locator('.site-header a[download]')).toHaveAttribute(
-        'href',
-        `/documents/${filename}`,
-      );
+      await expect(
+        page.locator('.site-header a[href$="/resume/"]'),
+      ).toHaveAttribute('href', `${prefix}resume/`);
       await expect(
         page.locator('.site-footer a[href="mailto:ilhanbuilds@gmail.com"]'),
       ).toHaveCount(1);
@@ -110,9 +109,13 @@ for (const locale of ['tr', 'en'] as const) {
     if (await page.locator('.menu-toggle').isVisible()) {
       await page.locator('.menu-toggle').click();
     }
-    await expect(page.locator('.site-header a[download]')).toBeVisible();
+    await expect(
+      page.locator('.site-header a[href$="/resume/"]'),
+    ).toBeVisible();
+    await page.locator('.site-header a[href$="/resume/"]').click();
+    await expect(page).toHaveURL(`${prefix}resume/`);
     const downloadPromise = page.waitForEvent('download');
-    await page.locator('.site-header a[download]').click();
+    await page.locator('.resume-heading a[download]').click();
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toBe(filename);
     const destination = testInfo.outputPath(filename);
@@ -148,7 +151,7 @@ test('canonical language alternatives and shared team descriptions match the new
       await expect(page.locator('h2')).not.toContainText([
         locale === 'tr' ? 'Benim katkım' : 'My contribution',
       ]);
-      await expect(page.locator('.project-facts')).toContainText(
+      await expect(page.locator('.detail-lead .project-tags')).toContainText(
         locale === 'tr' ? 'Ekip projesi' : 'Team project',
       );
     }

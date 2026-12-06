@@ -14,6 +14,7 @@ for (const prefix of ['', '/en']) {
     '',
     'work/',
     'about/',
+    'resume/',
     ...[
       'idleoyun',
       'calculator',
@@ -25,7 +26,7 @@ for (const prefix of ['', '/en']) {
       'bilekten',
       'deepfake-detection',
       'secureface',
-      'rubikrl',
+      'kupcoz',
     ].map((slug) => `work/${slug}/`),
     prefix ? '404/' : '404.html',
   ]) {
@@ -63,7 +64,10 @@ try {
       colorScheme,
       reducedMotion: 'reduce',
     });
-    const response = await page.goto(`${baseURL}${path}`);
+    page.setDefaultNavigationTimeout(60_000);
+    const response = await page.goto(`${baseURL}${path}`, {
+      waitUntil: 'domcontentloaded',
+    });
     if (response?.status() !== 200)
       throw new Error(`Preview did not serve ${path}`);
     await page.evaluate(() => document.fonts.ready);
