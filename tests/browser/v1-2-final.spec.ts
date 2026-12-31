@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const projectGalleryCounts = [
   ['mouseguardml', 6],
-  ['kuduzllm', 5],
+  ['kuduzllm', 4],
   ['kupcoz', 17],
   ['secureface', 2],
   ['deepfake-detection', 1],
