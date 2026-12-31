@@ -94,11 +94,5 @@
     "width": 1080,
     "height": 2400,
     "source": "KuduzLLM/updated-screenshots/04-degerlendirme-sonucu.png"
-  },
-  "src/assets/images/kuduzllm/studio-rules.webp": {
-    "sha256": "964530402c3f4f186b9a56eac3ac531bf2cc3870e2f5957ab5a96644f042670a",
-    "width": 2880,
-    "height": 1920,
-    "source": "KuduzLLM/screenshots/studio-rules-light.png"
   }
 }

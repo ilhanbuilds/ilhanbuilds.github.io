@@ -64,9 +64,10 @@ for (const [locale, prefix] of [
         await expect(
           gallery.locator('.screenshot-grid figcaption').last(),
         ).toContainText('V6.0');
-        await expect(
-          page.locator('[data-gallery]').nth(1).locator('a'),
-        ).toHaveCount(1);
+        await expect(page.locator('[data-gallery]')).toHaveCount(1);
+        await expect(page.locator('main')).not.toContainText(
+          /Research Studio/i,
+        );
       }
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),

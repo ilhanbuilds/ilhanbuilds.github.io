@@ -11,7 +11,6 @@ import kuduzHome from '../assets/images/kuduzllm/mobile-home.webp';
 import kuduzIntake from '../assets/images/kuduzllm/mobile-intake.webp';
 import kuduzExposure from '../assets/images/kuduzllm/mobile-exposure.webp';
 import kuduzResult from '../assets/images/kuduzllm/mobile-result.webp';
-import kuduzStudio from '../assets/images/kuduzllm/studio-rules.webp';
 
 function screenshot(
   src: ProjectImage['src'],
@@ -69,13 +68,6 @@ export const researchProjects: Project[] = [
         'Android emulator · output from the on-device V6.0 rule engine for a synthetic case',
       ),
     ],
-    researchGallery: [
-      screenshot(
-        kuduzStudio,
-        'Research Studio · sentetik vaka için bağımsız kural motoru ve karar izi',
-        'Research Studio · standalone rule engine and decision trace for a synthetic case',
-      ),
-    ],
     researchResults: {
       tr: {
         title: 'V6.0 D4 deney sonuçları',
@@ -125,7 +117,7 @@ export const researchProjects: Project[] = [
         overview:
           'Araştırma prototipi, Android emülatöründe sentetik vakalarla form akışını ve cihazdaki V6.0 kural motorunun değerlendirmesini gösterir. Mobil galeri bu yerel motorun çıktısını içerir. Qwen 3.5 deneyleri ayrı yürütülmüştür.',
         technicalDetails:
-          'Mobil uygulama React Native, Expo ve TypeScript kullanır. Ayrı React ve FastAPI tabanlı Research Studio, yerel kural motorunun karar izini incelemeyi, rehber aramasını ve kaydedilmiş LLM deneylerinin toplu karşılaştırmasını sağlar.',
+          'Mobil uygulama React Native, Expo ve TypeScript kullanır.',
         process:
           'D4 deneyinde LoRA ile uyarlanan modelin istemine RAG ile seçilen rehber parçaları eklendi. Çıktılar, beş alan üzerinden sabit araştırma referansıyla karşılaştırıldı.',
       },
@@ -137,7 +129,7 @@ export const researchProjects: Project[] = [
         overview:
           'The research prototype demonstrates a synthetic case workflow in the Android emulator and an assessment from the on-device V6.0 rule engine. The mobile gallery shows that local engine output. The Qwen 3.5 experiments were conducted separately.',
         technicalDetails:
-          'The mobile app uses React Native, Expo and TypeScript. A separate React and FastAPI Research Studio supports inspection of the local rule engine’s decision trace, guideline search and comparison of recorded aggregate LLM results.',
+          'The mobile app uses React Native, Expo and TypeScript.',
         process:
           'In the D4 experiment, RAG selected guideline passages to include in the prompt of a LoRA-adapted model. Outputs were compared with a fixed research reference across five fields.',
       },

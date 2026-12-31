@@ -50,7 +50,6 @@ export interface Project {
   timelineImage?: ProjectImage;
   gallery?: ProjectImage[];
   storeGallery?: ProjectImage[];
-  researchGallery?: ProjectImage[];
   researchResults?: Localized<ResearchResults>;
   productFeatures?: Localized<ProductFeature[]>;
   translations: Localized<ProjectCopy>;
