@@ -324,6 +324,7 @@ test('research assets retain their reviewed source dimensions and only public We
     if (path.includes('/covers/')) assert.equal(width / height, 2, path);
   }
   const build = (await files('dist')).map((path) => path.replaceAll('\\', '/'));
+  assert.ok(!build.some((path) => /\/studio-rules[._-]/i.test(path)));
   for (const path of build)
     assert.doesNotMatch(
       path,
@@ -340,6 +341,7 @@ test('research assets retain their reviewed source dimensions and only public We
         /\.streamlit\.app|github\.com\/edakarakocc\/KuduzLLM|localhost|127\.0\.0\.1/i,
       );
       assert.doesNotMatch(html, /<iframe/);
+      if (slug === 'kuduzllm') assert.doesNotMatch(html, /Research Studio/i);
     }
   }
 });
