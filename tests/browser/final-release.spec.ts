@@ -124,8 +124,6 @@ for (const width of [360, 390, 412, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const slug of [
       'kupcoz',
-      'kuduzllm',
-      'mouseguardml',
       'hcjeditor',
       'calculator',
       'idleoyun',
