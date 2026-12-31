@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 
 const order = [
+  'MouseGuard ML',
+  'KuduzLLM',
   'KüpÇöz',
   'SecureFace',
   'Deepfake Detection',

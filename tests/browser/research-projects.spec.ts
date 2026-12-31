@@ -61,9 +61,9 @@ for (const [locale, prefix] of [
         await expect(evidence).toContainText('85/92');
         await expect(evidence).toContainText('78/92');
         await expect(gallery.locator('a')).toHaveCount(4);
-        await expect(gallery.locator('figcaption').last()).toContainText(
-          'V6.0',
-        );
+        await expect(
+          gallery.locator('.screenshot-grid figcaption').last(),
+        ).toContainText('V6.0');
         await expect(
           page.locator('[data-gallery]').nth(1).locator('a'),
         ).toHaveCount(1);
