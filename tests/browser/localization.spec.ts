@@ -44,6 +44,8 @@ test('explicit localized links win over a saved preference and legacy links pres
     'work/deepfake-detection/',
     'work/secureface/',
     'work/rubikrl/',
+    'work/kuduzllm/',
+    'work/mouseguardml/',
   ]) {
     await page.goto(`/tr/${path}?from=old#main`);
     await expect(page).toHaveURL(

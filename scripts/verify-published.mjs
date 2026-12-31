@@ -18,6 +18,8 @@ const slugs = [
   'deepfake-detection',
   'secureface',
   'kupcoz',
+  'kuduzllm',
+  'mouseguardml',
 ];
 const content = [
   '',

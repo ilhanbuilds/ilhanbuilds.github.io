@@ -218,6 +218,8 @@ for (const theme of ['light', 'dark'] as const) {
             'deepfake-detection',
             'secureface',
             'kupcoz',
+            'kuduzllm',
+            'mouseguardml',
           ].map((slug) => `work/${slug}/`),
         ]) {
           const response = await page.goto(`${prefix}/${path}`);

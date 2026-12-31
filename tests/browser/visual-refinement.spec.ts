@@ -111,7 +111,7 @@ test('covers use a common complete 2:1 canvas, localized compositions and honest
 }) => {
   for (const prefix of ['', '/en']) {
     await page.goto(`${prefix}/work/`);
-    await expect(page.locator('.project-cover')).toHaveCount(11);
+    await expect(page.locator('.project-cover')).toHaveCount(13);
     await expect(page.locator('#main-nav a[href$="/journey/"]')).toHaveCount(0);
     await expect(
       page.locator('.project-card[data-project="rubikrl"]'),
@@ -192,7 +192,7 @@ test('all legacy Journey URLs preserve locale, query and fragment and leave the 
       'href',
       locale === 'tr' ? '/en/work/' : '/work/',
     );
-    await expect(page.locator('.project-card')).toHaveCount(11);
+    await expect(page.locator('.project-card')).toHaveCount(13);
     expect(await page.evaluate(() => localStorage.getItem('locale'))).toBe(
       locale,
     );

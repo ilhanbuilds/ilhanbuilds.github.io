@@ -17,7 +17,11 @@ async function files(dir) {
   ).flat();
 }
 
-test('all current approved v1.2.0 source assets match their hashes and no audit assets are added', async () => {
+const researchAssets = JSON.parse(
+  await readFile('tests/fixtures/approved-v1.3.0-assets.json', 'utf8'),
+);
+
+test('approved source assets match their hashes and no audit assets are added', async () => {
   const { sha256 } = JSON.parse(
     await readFile('tests/fixtures/approved-v1.2.0-assets.json', 'utf8'),
   );
@@ -25,6 +29,10 @@ test('all current approved v1.2.0 source assets match their hashes and no audit 
   const publicMedia = (await files('public')).filter((path) =>
     /\.(png|webp|jpe?g|svg|ico|pdf|avif|gif)$/i.test(path),
   );
+  for (const [path, { sha256: digest }] of Object.entries(researchAssets)) {
+    assert.equal(Object.hasOwn(sha256, path), false, path);
+    sha256[path] = digest;
+  }
   assert.deepEqual(
     [...(await files('src/assets')), ...publicMedia].map(normalized).sort(),
     Object.keys(sha256).sort(),
@@ -62,6 +70,8 @@ test('build contains only the approved project routes in both languages', async 
     'deepfake-detection',
     'secureface',
     'kupcoz',
+    'kuduzllm',
+    'mouseguardml',
     'rubikrl',
   ];
   for (const base of ['dist/work', 'dist/en/work', 'dist/tr/work']) {
@@ -93,13 +103,20 @@ test('published text and metadata exclude secrets', async () => {
   }
 });
 
-test('sitemap has all 30 indexable pages and excludes error pages', async () => {
+test('sitemap has all 34 indexable pages and excludes error pages', async () => {
   const xml = await readFile('dist/sitemap-0.xml', 'utf8');
-  assert.equal((xml.match(/<loc>/g) ?? []).length, 30);
+  assert.equal((xml.match(/<loc>/g) ?? []).length, 34);
   assert.equal(xml.includes('404'), false);
   assert.equal(xml.includes('/journey/'), false);
   assert.equal(xml.includes('https://ilhanbuilds.github.io/tr/'), false);
   assert.ok(xml.includes('https://ilhanbuilds.github.io/en/work/racker/'));
+  for (const slug of ['kuduzllm', 'mouseguardml'])
+    for (const prefix of ['', '/en'])
+      assert.ok(
+        xml.includes(
+          `<loc>https://ilhanbuilds.github.io${prefix}/work/${slug}/</loc>`,
+        ),
+      );
 });
 
 test('approved CVs are byte-identical to the reviewed one-page phone-free originals', async () => {
@@ -221,6 +238,9 @@ test('only reviewed local images are published without identifying metadata', as
   for (const file of Object.keys(kupcoz.files ?? {}))
     if (file.startsWith('src/assets/images/'))
       allowed.add(file.replace('src/assets/images/', ''));
+  for (const file of Object.keys(researchAssets))
+    if (file.startsWith('src/assets/images/'))
+      allowed.add(file.replace('src/assets/images/', ''));
   const actual = await files('src/assets/images');
   assert.deepEqual(
     actual
@@ -260,9 +280,12 @@ test('only reviewed truthful promotional covers are imported; withheld face and 
   const approved = JSON.parse(
     await readFile('tests/fixtures/approved-covers.json', 'utf8'),
   );
+  const researchCovers = Object.keys(researchAssets)
+    .filter((path) => path.startsWith('src/assets/covers/'))
+    .map((path) => path.replace('src/assets/covers/', ''));
   assert.deepEqual(
     (await readdir('src/assets/covers')).sort(),
-    Object.keys(approved).sort(),
+    [...Object.keys(approved), ...researchCovers].sort(),
   );
   for (const [name, hash] of Object.entries(approved)) {
     const bytes = await readFile(`src/assets/covers/${name}`);
@@ -288,6 +311,36 @@ test('only reviewed truthful promotional covers are imported; withheld face and 
     assert.ok(
       html.includes('location.search') && html.includes('location.hash'),
     );
+  }
+});
+
+test('research assets retain their reviewed source dimensions and only public WebP derivatives are added', async () => {
+  const { default: sharp } = await import('sharp');
+  for (const [path, { width, height }] of Object.entries(researchAssets)) {
+    const metadata = await sharp(path).metadata();
+    assert.equal(metadata.format, 'webp', path);
+    assert.equal(metadata.width, width, path);
+    assert.equal(metadata.height, height, path);
+    if (path.includes('/covers/')) assert.equal(width / height, 2, path);
+  }
+  const build = (await files('dist')).map((path) => path.replaceAll('\\', '/'));
+  for (const path of build)
+    assert.doesNotMatch(
+      path,
+      /\.(?:safetensors|pt|pth|pkl|joblib|csv|parquet|sqlite|db|xlsx|docx|ipynb|zip|npz|jsonl)$/i,
+    );
+  for (const prefix of ['', 'en/']) {
+    for (const slug of ['kuduzllm', 'mouseguardml']) {
+      const html = await readFile(
+        `dist/${prefix}work/${slug}/index.html`,
+        'utf8',
+      );
+      assert.doesNotMatch(
+        html,
+        /\.streamlit\.app|github\.com\/edakarakocc\/KuduzLLM|localhost|127\.0\.0\.1/i,
+      );
+      assert.doesNotMatch(html, /<iframe/);
+    }
   }
 });
 

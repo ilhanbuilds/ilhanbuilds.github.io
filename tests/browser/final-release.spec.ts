@@ -30,17 +30,31 @@ for (const prefix of ['', '/en']) {
   test(`bounded project neighbors and list position restore in ${prefix || 'tr'}`, async ({
     page,
   }) => {
-    await page.goto(`${prefix}/work/kupcoz/`);
+    await page.goto(`${prefix}/work/mouseguardml/`);
     const nav = page.locator('.project-navigation');
     await expect(nav.locator('a')).toHaveCount(1);
-    await expect(nav.locator('[aria-current]')).toHaveText('KüpÇöz');
+    await expect(nav.locator('[aria-current]')).toHaveText('MouseGuard ML');
     await expect(nav.locator('a')).toHaveAttribute(
       'href',
-      `${prefix}/work/secureface/`,
+      `${prefix}/work/kuduzllm/`,
     );
     await expect(
       nav.locator('.project-node').first().locator('a'),
+    ).toHaveAttribute('href', `${prefix}/work/kuduzllm/`);
+    await page.goto(`${prefix}/work/kuduzllm/`);
+    await expect(
+      nav.locator('.project-node').first().locator('a'),
+    ).toHaveAttribute('href', `${prefix}/work/kupcoz/`);
+    await expect(
+      nav.locator('.project-node').last().locator('a'),
+    ).toHaveAttribute('href', `${prefix}/work/mouseguardml/`);
+    await page.goto(`${prefix}/work/kupcoz/`);
+    await expect(
+      nav.locator('.project-node').first().locator('a'),
     ).toHaveAttribute('href', `${prefix}/work/secureface/`);
+    await expect(
+      nav.locator('.project-node').last().locator('a'),
+    ).toHaveAttribute('href', `${prefix}/work/kuduzllm/`);
     await page.goto(`${prefix}/work/idleoyun/`);
     await expect(nav.locator('a')).toHaveCount(1);
     await expect(nav.locator('a')).toHaveAttribute(
@@ -110,6 +124,8 @@ for (const width of [360, 390, 412, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const slug of [
       'kupcoz',
+      'kuduzllm',
+      'mouseguardml',
       'hcjeditor',
       'calculator',
       'idleoyun',

@@ -1,13 +1,13 @@
 ---
 import { deepfakeEvaluation } from '../../data/deepfake-evaluation';
-import type { Locale } from '../../types/content';
+import type { Locale, ResearchResults } from '../../types/content';
 
-interface Props {
-  locale: Locale;
-  kind: 'catalog' | 'evaluation';
-}
+type Props = { locale: Locale } & (
+  | { kind: 'catalog' | 'evaluation'; results?: never }
+  | { kind: 'research'; results: ResearchResults }
+);
 
-const { locale, kind } = Astro.props;
+const { locale, kind, results } = Astro.props;
 const en = locale === 'en';
 const format = (
   value: number,
@@ -42,41 +42,59 @@ const catalog = [
     </dl>
   </section>
 ) : (
-  <section class="project-evidence" data-project-evaluation>
-    <h2>{en ? 'Model evaluation' : 'Model değerlendirmesi'}</h2>
-    <div class="evaluation">
-      {deepfakeEvaluation.map((entry) => (
-        <article>
-          <h3>
-            {entry.label[locale]} <span>{entry.model}</span>
-          </h3>
-          <p>{entry.dataset[locale]}</p>
-          <dl>
-            <div>
-              <dt>{en ? 'Accuracy' : 'Doğruluk'}</dt>
-              <dd>{format(entry.accuracy, 4, true)}</dd>
-            </div>
-            {entry.macroF1 !== undefined && (
+  kind === 'evaluation' && (
+    <section class="project-evidence" data-project-evaluation>
+      <h2>{en ? 'Model evaluation' : 'Model değerlendirmesi'}</h2>
+      <div class="evaluation">
+        {deepfakeEvaluation.map((entry) => (
+          <article>
+            <h3>
+              {entry.label[locale]} <span>{entry.model}</span>
+            </h3>
+            <p>{entry.dataset[locale]}</p>
+            <dl>
               <div>
-                <dt>Macro-F1</dt>
-                <dd>{format(entry.macroF1, 5)}</dd>
+                <dt>{en ? 'Accuracy' : 'Doğruluk'}</dt>
+                <dd>{format(entry.accuracy, 4, true)}</dd>
               </div>
-            )}
-            {entry.meanFrames !== undefined && (
-              <div>
-                <dt>{en ? 'Mean frames' : 'Ortalama kare'}</dt>
-                <dd>{format(entry.meanFrames, 2)}</dd>
-              </div>
-            )}
-          </dl>
-        </article>
+              {entry.macroF1 !== undefined && (
+                <div>
+                  <dt>Macro-F1</dt>
+                  <dd>{format(entry.macroF1, 5)}</dd>
+                </div>
+              )}
+              {entry.meanFrames !== undefined && (
+                <div>
+                  <dt>{en ? 'Mean frames' : 'Ortalama kare'}</dt>
+                  <dd>{format(entry.meanFrames, 2)}</dd>
+                </div>
+              )}
+            </dl>
+          </article>
+        ))}
+      </div>
+      <p class="evaluation-note">
+        {en
+          ? 'These results describe the reported test sets. Performance on other sources may differ.'
+          : 'Sonuçlar raporlanan test kümelerine aittir. Başka kaynaklarda performans değişebilir.'}
+      </p>
+    </section>
+  )
+)}
+
+{results && (
+  <section class="project-evidence" data-research-results>
+    <h2>{results.title}</h2>
+    <p class="evaluation-note">{results.scope}</p>
+    <dl class="catalog research-metrics">
+      {results.metrics.map(({ label, value, definition }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+          {definition && <dd class="metric-definition">{definition}</dd>}
+        </div>
       ))}
-    </div>
-    <p class="evaluation-note">
-      {en
-        ? 'These results describe the reported test sets. Performance on other sources may differ.'
-        : 'Sonuçlar raporlanan test kümelerine aittir. Başka kaynaklarda performans değişebilir.'}
-    </p>
+    </dl>
   </section>
 )}
 
@@ -149,5 +167,15 @@ const catalog = [
     .evaluation {
       grid-template-columns: 1fr;
     }
+  }
+  .catalog.research-metrics {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    margin-top: 1rem;
+  }
+  .research-metrics .metric-definition {
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 400;
   }
 </style>

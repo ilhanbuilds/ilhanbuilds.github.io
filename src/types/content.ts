@@ -21,6 +21,11 @@ export interface ProductFeature {
   description: string;
   icon: 'calendar' | 'activity' | 'chart' | 'watch';
 }
+export interface ResearchResults {
+  title: string;
+  scope: string;
+  metrics: { label: string; value: string; definition?: string }[];
+}
 export interface Project {
   id: string;
   slug: string;
@@ -45,6 +50,8 @@ export interface Project {
   timelineImage?: ProjectImage;
   gallery?: ProjectImage[];
   storeGallery?: ProjectImage[];
+  researchGallery?: ProjectImage[];
+  researchResults?: Localized<ResearchResults>;
   productFeatures?: Localized<ProductFeature[]>;
   translations: Localized<ProjectCopy>;
 }

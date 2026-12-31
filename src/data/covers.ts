@@ -20,12 +20,33 @@ import lina from '../assets/covers/lina.webp';
 import linaEn from '../assets/covers/lina-en.webp';
 import bilekten from '../assets/covers/bilekten.webp';
 import bilektenEn from '../assets/covers/bilekten-en.webp';
+import mouseGuardTr from '../assets/covers/mouseguardml-cover-tr.webp';
+import mouseGuardEn from '../assets/covers/mouseguardml-cover-en.webp';
+import kuduzTr from '../assets/covers/kuduzllm-cover-tr.webp';
+import kuduzEn from '../assets/covers/kuduzllm-cover-en.webp';
+
+const mouseGuardAlt = {
+  tr: 'MouseGuard ML tanıtımı ve fare hareketlerini karşılaştıran Studio ana sayfası.',
+  en: 'MouseGuard ML cover and Studio home comparing mouse movement patterns.',
+};
+const kuduzAlt = {
+  tr: 'KuduzLLM tanıtımı, sentetik vaka ekranları ve araştırma referansıyla uyum sonuçları.',
+  en: 'KuduzLLM cover, synthetic case screens and research reference agreement results.',
+};
 
 // Promotional compositions are distinct from the approved screenshot inventory.
 // Missing entries intentionally retain the project's original approved image.
 export const promotionalCovers: Partial<
   Record<string, Partial<Record<Locale, ProjectImage>>>
 > = {
+  mouseguardml: {
+    tr: { src: mouseGuardTr, alt: mouseGuardAlt },
+    en: { src: mouseGuardEn, alt: mouseGuardAlt },
+  },
+  kuduzllm: {
+    tr: { src: kuduzTr, alt: kuduzAlt },
+    en: { src: kuduzEn, alt: kuduzAlt },
+  },
   racker: {
     en: {
       src: rackerEn,

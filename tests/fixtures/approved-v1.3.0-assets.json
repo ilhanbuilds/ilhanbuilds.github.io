@@ -1,0 +1,104 @@
+{
+  "src/assets/covers/mouseguardml-cover-tr.webp": {
+    "sha256": "dde12f85f97215d4a6000b2f8e5f48084567311a0578c04b0e1d934f94a5277b",
+    "width": 1920,
+    "height": 960,
+    "source": "MouseGuardML/covers/mouseguardml-cover-tr-hero.png"
+  },
+  "src/assets/covers/mouseguardml-cover-en.webp": {
+    "sha256": "746cf1ecdd02d3aafccf15bd05b2973108e0010b7f7894bc69a3e34ddf16016d",
+    "width": 1920,
+    "height": 960,
+    "source": "MouseGuardML/covers/mouseguardml-cover-en-hero.png"
+  },
+  "src/assets/covers/kuduzllm-cover-tr.webp": {
+    "sha256": "0124aee03377de0151894dbf962d8f29afe3caee7a589d605bbc7ccef084c964",
+    "width": 1920,
+    "height": 960,
+    "source": "KuduzLLM/covers/kuduzllm-cover-tr-final.png"
+  },
+  "src/assets/covers/kuduzllm-cover-en.webp": {
+    "sha256": "508830e4035343712e45bf1af95e812870cde181deaf3c7e64672430828c40ee",
+    "width": 1920,
+    "height": 960,
+    "source": "KuduzLLM/covers/kuduzllm-cover-en-final.png"
+  },
+  "src/assets/images/mouseguardml/logo.webp": {
+    "sha256": "5232c0b304b01462d543334129fb9a98a39841594bfa423e3cdc9d498c8eb109",
+    "width": 512,
+    "height": 512,
+    "source": "MouseGuardML/branding/favicon-512.png"
+  },
+  "src/assets/images/mouseguardml/home-tr.webp": {
+    "sha256": "adc91878f8ceccbb0069a3e48fa6054f637b2723326c2308152797f1af4734ed",
+    "width": 3840,
+    "height": 2160,
+    "source": "MouseGuardML/updated-screenshots/MouseGuardML-Home-TR-Dark-3840x2160.png"
+  },
+  "src/assets/images/mouseguardml/home-en.webp": {
+    "sha256": "4c4fee1a79aa7feefa6d74da29f089c380b07ac00edc7173c6975ecbbec458bd",
+    "width": 3840,
+    "height": 2160,
+    "source": "MouseGuardML/updated-screenshots/MouseGuardML-Home-EN-Dark-3840x2160.png"
+  },
+  "src/assets/images/mouseguardml/live-recording.webp": {
+    "sha256": "da6493c12a1160198ffe0e032afe40091261bfa2e8158200b8e3333e3734010f",
+    "width": 2880,
+    "height": 1340,
+    "source": "MouseGuardML/screenshots/03-live-demo-tr-dark.png"
+  },
+  "src/assets/images/mouseguardml/synthetic-result.webp": {
+    "sha256": "4799008a218d37e2f03f72b4515dca0872986a78ef84e17480a37867e6673d81",
+    "width": 2880,
+    "height": 1340,
+    "source": "MouseGuardML/screenshots/04-demo-result-en-dark.png"
+  },
+  "src/assets/images/mouseguardml/trajectory.webp": {
+    "sha256": "c127137c44046919dacbe4e0dc1c9e3f0b0ebeae81449acae0ffa964ac90a27d",
+    "width": 2880,
+    "height": 630,
+    "source": "MouseGuardML/screenshots/07-trajectory-studio-tr-dark.png"
+  },
+  "src/assets/images/mouseguardml/confusion-matrix.webp": {
+    "sha256": "7f2a67828c34cc4205316fd0cc64673f06874cb31f2ae4bbea94ad63490af27f",
+    "width": 580,
+    "height": 448,
+    "source": "MouseGuardML/screenshots/evidence-confusion-matrix.png"
+  },
+  "src/assets/images/kuduzllm/logo.webp": {
+    "sha256": "a488059292483968faa66e21234b789441d89c5b525e15d7f3cd759cadb59865",
+    "width": 512,
+    "height": 512,
+    "source": "KuduzLLM/branding/app-icon.png"
+  },
+  "src/assets/images/kuduzllm/mobile-home.webp": {
+    "sha256": "3bc3195dff448e11f2ca1cd6148fe521da2551a745742e820a3267928f6f980d",
+    "width": 1080,
+    "height": 2400,
+    "source": "KuduzLLM/updated-screenshots/01-ana-sayfa.png"
+  },
+  "src/assets/images/kuduzllm/mobile-intake.webp": {
+    "sha256": "5326be481eb965c428722fb73228936d7c32b4a09912f8fb86fcc2d5133d689e",
+    "width": 1080,
+    "height": 2400,
+    "source": "KuduzLLM/updated-screenshots/02-hasta-bilgileri.png"
+  },
+  "src/assets/images/kuduzllm/mobile-exposure.webp": {
+    "sha256": "cc4d2f2de6150a712cd6538b7a1bbf5543b314d5647ef4b7ba57c77e7ed1395c",
+    "width": 1080,
+    "height": 2400,
+    "source": "KuduzLLM/updated-screenshots/03-maruziyet-bilgileri.png"
+  },
+  "src/assets/images/kuduzllm/mobile-result.webp": {
+    "sha256": "4008e954127fc88b8d6f693709db600b09a5cdaaf97ed01f245c13106044602e",
+    "width": 1080,
+    "height": 2400,
+    "source": "KuduzLLM/updated-screenshots/04-degerlendirme-sonucu.png"
+  },
+  "src/assets/images/kuduzllm/studio-rules.webp": {
+    "sha256": "964530402c3f4f186b9a56eac3ac531bf2cc3870e2f5957ab5a96644f042670a",
+    "width": 2880,
+    "height": 1920,
+    "source": "KuduzLLM/screenshots/studio-rules-light.png"
+  }
+}
