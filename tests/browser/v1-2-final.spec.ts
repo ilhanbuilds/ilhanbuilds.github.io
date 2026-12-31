@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
 const projectGalleryCounts = [
+  ['mouseguardml', 6],
+  ['kuduzllm', 5],
   ['kupcoz', 17],
   ['secureface', 2],
   ['deepfake-detection', 1],
@@ -18,7 +20,7 @@ for (const prefix of ['', '/en']) {
   test(`chronology and all gallery counts remain approved ${prefix || 'tr'}`, async ({
     page,
   }) => {
-    test.setTimeout(60_000);
+    test.setTimeout(90_000);
     await page.goto(`${prefix}/work/`);
     const paths = await page
       .locator('.project-card[data-project]')

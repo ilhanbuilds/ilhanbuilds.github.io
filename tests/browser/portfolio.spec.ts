@@ -18,6 +18,8 @@ const paths = [
     'deepfake-detection',
     'secureface',
     'kupcoz',
+    'kuduzllm',
+    'mouseguardml',
   ].map((slug) => `work/${slug}/`),
 ];
 
@@ -180,7 +182,7 @@ test('project timeline replaces Journey without the separate game comparison', a
   await page.goto('/journey/');
   await expect(page).toHaveURL('/work/');
   await expect(page.locator('.game-comparison')).toHaveCount(0);
-  await expect(page.locator('.project-card')).toHaveCount(11);
+  await expect(page.locator('.project-card')).toHaveCount(13);
   await expect(page.locator('.project-chronology h2').first()).toHaveText(
     '2026',
   );
@@ -319,6 +321,8 @@ test('projects preserve approved chronology and team attribution', async ({
   await page.goto('/en/journey/');
   const headings = await page.locator('.project-card h3').allTextContents();
   expect(headings).toEqual([
+    'MouseGuard ML',
+    'KuduzLLM',
     'KüpÇöz',
     'SecureFace',
     'Deepfake Detection',
@@ -331,7 +335,12 @@ test('projects preserve approved chronology and team attribution', async ({
     'Calculator',
     'IdleOyun',
   ]);
-  for (const name of ['Deepfake Detection', 'SecureFace']) {
+  for (const name of [
+    'Deepfake Detection',
+    'SecureFace',
+    'MouseGuard ML',
+    'KuduzLLM',
+  ]) {
     await expect(
       page
         .locator('.project-card')

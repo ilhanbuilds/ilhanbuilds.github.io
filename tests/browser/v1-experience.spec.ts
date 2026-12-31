@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 
 const order = [
+  'MouseGuard ML',
+  'KuduzLLM',
   'KüpÇöz',
   'SecureFace',
   'Deepfake Detection',
@@ -218,6 +220,8 @@ for (const theme of ['light', 'dark'] as const) {
             'deepfake-detection',
             'secureface',
             'kupcoz',
+            'kuduzllm',
+            'mouseguardml',
           ].map((slug) => `work/${slug}/`),
         ]) {
           const response = await page.goto(`${prefix}/${path}`);

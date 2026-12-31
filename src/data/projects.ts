@@ -1,6 +1,7 @@
 import { rackerStoreImages } from './racker-store-images';
 import type { Project } from '../types/content';
 import { projectImages } from './project-images';
+import { researchProjects } from './research-projects';
 
 // Only information approved for public display belongs in this file.
 export const projects: Project[] = [
@@ -495,6 +496,7 @@ export const projects: Project[] = [
       },
     },
   },
+  ...researchProjects,
 ];
 
 export const timeline = [...projects].sort(

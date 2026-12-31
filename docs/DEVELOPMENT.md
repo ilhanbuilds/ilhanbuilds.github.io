@@ -70,8 +70,10 @@ Journey aliases remain noindex redirects; there are 28 canonical sitemap URLs. `
 
 `node scripts/capture-header-review.mjs <output-directory>` adds 28 viewport screenshots: top/middle/bottom Work navigation in TR/EN, both themes and desktop/mobile, plus the short-desktop Racker product view. Use `PORTFOLIO_PREVIEW_URL` for actual production captures.
 
-## v1.2.0 current workflow
+## Release workflow
 
-Current feature branch: `feat/portfolio-v1.2.0`, based on current main. Use one PR for this release. The independent open CI-efficiency PR is outside this task; avoid replacing its work. Main validation and Pages deployment remain gated. Run check, lint, format:check, build, test:content and full Chromium/WebKit before merge; do not rebuild dist during browser runs. Published HTTP/assets, browser smoke and Lighthouse precede the release tag.
+Use one PR against current main. Run typecheck, lint, format, build, content checks and the full Chromium/WebKit suite before merge. Keep the build output stable during browser verification. Verify Pages deployment, live HTTP and assets, browser smoke and Lighthouse before creating the release tag.
+
+For v1.3.0, the existing asset manifest still verifies the earlier files byte for byte. `approved-v1.3.0-assets.json` records the reviewed WebP additions, their original filenames and dimensions.
 
 Routes add `/resume/` and `/en/resume/`; old RubikRL URLs are redirects and excluded from sitemap. Update semantic test expectations when an explicitly requested UI flow changes: résumé download now happens on its preview page. Preserve PDF hashes, sandbox/CSP boundaries, project order and privacy checks. Gallery image readiness uses successful decode; cube readiness/turn completion are explicit states.

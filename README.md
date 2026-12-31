@@ -1,6 +1,10 @@
 # ilhanbuilds — İlhan Kılıç
 
-Current version: **v1.2.0**. Published on [GitHub Pages](https://ilhanbuilds.github.io/), with Turkish at the root and English under `/en/`.
+Portfolio version **v1.3.0**. The site uses Turkish at the root and English under `/en/`. [GitHub Pages](https://ilhanbuilds.github.io/)
+
+## v1.3.0
+
+Work lists 13 projects. MouseGuard ML covers mouse-movement classification and trajectory analysis. KuduzLLM covers a mobile research prototype, its local rule engine, and a separate model experiment. Both are team projects by İlhan Kılıç and Eda Karakoç. The reported measurements describe held-out tests and research-reference agreement.
 
 A bilingual, static portfolio tracing my development from a first Python game in 2024 to mobile applications and research projects. Racker, KüpÇöz and SecureFace share the accessible carousel showcase; the newest-first project timeline keeps earlier experiments and paused work in context.
 

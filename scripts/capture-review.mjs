@@ -27,6 +27,8 @@ for (const prefix of ['', '/en']) {
       'deepfake-detection',
       'secureface',
       'kupcoz',
+      'kuduzllm',
+      'mouseguardml',
     ].map((slug) => `work/${slug}/`),
     prefix ? '404/' : '404.html',
   ]) {
